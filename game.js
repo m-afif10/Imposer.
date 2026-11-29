@@ -1,68 +1,89 @@
 
-const screen = document.getElementById("screen");
+const panel = document.getElementById("screen");
 const app = document.getElementById("app");
 
-let database = {};
-let arabic = false;
+let db = {};
+let ar = false;
 let stage = "loading";
-
+let selected = null;
 let names = ["", "", ""];
 let players = [];
 let scores = [];
-let selectedCategory = "random";
-let activeCategory = "";
 let secret = "";
-let imposer = 0;
-let current = 0;
-let revealed = false;
-let questionTurn = 0;
+let spy = 0;
+let i = 0;
+let turn = 0;
+let round = 1;
 let votes = [];
 let accused = -1;
 let choices = [];
-let round = 1;
-let imposerWins = false;
-let usedWords = {};
+let won = false;
+let used = new Map();
+let error = "";
 
-function t(ar, en) {
-    return arabic ? ar : en;
-}
+// LANGUAGE
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, c => ({
+const t = (en, arabic) => ar ? arabic : en;
+
+// SAFE TEXT
+
+const esc = s => String(s).replace(
+    /[&<>"']/g,
+    c => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
-    })[c]);
-}
+    })[c]
+);
+
+// RANDOMIZATION
 
 function shuffle(array) {
     const result = [...array];
 
-    for (let i = result.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+    for (let j = result.length - 1; j > 0; j--) {
+        const k = Math.floor(Math.random() * (j + 1));
 
-        [result[i], result[j]] =
-        [result[j], result[i]];
+        [result[j], result[k]] =
+        [result[k], result[j]];
     }
 
     return result;
 }
 
-function button(text, action, secondary = false) {
+// BUTTON GENERATOR
+
+function btn(
+    text,
+    action,
+    secondary = false,
+    disabled = false
+) {
     return `
         <button
+            class="wide ${secondary ? "secondary" : ""}"
             data-action="${action}"
-            class="${secondary ? "secondary" : ""}">
+            ${disabled ? "disabled" : ""}>
             ${text}
         </button>
     `;
 }
 
-// Load the administrator's database.
+function back(action) {
+    return `
+        <button
+            class="mini back"
+            data-action="${action}">
+            ${t("← Back", "رجوع")}
+        </button>
+    `;
+}
 
-async function loadCategories() {
+// LOAD ADMIN DATABASE
+
+async function load() {
     try {
         const response = await fetch(
             "./categories.json",
@@ -70,360 +91,377 @@ async function loadCategories() {
         );
 
         if (!response.ok) {
-            throw new Error("Database not found.");
+            throw Error("Cannot find categories.json");
         }
 
         const data = await response.json();
 
-        if (!data || typeof data !== "object" || Array.isArray(data)) {
-            throw new Error("Invalid database format.");
+        if (
+            !data ||
+            typeof data !== "object" ||
+            Array.isArray(data)
+        ) {
+            throw Error("Invalid category format");
         }
 
-        database = Object.fromEntries(
+        db = Object.fromEntries(
             Object.entries(data)
-                .filter(([name, words]) =>
-                    name.trim() &&
-                    name !== "random" &&
-                    Array.isArray(words)
+                .filter(([key, value]) =>
+                    key.trim() && Array.isArray(value)
                 )
-                .map(([name, words]) => [
-                    name,
+                .map(([key, value]) => [
+                    key,
                     [...new Set(
-                        words
-                            .filter(word => typeof word === "string")
-                            .map(word => word.trim())
+                        value
+                            .filter(x => typeof x === "string")
+                            .map(x => x.trim())
                             .filter(Boolean)
                     )]
                 ])
-                .filter(([name, words]) => words.length >= 5)
+                .filter(([key, value]) => value.length >= 5)
         );
 
-        if (Object.keys(database).length === 0) {
-            throw new Error(
-                "Add at least one category with five unique words."
+        if (!Object.keys(db).length) {
+            throw Error(
+                "Add a category with at least five unique answers."
             );
         }
 
-        stage = "setup";
-        render();
+        stage = "home";
 
-    } catch (error) {
+    } catch (e) {
+        error = e.message;
         stage = "error";
-
-        screen.innerHTML = `
-            <h1>Unable to load Imposer</h1>
-            <p>${escapeHTML(error.message)}</p>
-            <p>Check your categories.json file.</p>
-            ${button("Try again", "reload")}
-        `;
     }
+
+    render();
 }
 
-// Start a new round.
+// START ROUND
 
-function startRound() {
-    players = names.map((name, index) =>
-        name.trim() || t("لاعب ", "Player ") + (index + 1)
+function start() {
+    players = names.map((name, j) =>
+        name.trim() ||
+        t("Player ", "لاعب ") + (j + 1)
     );
 
     if (scores.length !== players.length) {
         scores = players.map(() => 0);
     }
 
-    activeCategory = selectedCategory === "random"
-        ? shuffle(Object.keys(database))[0]
-        : selectedCategory;
+    let seen = used.get(selected) || [];
 
-    const allWords = database[activeCategory];
-
-    if (!Object.hasOwn(usedWords, activeCategory)) {
-        Object.defineProperty(usedWords, activeCategory, {
-            value: [],
-            writable: true,
-            enumerable: true
-        });
-    }
-
-    let availableWords = allWords.filter(
-        word => !usedWords[activeCategory].includes(word)
+    let pool = db[selected].filter(
+        word => !seen.includes(word)
     );
 
-    if (availableWords.length === 0) {
-        usedWords[activeCategory] = [];
-        availableWords = allWords;
+    if (!pool.length) {
+        seen = [];
+        pool = db[selected];
     }
 
-    secret = shuffle(availableWords)[0];
-    usedWords[activeCategory].push(secret);
+    secret = shuffle(pool)[0];
 
-    imposer = Math.floor(Math.random() * players.length);
+    used.set(selected, [...seen, secret]);
 
-    current = 0;
-    revealed = false;
-    questionTurn = 0;
+    spy = Math.floor(Math.random() * players.length);
+
+    i = 0;
+    turn = 0;
     votes = [];
-    accused = -1;
-    stage = "reveal";
+
+    stage = "pass";
 
     render();
 }
 
-// Start private voting.
+// FINISH ROUND
 
-function startVoting() {
-    current = 0;
-    votes = [];
-    stage = "passvote";
-    render();
-}
-
-// Calculate the result and award points.
-
-function finish(won) {
-    imposerWins = won;
+function finish(imposerWon) {
+    won = imposerWon;
 
     if (won) {
-        scores[imposer] += 2;
+        scores[spy] += 2;
     } else {
-        players.forEach((player, index) => {
-            if (
-                index !== imposer &&
-                votes[index] === imposer
-            ) {
-                scores[index]++;
+        votes.forEach((vote, j) => {
+            if (j !== spy && vote === spy) {
+                scores[j]++;
             }
         });
     }
 
     stage = "result";
+
     render();
 }
 
-// Full-screen controls.
-
-async function fullscreen() {
-    try {
-        if (document.fullscreenElement) {
-            await document.exitFullscreen();
-        } else if (document.documentElement.requestFullscreen) {
-            await document.documentElement.requestFullscreen();
-        } else {
-            alert(t(
-                "أضف اللعبة إلى الشاشة الرئيسية.",
-                "Add Imposer to your Home Screen for a standalone display."
-            ));
-        }
-    } catch {
-        alert(t(
-            "ملء الشاشة غير متاح.",
-            "Full-screen mode is unavailable."
-        ));
-    }
-}
-
-// Display the current game screen.
+// RENDER GAME
 
 function render() {
-    app.dir = arabic ? "rtl" : "ltr";
+
+    app.dir = ar ? "rtl" : "ltr";
 
     document.documentElement.lang =
-        arabic ? "ar" : "en";
+        ar ? "ar" : "en";
 
-    document.getElementById("language").textContent =
-        arabic ? "EN" : "عربي";
+    document.getElementById("lang").textContent =
+        ar ? "EN" : "عربي";
 
-    let html = "";
+    let h = "";
 
-    // SETUP
+    const name = j => esc(players[j]);
 
-    if (stage === "setup") {
-        html += `
-            <div class="label">
-                ${t("لعبة جماعية", "Social deduction")}
-            </div>
+    // MAIN MENU
 
-            <h1>
-                ${t("مين برا السالفة؟", "Trust no one.")}
-            </h1>
+    if (stage === "home") {
 
-            <p>
-                ${t(
-                    "اكتشف اللاعب الذي لا يعرف الكلمة السرية.",
-                    "Find the player who does not know the secret word."
-                )}
-            </p>
+        h = `
+            <div class="hero center">
+                <div>
 
-            <h2>
-                ${t("اللاعبون", "Players")}
-                (${names.length}/20)
-            </h2>
-        `;
-
-        names.forEach((name, index) => {
-            html += `
-                <input
-                    data-name="${index}"
-                    maxlength="24"
-                    value="${escapeHTML(name)}"
-                    placeholder="${t("لاعب", "Player")} ${index + 1}"
-                    aria-label="${t("لاعب", "Player")} ${index + 1}"
-                >
-            `;
-        });
-
-        html += `<div class="row">`;
-
-        if (names.length < 20) {
-            html += button(
-                t("+ إضافة لاعب", "+ Add player"),
-                "add",
-                true
-            );
-        }
-
-        if (names.length > 3) {
-            html += button(
-                t("حذف لاعب", "Remove player"),
-                "remove",
-                true
-            );
-        }
-
-        html += `
-            </div>
-
-            <h2>${t("التصنيف", "Category")}</h2>
-
-            <select id="category" aria-label="Category">
-                <option value="random"
-                    ${selectedCategory === "random" ? "selected" : ""}>
-                    ${t("عشوائي", "Random")}
-                </option>
-        `;
-
-        Object.keys(database).forEach(category => {
-            html += `
-                <option
-                    value="${escapeHTML(category)}"
-                    ${selectedCategory === category ? "selected" : ""}>
-                    ${escapeHTML(category)}
-                </option>
-            `;
-        });
-
-        html += `</select>`;
-
-        html += button(
-            t("ابدأ اللعبة", "Start game"),
-            "start"
-        );
-    }
-
-    // PRIVATE ROLE REVEAL
-
-    else if (stage === "reveal") {
-        html += `
-            <div class="center">
-
-                <div class="label">
-                    ${t("الجولة", "Round")} ${round}
-                    · ${current + 1}/${players.length}
-                </div>
-
-                <h1>${escapeHTML(players[current])}</h1>
-        `;
-
-        if (!revealed) {
-            html += `
-                <p>${t(
-                    "تأكد أن لا أحد يرى الشاشة.",
-                    "Make sure nobody can see the screen."
-                )}</p>
-
-                <div class="secret">
-                    <div class="word">🔒</div>
-                </div>
-
-                ${button(
-                    t("اكشف دورك", "Reveal role"),
-                    "reveal"
-                )}
-            `;
-        } else {
-            const isImposer = current === imposer;
-
-            html += `
-                <div class="secret">
-
-                    <div class="label">
-                        ${escapeHTML(activeCategory)}
+                    <div class="mascot">
+                        👀
                     </div>
 
-                    <div class="word ${isImposer ? "danger" : ""}">
-                        ${isImposer
-                            ? t("أنت برا السالفة", "YOU ARE THE IMPOSER")
-                            : escapeHTML(secret)}
-                    </div>
+                    <h1>
+                        ${t(
+                            "Who is the Imposer?",
+                            "مين برا السالفة؟"
+                        )}
+                    </h1>
 
-                    <p>${isImposer
-                        ? t(
-                            "حاول اكتشاف الكلمة بدون ما تنكشف.",
-                            "Discover the word without getting caught."
-                        )
-                        : t(
-                            "لا تكشف الكلمة لأحد.",
-                            "Keep the word secret."
+                    <p>
+                        ${t(
+                            "One secret. One Imposer.",
+                            "كلمة سرية ولاعب برا السالفة."
                         )}
                     </p>
 
                 </div>
+            </div>
 
-                ${button(
-                    t("إخفاء وتسليم الجهاز", "Hide and pass"),
-                    "next"
+            ${btn(
+                t("Play →", "العب"),
+                "categories"
+            )}
+
+            <p class="center label">
+                ${t(
+                    "3–20 players · One device",
+                    "٣–٢٠ لاعب · جهاز واحد"
                 )}
-            `;
-        }
+            </p>
+        `;
+    }
 
-        html += `</div>`;
+    // CATEGORY SELECTION
+
+    else if (stage === "categories") {
+
+        h = back("home") + `
+
+            <div class="label">
+                ${t("STEP 1 OF 2", "الخطوة ١ من ٢")}
+            </div>
+
+            <h1>
+                ${t("Pick a category", "اختر التصنيف")}
+            </h1>
+
+            <p>
+                ${t(
+                    "Choose one to continue.",
+                    "اختر تصنيفاً للمتابعة."
+                )}
+            </p>
+
+            <div class="grid">
+
+                ${Object.keys(db).map((key, j) => `
+
+                    <button
+                        class="tile ${selected === key ? "selected" : ""}"
+                        aria-pressed="${selected === key}"
+                        data-action="cat:${j}">
+
+                        <span class="mark">
+                            ${selected === key ? "✓" : "✦"}
+                        </span>
+
+                        ${esc(key)}
+
+                        <small>
+                            ${db[key].length}
+                            ${t("words", "كلمات")}
+                        </small>
+
+                    </button>
+
+                `).join("")}
+
+            </div>
+
+            ${btn(
+                t("Confirm category", "تأكيد التصنيف"),
+                "confirm",
+                false,
+                selected === null
+            )}
+        `;
+    }
+
+    // PLAYER SETUP
+
+    else if (stage === "setup") {
+
+        h = back("categories") + `
+
+            <div class="label">
+                ${t("STEP 2 OF 2", "الخطوة ٢ من ٢")}
+                · ${esc(selected)}
+            </div>
+
+            <h1>
+                ${t("Who is playing?", "مين يلعب؟")}
+            </h1>
+
+            ${names.map((player, j) => `
+
+                <div class="row">
+
+                    <input
+                        data-name="${j}"
+                        maxlength="24"
+                        value="${esc(player)}"
+                        placeholder="${t("Player", "لاعب")} ${j + 1}"
+                        aria-label="${t("Player", "لاعب")} ${j + 1}"
+                    >
+
+                    ${names.length > 3 ? `
+
+                        <button
+                            class="mini"
+                            data-action="remove:${j}"
+                            aria-label="${t("Remove player", "حذف لاعب")}">
+                            ×
+                        </button>
+
+                    ` : ""}
+
+                </div>
+
+            `).join("")}
+
+            ${btn(
+                t("+ Add player", "+ إضافة لاعب"),
+                "add",
+                true,
+                names.length >= 20
+            )}
+
+            ${btn(
+                t("Start game", "ابدأ اللعبة"),
+                "start"
+            )}
+        `;
+    }
+
+    // PRIVATE ROLE REVEAL
+
+    else if (stage === "pass" || stage === "reveal") {
+
+        h = `
+            <div class="progress">
+                <div style="width:${(i + 1) / players.length * 100}%"></div>
+            </div>
+
+            <div class="center">
+
+                <p class="label">
+                    ${t("ROUND", "الجولة")} ${round}
+                    · ${i + 1}/${players.length}
+                </p>
+
+                <h1>${name(i)}</h1>
+
+                ${stage === "pass" ? `
+
+                    <div class="secret">🔒</div>
+
+                    <p>
+                        ${t(
+                            "Make sure nobody can see the screen.",
+                            "تأكد أن لا أحد يرى الشاشة."
+                        )}
+                    </p>
+
+                    ${btn(
+                        t("Reveal role", "اكشف دورك"),
+                        "reveal"
+                    )}
+
+                ` : `
+
+                    <div class="secret ${i === spy ? "danger" : ""}">
+
+                        <div class="label">
+                            ${esc(selected)}
+                        </div>
+
+                        ${i === spy
+                            ? t(
+                                "You are the Imposer!",
+                                "أنت برا السالفة!"
+                            )
+                            : esc(secret)}
+
+                    </div>
+
+                    ${btn(
+                        t("Hide and pass", "إخفاء وتسليم الجهاز"),
+                        "next"
+                    )}
+
+                `}
+
+            </div>
+        `;
     }
 
     // QUESTION ROUND
 
     else if (stage === "questions") {
-        html += `
+
+        h = `
             <div class="center">
 
                 <div class="label">
-                    ${t("مرحلة الأسئلة", "Question round")}
+                    ${t("QUESTION ROUND", "مرحلة الأسئلة")}
+                    · ${turn + 1}
                 </div>
 
                 <h1>
-                    ${escapeHTML(players[questionTurn])}
+                    ${name(turn % players.length)}
                 </h1>
 
-                <p>${t("اسأل هذا اللاعب", "Ask this player")}</p>
+                <p>
+                    ${t(
+                        "Ask this player a question about the word.",
+                        "اسأل هذا اللاعب عن الكلمة."
+                    )}
+                </p>
 
                 <div class="secret">
-                    <div class="word">
-                        ${escapeHTML(
-                            players[(questionTurn + 1) % players.length]
-                        )}
-                    </div>
+                    ${name((turn + 1) % players.length)}
                 </div>
 
-                <p>${t(
-                    "اسأل سؤالاً عن الكلمة دون ذكرها.",
-                    "Ask a question about the word without saying it."
-                )}</p>
-
-                ${button(
-                    t("السؤال التالي", "Next question"),
+                ${btn(
+                    t("Next question", "السؤال التالي"),
                     "question"
                 )}
 
-                ${button(
-                    t("ابدأ التصويت", "Start voting"),
+                ${btn(
+                    t("Start voting", "ابدأ التصويت"),
                     "voting",
                     true
                 )}
@@ -432,107 +470,108 @@ function render() {
         `;
     }
 
-    // PASS DEVICE BEFORE VOTING
+    // PASS DEVICE FOR VOTING
 
     else if (stage === "passvote") {
-        html += `
+
+        h = `
             <div class="center">
 
-                <div class="label">
-                    ${t("تصويت سري", "Private voting")}
-                </div>
+                <h1>${name(i)}</h1>
 
-                <h1>${escapeHTML(players[current])}</h1>
+                <div class="secret">🔒</div>
 
-                <div class="secret">
-                    <div class="word">🔒</div>
-                </div>
+                <p>
+                    ${t(
+                        "Pass the device to this player.",
+                        "سلم الجهاز لهذا اللاعب."
+                    )}
+                </p>
 
-                <p>${t(
-                    "سلم الجهاز لهذا اللاعب.",
-                    "Pass the device to this player."
-                )}</p>
-
-                ${button(
-                    t("صوت الآن", "Vote now"),
-                    "readyvote"
+                ${btn(
+                    t("Vote now", "صوت الآن"),
+                    "vote"
                 )}
 
             </div>
         `;
     }
 
-    // VOTING
+    // PRIVATE VOTE
 
     else if (stage === "vote") {
-        html += `
+
+        h = `
             <div class="label">
-                ${t("التصويت", "Voting")}
-                ${current + 1}/${players.length}
+                ${t("PRIVATE VOTE", "تصويت سري")}
+                ${i + 1}/${players.length}
             </div>
 
-            <h1>${escapeHTML(players[current])}</h1>
+            <h1>${name(i)}</h1>
 
-            <p>${t(
-                "مين برا السالفة؟",
-                "Who is the Imposer?"
-            )}</p>
+            <p>
+                ${t(
+                    "Who is the Imposer?",
+                    "مين برا السالفة؟"
+                )}
+            </p>
         `;
 
-        players.forEach((player, index) => {
-            if (index !== current) {
-                html += button(
-                    escapeHTML(player),
-                    "vote-" + index,
-                    true
-                );
-            }
-        });
+        h += players.map((player, j) =>
+            j === i
+                ? ""
+                : btn(esc(player), "pick:" + j, true)
+        ).join("");
     }
 
     // TIED VOTE
 
     else if (stage === "tie") {
-        html += `
-            <h1>${t("تعادل!", "It's a tie!")}</h1>
 
-            <p>${t(
-                "ناقشوا اختياراتكم وصوتوا مرة أخرى.",
-                "Discuss your choices and vote again."
-            )}</p>
+        h = `
+            <h1>
+                ${t("It is a tie!", "تعادل!")}
+            </h1>
 
-            ${button(
-                t("إعادة التصويت", "Vote again"),
+            <p>
+                ${t(
+                    "Discuss and vote again.",
+                    "ناقشوا وصوتوا مرة أخرى."
+                )}
+            </p>
+
+            ${btn(
+                t("Vote again", "إعادة التصويت"),
                 "voting"
             )}
         `;
     }
 
-    // VOTING RESULT
+    // VOTE RESULT
 
     else if (stage === "accused") {
-        html += `
+
+        h = `
             <div class="center">
 
-                <div class="label">
-                    ${t("نتيجة التصويت", "Vote result")}
+                <h1>${name(accused)}</h1>
+
+                <div class="secret">
+
+                    ${accused === spy
+                        ? t(
+                            "You caught the Imposer!",
+                            "كشفتوا برا السالفة!"
+                        )
+                        : t(
+                            "Wrong player!",
+                            "اللاعب الخطأ!"
+                        )}
+
                 </div>
 
-                <h1>${escapeHTML(players[accused])}</h1>
-
-                <p>${accused === imposer
-                    ? t(
-                        "كشفتوا اللاعب الصحيح!",
-                        "You caught the Imposer!"
-                    )
-                    : t(
-                        "اتهمتوا اللاعب الخطأ!",
-                        "You accused the wrong player!"
-                    )}
-                </p>
-
-                ${button(
-                    t("متابعة", "Continue"),
+                ${btn(
+                    t("Continue", "متابعة"),
                     "accusednext"
                 )}
 
@@ -540,217 +579,256 @@ function render() {
         `;
     }
 
-    // IMPOSER'S FINAL GUESS
+    // FINAL GUESS
 
     else if (stage === "guess") {
-        html += `
-            <div class="label">
-                ${t("الفرصة الأخيرة", "Final chance")}
-            </div>
 
-            <h1>${escapeHTML(players[imposer])}</h1>
+        h = `
+            <h1>${name(spy)}</h1>
 
-            <p>${t(
-                "ما هي الكلمة السرية؟",
-                "What was the secret word?"
-            )}</p>
+            <p>
+                ${t(
+                    "Final chance: guess the secret word.",
+                    "فرصتك الأخيرة: خمن الكلمة."
+                )}
+            </p>
         `;
 
-        choices.forEach((word, index) => {
-            html += button(
-                escapeHTML(word),
-                "guess-" + index,
-                true
-            );
-        });
+        h += choices.map((word, j) =>
+            btn(esc(word), "guess:" + j, true)
+        ).join("");
     }
 
-    // FINAL RESULTS AND LEADERBOARD
+    // LEADERBOARD
 
     else if (stage === "result") {
-        html += `
+
+        h = `
             <div class="center">
 
-                <div class="label">
-                    ${t("انتهت الجولة", "Round complete")}
-                </div>
-
-                <h1>${imposerWins
-                    ? t("برا السالفة فاز!", "IMPOSER WINS.")
-                    : t("المجموعة فازت!", "GROUP WINS.")}
+                <h1>
+                    ${won
+                        ? t(
+                            "Imposer wins!",
+                            "برا السالفة فاز!"
+                        )
+                        : t(
+                            "Group wins!",
+                            "المجموعة فازت!"
+                        )}
                 </h1>
 
                 <p>
-                    ${t("برا السالفة", "Imposer")}:
-                    ${escapeHTML(players[imposer])}
+                    ${t("Imposer", "برا السالفة")}:
+                    ${name(spy)}
                 </p>
 
                 <div class="secret">
-
-                    <div class="label">
-                        ${t("الكلمة السرية", "Secret word")}
-                    </div>
-
-                    <div class="word">
-                        ${escapeHTML(secret)}
-                    </div>
-
+                    ${esc(secret)}
                 </div>
 
             </div>
 
-            <h2>${t("الترتيب", "Leaderboard")}</h2>
+            <h2>
+                ${t("Leaderboard", "الترتيب")}
+            </h2>
         `;
 
-        players
-            .map((player, index) => ({
+        h += players
+            .map((player, j) => ({
                 player,
-                score: scores[index]
+                score: scores[j]
             }))
             .sort((a, b) => b.score - a.score)
-            .forEach((item, index) => {
-                html += `
-                    <div class="score">
-                        <span>
-                            ${index + 1}.
-                            ${escapeHTML(item.player)}
-                        </span>
+            .map(item => `
 
-                        <strong>${item.score}</strong>
-                    </div>
-                `;
-            });
+                <div class="score">
+                    <span>${esc(item.player)}</span>
+                    <b>${item.score}</b>
+                </div>
 
-        html += button(
-            t("جولة جديدة", "Next round"),
+            `).join("");
+
+        h += btn(
+            t("Next round", "جولة جديدة"),
             "round"
         );
 
-        html += button(
-            t("لعبة جديدة", "New game"),
+        h += btn(
+            t("Main menu", "القائمة الرئيسية"),
             "reset",
             true
         );
     }
 
-    screen.innerHTML = html;
+    // ERROR SCREEN
+
+    else if (stage === "error") {
+
+        h = `
+            <h1>
+                ${t(
+                    "Unable to load game",
+                    "تعذر تحميل اللعبة"
+                )}
+            </h1>
+
+            <p>${esc(error)}</p>
+
+            ${btn(
+                t("Try again", "حاول مرة أخرى"),
+                "reload"
+            )}
+        `;
+    }
+
+    else {
+        h = "<p>Loading...</p>";
+    }
+
+    panel.innerHTML = h;
+
+    // Restart the screen animation.
+
+    panel.style.animation = "none";
+    void panel.offsetWidth;
+    panel.style.animation = "";
 }
 
-// Save player names as they are entered.
+// SAVE PLAYER NAMES
 
-screen.addEventListener("input", event => {
+panel.addEventListener("input", event => {
+
     if (event.target.dataset.name !== undefined) {
         names[Number(event.target.dataset.name)] =
             event.target.value;
     }
+
 });
 
-// Save the selected category.
+// HANDLE BUTTONS
 
-screen.addEventListener("change", event => {
-    if (event.target.id === "category") {
-        selectedCategory = event.target.value;
-    }
-});
+panel.addEventListener("click", event => {
 
-// Language and full-screen buttons.
-
-document.getElementById("language")
-    .addEventListener("click", () => {
-        arabic = !arabic;
-
-        if (stage !== "loading" && stage !== "error") {
-            render();
-        }
-    });
-
-document.getElementById("fullscreen")
-    .addEventListener("click", fullscreen);
-
-// Process game buttons.
-
-screen.addEventListener("click", event => {
     const action = event.target
         .closest("button")?.dataset.action;
 
     if (!action) return;
 
     if (action === "reload") {
-        loadCategories();
+        load();
         return;
     }
 
-    if (action === "add") {
-        if (names.length < 20) names.push("");
+    if (
+        action === "home" ||
+        action === "categories"
+    ) {
+        stage = action;
     }
 
-    else if (action === "remove") {
-        if (names.length > 3) names.pop();
+    else if (action.startsWith("cat:")) {
+
+        selected = Object.keys(db)[
+            Number(action.split(":")[1])
+        ];
+    }
+
+    else if (
+        action === "confirm" &&
+        selected !== null
+    ) {
+        stage = "setup";
+    }
+
+    else if (
+        action === "add" &&
+        names.length < 20
+    ) {
+        names.push("");
+    }
+
+    else if (
+        action.startsWith("remove:") &&
+        names.length > 3
+    ) {
+        names.splice(
+            Number(action.split(":")[1]),
+            1
+        );
     }
 
     else if (action === "start") {
-        startRound();
+        scores = [];
+        round = 1;
+        start();
         return;
     }
 
     else if (action === "reveal") {
-        revealed = true;
+        stage = "reveal";
     }
 
     else if (action === "next") {
-        current++;
-        revealed = false;
+        i++;
 
-        if (current >= players.length) {
-            stage = "questions";
-        }
+        stage = i < players.length
+            ? "pass"
+            : "questions";
     }
 
     else if (action === "question") {
-        questionTurn =
-            (questionTurn + 1) % players.length;
+        turn++;
     }
 
     else if (action === "voting") {
-        startVoting();
-        return;
+        i = 0;
+        votes = [];
+        stage = "passvote";
     }
 
-    else if (action === "readyvote") {
+    else if (action === "vote") {
         stage = "vote";
     }
 
-    else if (action.startsWith("vote-")) {
-        votes.push(Number(action.split("-")[1]));
+    else if (action.startsWith("pick:")) {
 
-        current++;
+        votes.push(
+            Number(action.split(":")[1])
+        );
 
-        if (current < players.length) {
+        i++;
+
+        if (i < players.length) {
+
             stage = "passvote";
+
         } else {
-            const counts = players.map((_, index) =>
-                votes.filter(vote => vote === index).length
+
+            const counts = players.map((_, j) =>
+                votes.filter(vote => vote === j).length
             );
 
             const highest = Math.max(...counts);
 
-            const leaders = counts
-                .map((count, index) =>
-                    count === highest ? index : -1
+            const top = counts
+                .map((count, j) =>
+                    count === highest ? j : -1
                 )
-                .filter(index => index !== -1);
+                .filter(j => j >= 0);
 
-            if (leaders.length > 1) {
+            if (top.length !== 1) {
                 stage = "tie";
             } else {
-                accused = leaders[0];
+                accused = top[0];
                 stage = "accused";
             }
         }
     }
 
     else if (action === "accusednext") {
-        if (accused !== imposer) {
+
+        if (accused !== spy) {
             finish(true);
             return;
         }
@@ -758,16 +836,20 @@ screen.addEventListener("click", event => {
         choices = shuffle([
             secret,
             ...shuffle(
-                database[activeCategory]
-                    .filter(word => word !== secret)
+                db[selected].filter(
+                    word => word !== secret
+                )
             ).slice(0, 4)
         ]);
 
         stage = "guess";
     }
 
-    else if (action.startsWith("guess-")) {
-        const guess = Number(action.split("-")[1]);
+    else if (action.startsWith("guess:")) {
+
+        const guess = Number(
+            action.split(":")[1]
+        );
 
         finish(choices[guess] === secret);
         return;
@@ -775,20 +857,60 @@ screen.addEventListener("click", event => {
 
     else if (action === "round") {
         round++;
-        startRound();
+        start();
         return;
     }
 
     else if (action === "reset") {
-        round = 1;
         scores = [];
-        usedWords = {};
-        stage = "setup";
+        round = 1;
+        used.clear();
+        selected = null;
+        stage = "home";
     }
 
     render();
 });
 
-// Load the database when the website opens.
+// LANGUAGE BUTTON
 
-loadCategories();
+document.getElementById("lang").onclick = () => {
+    ar = !ar;
+    render();
+};
+
+// FULL-SCREEN BUTTON
+
+document.getElementById("full").onclick = async () => {
+
+    try {
+
+        if (document.fullscreenElement) {
+
+            await document.exitFullscreen();
+
+        } else if (
+            document.documentElement.requestFullscreen
+        ) {
+
+            await document.documentElement.requestFullscreen();
+
+        } else {
+
+            throw Error();
+
+        }
+
+    } catch {
+
+        alert(t(
+            "On iOS, add Imposer to your Home Screen for a standalone display.",
+            "أضف اللعبة إلى الشاشة الرئيسية."
+        ));
+
+    }
+};
+
+// INITIALIZE GAME
+
+load();
