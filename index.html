@@ -3,41 +3,79 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
     <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
     <title>Imposer</title>
 
     <link rel="stylesheet" href="style.css">
-    <script defer src="game.js"></script>
+    <script type="module" src="game.js"></script>
 </head>
 
 <body>
+
+    <div id="vignette"></div>
+
     <main id="app">
 
         <header>
-            <b>imposer<span>.</span></b>
 
-            <div>
-                <button id="lang" class="mini">
+            <div class="logo">
+                imposer<span>.</span>
+            </div>
+
+            <div class="toolbar">
+
+                <button id="language" class="mini">
                     عربي
                 </button>
 
-                <button id="full" class="mini" aria-label="Full screen">
+                <button id="fullscreen" class="mini"
+                        aria-label="Full screen">
                     ⛶
                 </button>
+
+                <button id="exit" class="exit"
+                        aria-label="Leave game">
+                    ↪
+                </button>
+
             </div>
+
         </header>
 
         <section id="screen">
-            Loading...
+            Loading Imposer...
         </section>
 
         <footer>
-            IMPOSER · 3.0
+            IMPOSER · 4.0
         </footer>
 
     </main>
+
+    <dialog id="leaveDialog">
+
+        <h2 id="leaveTitle">
+            Leave game?
+        </h2>
+
+        <p id="leaveText">
+            Your current progress may be lost.
+        </p>
+
+        <button id="confirmLeave" class="red wide">
+            Leave game
+        </button>
+
+        <button id="cancelLeave" class="secondary wide">
+            Cancel
+        </button>
+
+    </dialog>
+
 </body>
 </html>
