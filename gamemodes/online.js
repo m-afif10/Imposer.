@@ -1,18 +1,12 @@
 
 export function createOnlineGame(ctx) {
-
     const {
-        game,
-        t,
-        esc,
-        shuffle,
-        button,
-        back,
-        grid,
-        flash,
-        playSound,
-        render: refresh,
-        loadCategories
+        game, t, esc, shuffle, button, back, grid,
+        flash, playSound, render,
+        requestRender: refresh,
+        loadCategories, roleCard, wordInformation,
+        turnPanel, questionSchedule, questionPanel,
+        confirmEarly, voteOption
     } = ctx;
 
     const $ = id => document.getElementById(id);
@@ -20,8 +14,7 @@ export function createOnlineGame(ctx) {
     const settingsDialog = $("settingsDialog");
     const settingsGear = $("partySettings");
 
-    let F;
-    let uid;
+    let F, uid;
 
     let room = "";
     let state = {};
@@ -29,16 +22,16 @@ export function createOnlineGame(ctx) {
     let categoryVotes = {};
     let votes = {};
     let role = null;
-
+    let question = null;
     let listeners = [];
 
     let hostSecret = null;
     let revealed = false;
-
     let pendingCategory = null;
     let pendingVote = null;
     let guessSubmitted = false;
 
+    let questionDraft = "";
     let playerName = "";
     let joinCode = "";
 
@@ -55,164 +48,145 @@ export function createOnlineGame(ctx) {
     }
 
     function pname(id) {
-
-        return esc(
-            members[id]?.name ||
-            t("Player", "لاعب")
-        );
-
+        return members[id]?.name ||
+            hostSecret?.names?.[id] ||
+            t("Player", "لاعب");
     }
 
     function path(part = "") {
-
         return F.ref(
-
             F.database,
-
             `rooms/${room}${part ? "/" + part : ""}`
-
         );
-
     }
 
     async function connectOnline() {
-
         F = await import("../js/firebase.js");
-
         uid = await F.connect();
-
     }
 
     function listen(part, callback) {
+        const currentRoom = room;
 
         listeners.push(
-
             F.onValue(
-
                 path(part),
-
-                snap => callback(snap.val()),
-
+                snap => {
+                    if (room === currentRoom) {
+                        callback(snap.val());
+                    }
+                },
                 error => {
-
-                    game.error = error.message;
-                    refresh();
-
+                    if (room === currentRoom) {
+                        game.error = error.message;
+                        refresh();
+                    }
                 }
-
             )
-
         );
     }
 
     function stopListeners() {
-
-        listeners.forEach(fn => fn());
+        listeners.forEach(stop => stop());
         listeners = [];
-
     }
 
     function resetRoom() {
-
         room = "";
         state = {};
         members = {};
-        votes = {};
         categoryVotes = {};
+        votes = {};
         role = null;
+        question = null;
         hostSecret = null;
-
         revealed = false;
         pendingCategory = null;
         pendingVote = null;
         guessSubmitted = false;
-
+        questionDraft = "";
         game.selected = null;
-
     }
 
-    function watchRoom() {
+    /* Synchronized room listeners */
 
+    function watchRoom() {
         stopListeners();
 
         listen("state", value => {
-
             if (!value) {
-
                 stopListeners();
                 resetRoom();
 
                 game.page = "home";
+                game.error = t(
+                    "The party has closed.",
+                    "تم إغلاق الغرفة."
+                );
 
                 refresh();
                 return;
-
             }
 
             if (
                 value.phase === "result" &&
                 state.phase !== "result"
             ) {
-
                 playSound("victory");
-
             }
 
             if (
                 state.phase !== value.phase ||
                 state.round !== value.round
             ) {
-
                 revealed = false;
                 pendingVote = null;
                 pendingCategory = null;
                 guessSubmitted = false;
+                questionDraft = "";
+            }
 
+            if (state.questionKey !== value.questionKey) {
+                questionDraft = "";
             }
 
             state = value;
-
             refresh();
-
         });
 
         listen("players", value => {
-
             members = value || {};
             refresh();
-
         });
 
         listen("categoryVotes", value => {
-
             categoryVotes = value || {};
             refresh();
-
         });
 
         listen("votes", value => {
-
             if (votes[uid] && !value?.[uid]) {
-
                 pendingVote = null;
-
             }
 
             votes = value || {};
             refresh();
-
         });
 
         listen(`roles/${uid}`, value => {
-
             role = value;
             refresh();
+        });
 
+        listen("question", value => {
+            question = value;
+            refresh();
         });
     }
 
-    async function createRoom() {
+    /* Create party */
 
+    async function createRoom() {
         await connectOnline();
 
         const alphabet =
@@ -221,76 +195,46 @@ export function createOnlineGame(ctx) {
         let created = false;
 
         try {
-
-            for (
-                let attempt = 0;
-                attempt < 5;
-                attempt++
-            ) {
-
+            for (let attempt = 0; attempt < 5; attempt++) {
                 room = Array.from(
-
-                    crypto.getRandomValues(
-                        new Uint8Array(6)
-                    ),
-
+                    crypto.getRandomValues(new Uint8Array(6)),
                     n => alphabet[n % alphabet.length]
-
                 ).join("");
 
                 const result = await F.runTransaction(
-
                     path("state"),
-
                     old => old ? undefined : {
-
+                        version: "4.4",
                         host: uid,
                         language: game.language,
                         phase: "lobby",
                         categoryVoting: false,
+                        writtenQuestions: false,
                         round: 1,
-
-                        categories:
-                            Object.keys(game.categories)
-
+                        categories: Object.keys(game.categories)
                     }
-
                 );
 
                 if (result.committed) {
-
-                    created = true;
                     state = result.snapshot.val();
-
+                    created = true;
                     break;
-
                 }
-
             }
 
             if (!created) {
-
                 throw Error(t(
                     "Could not create room.",
                     "تعذر إنشاء الغرفة."
                 ));
-
             }
 
-            await F.set(
-
-                path(`players/${uid}`),
-
-                {
-                    name: playerName.trim().slice(0, 24)
-                }
-
-            );
+            await F.set(path(`players/${uid}`), {
+                name: playerName.trim().slice(0, 24)
+            });
 
             await F.onDisconnect(
-
                 path(`players/${uid}`)
-
             ).remove();
 
             game.selected = null;
@@ -299,317 +243,257 @@ export function createOnlineGame(ctx) {
             watchRoom();
 
         } catch (error) {
-
             if (created) {
-
                 try {
-
-                    await F.remove(path("state"));
-
-                    await F.remove(
-                        path(`players/${uid}`)
-                    );
-
+                    await F.remove(path());
                 } catch {}
-
             }
 
             resetRoom();
-
             throw error;
-
         }
     }
 
-    async function joinRoom() {
+    /* Join party */
 
+    async function joinRoom() {
         await connectOnline();
 
         room = joinCode.trim().toUpperCase();
 
         let joined = false;
 
+        const previousLanguage = game.language;
+
         try {
-
             if (!/^[A-Z0-9]{6}$/.test(room)) {
-
                 throw Error(t(
                     "Invalid party code.",
                     "رمز الغرفة غير صحيح."
                 ));
-
             }
 
             const info = (
-
                 await F.get(path("state"))
-
             ).val();
 
             if (!info || info.phase !== "lobby") {
-
                 throw Error(t(
                     "Room not found or game already started.",
                     "الغرفة غير موجودة أو بدأت اللعبة."
                 ));
+            }
 
+            if (info.version !== "4.4") {
+                throw Error(t(
+                    "All players must use Imposer 4.4.",
+                    "يجب أن يستخدم الجميع الإصدار 4.4."
+                ));
             }
 
             if (info.language !== game.language) {
-
                 game.language = info.language;
-
                 await loadCategories();
-
             }
 
-            await F.set(
-
-                path(`players/${uid}`),
-
-                {
-                    name: playerName.trim().slice(0, 24)
-                }
-
-            );
+            await F.set(path(`players/${uid}`), {
+                name: playerName.trim().slice(0, 24)
+            });
 
             joined = true;
 
             const players = (
-
                 await F.get(path("players"))
-
             ).val() || {};
 
             if (Object.keys(players).length > 20) {
-
                 throw Error(t(
                     "Party is full.",
                     "الغرفة ممتلئة."
                 ));
-
             }
 
             await F.onDisconnect(
-
                 path(`players/${uid}`)
-
             ).remove();
 
             state = info;
-
             game.selected = null;
             game.page = "party";
 
             watchRoom();
 
         } catch (error) {
-
             if (joined) {
-
                 try {
-
                     await F.onDisconnect(
-
                         path(`players/${uid}`)
-
                     ).cancel();
 
                     await F.remove(
-
                         path(`players/${uid}`)
-
                     );
-
                 } catch {}
-
             }
 
             resetRoom();
 
-            throw error;
+            if (game.language !== previousLanguage) {
+                game.language = previousLanguage;
 
+                try {
+                    await loadCategories();
+                } catch {}
+            }
+
+            throw error;
         }
     }
 
     async function changeState(values) {
-
         await F.update(path("state"), values);
-
     }
 
     async function clearEntries(part) {
-
         const snapshot = await F.get(path(part));
 
-        await Promise.all(
-
-            Object.keys(snapshot.val() || {}).map(id =>
-
-                F.remove(path(`${part}/${id}`))
-
+        const changes = Object.fromEntries(
+            Object.keys(snapshot.val() || {}).map(
+                id => [id, null]
             )
-
         );
+
+        if (Object.keys(changes).length) {
+            await F.update(path(part), changes);
+        }
     }
 
-    // PARTY SETTINGS
+    /* Party settings */
 
     function canOpenSettings() {
-
         return game.page === "party" &&
-               inRoom() &&
-               isHost() &&
-               state.phase === "lobby";
-
+            inRoom() &&
+            isHost() &&
+            state.phase === "lobby";
     }
 
     function updateSettingsUI() {
-
         settingsGear.hidden = !canOpenSettings();
 
         $("settingsLabel").textContent =
             t("Party", "الغرفة");
 
         if (!canOpenSettings() && settingsDialog.open) {
-
             settingsDialog.close();
-
         }
     }
 
-    function updateSettingsLanguage() {
-
+    function translatePartySettings() {
         settingsDialog.dir =
             game.language === "ar" ? "rtl" : "ltr";
 
         const labels = {
+            settingsTitle:
+                t("Party settings", "إعدادات الغرفة"),
 
-            settingsTitle: t(
-                "Party settings",
-                "إعدادات الغرفة"
-            ),
+            categorySettingsTitle:
+                t("Category selection", "اختيار التصنيف"),
 
-            categorySettingsTitle: t(
-                "Category selection",
-                "اختيار التصنيف"
-            ),
+            hostModeTitle:
+                t("Leader chooses", "المضيف يختار"),
 
-            hostModeTitle: t(
-                "Leader chooses",
-                "المضيف يختار"
-            ),
+            hostModeDescription:
+                t(
+                    "The party leader selects the category.",
+                    "يختار المضيف التصنيف."
+                ),
 
-            hostModeDescription: t(
-                "The leader selects the category.",
-                "يختار المضيف التصنيف."
-            ),
+            voteModeTitle:
+                t("Players vote", "تصويت اللاعبين"),
 
-            voteModeTitle: t(
-                "Players vote",
-                "تصويت اللاعبين"
-            ),
+            voteModeDescription:
+                t(
+                    "Players vote for their preferred category.",
+                    "يصوت اللاعبون للتصنيف المفضل لديهم."
+                ),
 
-            voteModeDescription: t(
-                "Players vote for their preferred category.",
-                "يصوت اللاعبون للتصنيف المفضل لديهم."
-            ),
+            tieTitle:
+                t("Leader breaks ties", "المضيف يحسم التعادل"),
 
-            tieTitle: t(
-                "👑 Leader breaks ties",
-                "👑 المضيف يحسم التعادل"
-            ),
+            tieDescription:
+                t(
+                    "The leader only votes to break category ties.",
+                    "المضيف يصوت فقط عند تعادل التصنيفات."
+                ),
 
-            tieDescription: t(
-                "The leader only votes to break category ties.",
-                "المضيف يصوت فقط عند تعادل التصنيفات."
-            ),
+            writtenQuestionsTitle:
+                t("Written questions", "الأسئلة المكتوبة"),
 
-            saveSettings: t(
-                "Save settings",
-                "حفظ الإعدادات"
-            )
+            writtenQuestionsDescription:
+                t(
+                    "Allow the asking player to type a question.",
+                    "اسمح للاعب الذي يسأل بكتابة السؤال."
+                ),
 
+            saveSettings:
+                t("Save settings", "حفظ الإعدادات")
         };
 
         Object.entries(labels).forEach(([id, text]) => {
-
             $(id).textContent = text;
-
         });
     }
 
     function updateTieNotice() {
-
         const choice = settingsDialog.querySelector(
-
             'input[name="categoryMode"]:checked'
-
         );
 
         $("tieNotice").hidden =
             choice?.value !== "vote";
-
     }
 
     settingsGear.onclick = () => {
-
         if (!canOpenSettings() || game.busy) return;
 
-        updateSettingsLanguage();
+        translatePartySettings();
 
         const mode = state.categoryVoting
-            ? "vote"
-            : "host";
+            ? "vote" : "host";
 
         settingsDialog.querySelectorAll(
-
             'input[name="categoryMode"]'
-
         ).forEach(input => {
-
             input.checked = input.value === mode;
-
         });
+
+        $("writtenQuestions").checked =
+            !!state.writtenQuestions;
 
         $("settingsError").textContent = "";
 
         updateTieNotice();
 
         if (!settingsDialog.open) {
-
             settingsDialog.showModal();
-
         }
     };
 
     settingsDialog.querySelectorAll(
-
         'input[name="categoryMode"]'
-
     ).forEach(input => {
-
-        input.addEventListener(
-            "change",
-            updateTieNotice
-        );
-
+        input.addEventListener("change", updateTieNotice);
     });
 
     $("closeSettings").onclick = () => {
-
         settingsDialog.close();
-
     };
 
     $("saveSettings").onclick = async () => {
-
         if (!canOpenSettings() || game.busy) return;
 
         const choice = settingsDialog.querySelector(
-
             'input[name="categoryMode"]:checked'
-
         );
 
         if (!choice) return;
@@ -619,54 +503,40 @@ export function createOnlineGame(ctx) {
         $("settingsError").textContent = "";
 
         try {
-
             await changeState({
-
-                categoryVoting: choice.value === "vote"
-
+                categoryVoting: choice.value === "vote",
+                writtenQuestions: $("writtenQuestions").checked
             });
 
             settingsDialog.close();
-
         } catch (error) {
-
-            $("settingsError").textContent =
-                error.message;
-
+            $("settingsError").textContent = error.message;
         } finally {
-
             game.busy = false;
             $("saveSettings").disabled = false;
-
-            refresh();
-
+            render();
         }
     };
 
-    // ONLINE ROUNDS
+    /* Start round */
 
     async function beginOnline(category) {
-
-        const players = ids();
+        const players = shuffle(ids());
 
         if (players.length < 3) {
-
             throw Error(t(
                 "At least three players required.",
                 "يجب وجود ثلاثة لاعبين على الأقل."
             ));
-
         }
 
         const words = game.categories[category];
 
         if (!words || words.length < 5) {
-
             throw Error(t(
                 "Invalid category.",
                 "التصنيف غير صالح."
             ));
-
         }
 
         const secret = shuffle(words)[0];
@@ -676,46 +546,48 @@ export function createOnlineGame(ctx) {
             secret,
             spy,
             category,
-            players
+            players,
+            questions: questionSchedule(players),
+            names: Object.fromEntries(
+                players.map(id => [id, pname(id)])
+            )
         };
 
         await clearEntries("votes");
+        await F.remove(path("question"));
 
         await Promise.all(
-
             players.map(id =>
-
                 F.set(path(`roles/${id}`), {
-
                     imposer: id === spy,
                     word: id === spy ? "" : secret,
                     category,
                     round: state.round || 1
-
                 })
-
             )
-
         );
 
         await changeState({
-
             phase: "roles",
             category,
             tied: null,
             choices: null,
-            result: null
-
+            result: null,
+            accused: null,
+            asker: null,
+            answerer: null,
+            questionIndex: null,
+            questionTotal: null,
+            questionKey: null,
+            voteTie: false
         });
-
     }
 
+    /* Category voting */
+
     async function resolveCategory() {
-
         const eligible = ids().filter(
-
             id => id !== state.host
-
         );
 
         const keys = state.categories || [];
@@ -723,220 +595,252 @@ export function createOnlineGame(ctx) {
         if (
             !eligible.length ||
             !keys.length ||
-            !eligible.every(id =>
-                keys.includes(categoryVotes[id])
+            !eligible.every(
+                id => keys.includes(categoryVotes[id])
             )
         ) {
-
             throw Error(t(
                 "Waiting for category votes.",
                 "بانتظار تصويت اللاعبين."
             ));
-
         }
 
         const counts = keys.map(key =>
-
             eligible.filter(
                 id => categoryVotes[id] === key
             ).length
-
         );
 
-        const max = Math.max(...counts);
+        const maximum = Math.max(...counts);
 
         const winners = keys.filter(
-
-            (_, i) => counts[i] === max
-
+            (_, i) => counts[i] === maximum
         );
 
         if (winners.length === 1) {
-
             await beginOnline(winners[0]);
-
         } else {
-
             await changeState({
-
                 phase: "categoryTie",
                 tied: winners
-
             });
-
         }
     }
 
-    async function finishOnline(won) {
+    /* Synchronized question turns */
 
+    async function setQuestionTurn(index) {
         if (!hostSecret) {
+            throw Error(t(
+                "Host round information unavailable.",
+                "معلومات الجولة غير متاحة."
+            ));
+        }
 
-            throw Error(
-                "Host round information unavailable."
-            );
+        const pair = hostSecret.questions[index];
 
+        if (!pair) return;
+
+        await changeState({
+            phase: "questions",
+            asker: pair.asker,
+            answerer: pair.answerer,
+            questionIndex: index,
+            questionTotal: hostSecret.questions.length,
+            questionKey: `${state.round}_${index}`
+        });
+    }
+
+    function submittedQuestion() {
+        if (question?.key !== state.questionKey) {
+            return "";
+        }
+
+        return typeof question.text === "string"
+            ? question.text : "";
+    }
+
+    async function submitQuestion() {
+        if (
+            state.phase !== "questions" ||
+            !state.writtenQuestions ||
+            state.asker !== uid ||
+            submittedQuestion()
+        ) return;
+
+        const text = questionDraft.trim().slice(0, 240);
+
+        if (!text) return;
+
+        await F.set(path("question"), {
+            key: state.questionKey,
+            text
+        });
+    }
+
+    async function startVoting() {
+        await clearEntries("votes");
+
+        await changeState({
+            phase: "vote",
+            voteTie: false
+        });
+    }
+
+    /* Resolve votes */
+
+    async function finishOnline(won) {
+        if (!hostSecret) {
+            throw Error("Host round information unavailable.");
         }
 
         await changeState({
-
             phase: "result",
-
             result: {
-
                 won,
                 secret: hostSecret.secret,
-                spy: hostSecret.spy
-
+                spy: hostSecret.spy,
+                spyName: hostSecret.names[hostSecret.spy]
             }
-
         });
     }
 
     async function resolveVotes() {
-
         if (!hostSecret) {
-
-            throw Error(
-                "Host round information unavailable."
-            );
-
+            throw Error("Host round information unavailable.");
         }
 
         const players = ids();
 
-        if (!players.every(id =>
+        if (players.length < 3) {
+            throw Error(t(
+                "Too few players remain.",
+                "عدد اللاعبين المتبقين غير كافٍ."
+            ));
+        }
 
+        if (!players.every(id =>
             players.includes(votes[id]) &&
             votes[id] !== id
-
         )) {
-
             throw Error(t(
-                "Waiting for votes.",
+                "Waiting for valid votes.",
                 "بانتظار التصويت."
             ));
+        }
 
+        if (!players.includes(hostSecret.spy)) {
+            await finishOnline(false);
+            return;
         }
 
         const counts = players.map(id =>
-
-            players.filter(
-
-                voter => votes[voter] === id
-
+            players.filter(voter =>
+                votes[voter] === id
             ).length
-
         );
 
-        const max = Math.max(...counts);
+        const maximum = Math.max(...counts);
 
         const winners = players.filter(
-
-            (_, i) => counts[i] === max
-
+            (_, i) => counts[i] === maximum
         );
 
         if (winners.length !== 1) {
-
             pendingVote = null;
 
             await clearEntries("votes");
 
+            await changeState({ voteTie: true });
             return;
-
         }
 
         if (winners[0] !== hostSecret.spy) {
-
             await finishOnline(true);
             return;
-
         }
 
         const choices = shuffle([
-
             hostSecret.secret,
 
             ...shuffle(
-
                 game.categories[hostSecret.category]
-
-                    .filter(w => w !== hostSecret.secret)
-
+                    .filter(word => word !== hostSecret.secret)
             ).slice(0, 4)
-
         ]);
 
         await F.remove(
-
             path(`guesses/${hostSecret.spy}`)
-
         );
 
         await changeState({
-
             phase: "guess",
             choices,
             accused: hostSecret.spy
-
         });
     }
 
-    async function leave() {
+    /* Return to lobby and leave */
 
-        const oldRoom = room;
+    async function returnToLobby() {
+        await F.remove(path("question"));
+
+        await changeState({
+            phase: "lobby",
+            round: (state.round || 1) + 1,
+            result: null,
+            choices: null,
+            accused: null,
+            tied: null,
+            asker: null,
+            answerer: null,
+            questionIndex: null,
+            questionTotal: null,
+            questionKey: null,
+            voteTie: false
+        });
+
+        hostSecret = null;
+        pendingCategory = null;
+        pendingVote = null;
+        questionDraft = "";
+    }
+
+    async function leave() {
         const host = isHost();
 
-        stopListeners();
+        if (room && F && uid) {
+            await F.onDisconnect(
+                path(`players/${uid}`)
+            ).cancel();
 
-        if (oldRoom && F && uid) {
+            stopListeners();
 
             try {
-
-                await F.onDisconnect(
-
-                    path(`players/${uid}`)
-
-                ).cancel();
-
                 if (host) {
-
-                    await F.remove(path("state"));
-
+                    await F.remove(path());
+                } else {
+                    await F.remove(path(`players/${uid}`));
                 }
-
-                await F.remove(
-
-                    path(`players/${uid}`)
-
-                );
-
             } catch (error) {
-
-                console.warn(error);
-
+                watchRoom();
+                throw error;
             }
-
         }
 
+        stopListeners();
         resetRoom();
 
         if (settingsDialog.open) {
-
             settingsDialog.close();
-
         }
     }
 
-    // ONLINE MENUS
+    /* Online menus */
 
     function onlineMenu() {
-
         return `
-
-            <h1>
-                ${t("Play Online", "العب أونلاين")}
-            </h1>
+            <h1>${t("Play Online", "العب أونلاين")}</h1>
 
             ${button(
                 t("Create game", "إنشاء لعبة"),
@@ -945,8 +849,7 @@ export function createOnlineGame(ctx) {
 
             ${button(
                 t("Join game", "انضم إلى لعبة"),
-                "join",
-                "secondary"
+                "join", "secondary"
             )}
 
             ${back("home")}
@@ -954,39 +857,26 @@ export function createOnlineGame(ctx) {
     }
 
     function connectionScreen() {
-
         return `
+            <h1>${game.page === "create"
+                ? t("Create game", "إنشاء لعبة")
+                : t("Join game", "انضم إلى لعبة")
+            }</h1>
 
-            <h1>
-
-                ${game.page === "create"
-
-                    ? t("Create game", "إنشاء لعبة")
-
-                    : t("Join game", "انضم إلى لعبة")}
-
-            </h1>
-
-            <input id="playerName"
-                   maxlength="24"
+            <input id="playerName" maxlength="24"
                    placeholder="${t("Your name", "اسمك")}"
                    value="${esc(playerName)}">
 
             ${game.page === "join" ? `
-
-                <input id="joinCode"
-                       maxlength="6"
-                       dir="ltr"
+                <input id="joinCode" maxlength="6" dir="ltr"
                        placeholder="${t("Party code", "رمز الغرفة")}"
                        value="${esc(joinCode)}">
-
             ` : ""}
 
             ${button(
                 t("Continue", "متابعة"),
                 game.page === "create"
-                    ? "createRoom"
-                    : "joinRoom"
+                    ? "createRoom" : "joinRoom"
             )}
 
             ${back("online")}
@@ -994,28 +884,21 @@ export function createOnlineGame(ctx) {
     }
 
     function lobbyScreen() {
-
         const host = isHost();
         const keys = state.categories || [];
 
         return `
-
             <div class="room-code">
-
                 <div class="label">
                     ${t("Party code", "رمز الغرفة")}
                 </div>
 
-                <div class="code" dir="ltr">
-                    ${esc(room)}
-                </div>
+                <div class="code" dir="ltr">${esc(room)}</div>
 
                 ${button(
                     t("Copy code", "نسخ الرمز"),
-                    "copy",
-                    "secondary"
+                    "copy", "secondary"
                 )}
-
             </div>
 
             <h2>
@@ -1023,873 +906,753 @@ export function createOnlineGame(ctx) {
             </h2>
 
             ${ids().map(id => `
-
                 <div class="player">
-
-                    <span>${pname(id)}</span>
-
+                    <span>${esc(pname(id))}</span>
                     ${id === state.host ? "👑" : ""}
-
                 </div>
-
             `).join("")}
 
             <div class="mode-notice">
-
                 ${state.categoryVoting
-
                     ? t(
                         "Category selection: Player voting",
                         "اختيار التصنيف: تصويت اللاعبين"
                     )
-
                     : t(
                         "Category selection: Leader chooses",
                         "اختيار التصنيف: المضيف يختار"
-                    )}
+                    )
+                }
 
+                <br>
+
+                ${state.writtenQuestions
+                    ? t(
+                        "Written questions: On",
+                        "الأسئلة المكتوبة: مفعلة"
+                    )
+                    : t(
+                        "Written questions: Off",
+                        "الأسئلة المكتوبة: متوقفة"
+                    )
+                }
             </div>
 
             ${host ? `
-
                 ${!state.categoryVoting
-
-                    ? grid(
-                        keys,
-                        game.selected,
-                        "select",
-                        keys
-                    )
-
-                    : ""}
+                    ? grid(keys, game.selected, "select", keys)
+                    : ""
+                }
 
                 ${button(
-
                     state.categoryVoting
-
                         ? t(
                             "Start category vote",
                             "ابدأ تصويت التصنيف"
                         )
+                        : t("Start game", "ابدأ اللعبة"),
 
-                        : t(
-                            "Start game",
-                            "ابدأ اللعبة"
-                        ),
-
-                    "onlineStart",
-
-                    "",
+                    "onlineStart", "",
 
                     ids().length < 3 ||
-
                     (
                         !state.categoryVoting &&
                         !keys.includes(game.selected)
                     )
-
                 )}
-
             ` : `
-
-                <p>
-
-                    ${t(
-                        "Waiting for leader...",
-                        "بانتظار المضيف..."
-                    )}
-
-                </p>
-
+                <p>${t(
+                    "Waiting for leader...",
+                    "بانتظار المضيف..."
+                )}</p>
             `}
-
         `;
     }
 
     function categoryVoteScreen() {
-
-        const host = isHost();
         const keys = state.categories || [];
 
         const eligible = ids().filter(
-
             id => id !== state.host
-
         );
 
         const submitted = eligible.filter(
-
             id => keys.includes(categoryVotes[id])
-
         ).length;
 
         return `
+            <h1>${t(
+                "Vote for a category",
+                "صوت للتصنيف"
+            )}</h1>
 
-            <h1>
-
-                ${t(
-                    "Vote for a category",
-                    "صوت للتصنيف"
-                )}
-
-            </h1>
-
-            <p>
-                ${submitted}/${eligible.length}
+            <p>${submitted}/${eligible.length}
                 ${t("votes submitted", "صوت")}
             </p>
 
-            ${host
-
+            ${isHost()
                 ? `<p>${t(
                     "You can only vote if there is a tie.",
                     "يمكنك التصويت فقط عند التعادل."
                 )}</p>`
 
                 : categoryVotes[uid]
-
                     ? `<div class="secret innocent">✓</div>`
 
                     : grid(
-
-                        keys,
-                        pendingCategory,
-                        "categoryPick",
-                        keys
-
+                        keys, pendingCategory,
+                        "categoryPick", keys
                     ) + button(
-
                         t("Confirm vote", "تأكيد التصويت"),
                         "categoryConfirm",
                         "",
                         !pendingCategory
-
                     )
-
             }
 
-            ${host ? button(
-
+            ${isHost() ? button(
                 t("Finish voting", "إنهاء التصويت"),
                 "resolveCategory",
                 "",
                 submitted !== eligible.length
-
             ) : ""}
-
         `;
     }
 
     function categoryTieScreen() {
-
         return `
-
-            <h1>
-
-                ${t(
-                    "Category tie!",
-                    "تعادل التصنيفات!"
-                )}
-
-            </h1>
+            <h1>${t(
+                "Category tie!",
+                "تعادل التصنيفات!"
+            )}</h1>
 
             ${isHost()
-
                 ? grid(
-
                     state.tied || [],
                     pendingCategory,
                     "tiePick",
                     state.categories || []
-
                 ) + button(
-
                     t("Confirm winner", "تأكيد الفائز"),
                     "tieConfirm",
                     "",
                     !pendingCategory
-
                 )
 
                 : `<p>${t(
                     "Waiting for the leader to break the tie.",
                     "بانتظار المضيف لحسم التعادل."
                 )}</p>`
-
             }
-
         `;
+    }
+
+    function validRole() {
+        return role && role.round === state.round
+            ? role : null;
     }
 
     function roleScreen() {
-
-        const currentRole =
-
-            role && role.round === state.round
-
-                ? role
-                : null;
+        const r = validRole();
 
         return `
-
-            <div class="center">
-
-                <h1>
-                    ${t("Your role", "دورك")}
-                </h1>
-
-                ${revealed && currentRole
-
-                    ? `
-
-                        <div class="secret ${currentRole.imposer
-                            ? "imposer"
-                            : "innocent"}">
-
-                            ${currentRole.imposer
-
-                                ? t(
-                                    "You are the Imposer!",
-                                    "أنت برا السالفة!"
-                                )
-
-                                : esc(currentRole.word)}
-
-                        </div>
-
-                    `
-
-                    : `<div class="secret">🔒</div>` +
-
-                      button(
-                          t("Reveal role", "اكشف دورك"),
-                          "onlineReveal",
-                          "",
-                          !currentRole
-                      )
-
-                }
-
-                ${isHost() ? button(
-
-                    t("Start questions", "ابدأ الأسئلة"),
-                    "questions"
-
-                ) : ""}
-
-            </div>
-
-        `;
-    }
-
-    function questionScreen() {
-
-        return `
-
-            <h1>
-
-                ${t(
-                    "Question round",
-                    "مرحلة الأسئلة"
-                )}
-
-            </h1>
-
-            <p>
-
-                ${t(
-                    "Ask each other questions without revealing the word.",
-                    "اسألوا بعضكم دون كشف الكلمة."
-                )}
-
-            </p>
-
-            ${button(
-
-                revealed
-
-                    ? t("Hide my role", "إخفاء دوري")
-
-                    : t("View my role", "عرض دوري"),
-
-                "showRole",
-
-                "secondary"
-
+            ${turnPanel(
+                t("YOUR ROLE", "دورك"),
+                pname(uid)
             )}
 
-            ${revealed &&
-              role &&
-              role.round === state.round ? `
+            ${revealed && r
+                ? roleCard(r.imposer, r.word, r.category)
 
-                <div class="secret ${role.imposer
-                    ? "imposer"
-                    : "innocent"}">
-
-                    ${role.imposer
-
-                        ? t("Imposer", "برا السالفة")
-
-                        : esc(role.word)}
-
-                </div>
-
-            ` : ""}
+                : `<div class="secret">🔒</div>` +
+                    button(
+                        t("Reveal role", "اكشف دورك"),
+                        "onlineReveal", "", !r
+                    )
+            }
 
             ${isHost() ? button(
-
-                t("Start voting", "ابدأ التصويت"),
-                "onlineVoting"
-
+                t("Start questions", "ابدأ الأسئلة"),
+                "questions"
             ) : ""}
-
         `;
     }
 
-    function voteScreen() {
+    /* Written and spoken questions */
 
-        const eligible = ids().filter(id => id !== uid);
+    function questionScreen() {
+        const r = validRole();
+        const text = submittedQuestion();
+
+        const last =
+            state.questionIndex >= state.questionTotal - 1;
+
+        const asking = state.asker === uid;
+        const answering = state.answerer === uid;
+
+        let written = "";
+
+        if (state.writtenQuestions) {
+            if (text) {
+                written = `
+                    <div class="question-card">
+                        <div class="dictionary-heading">
+                            ${t("Question", "السؤال")}
+                        </div>
+                        <p dir="auto">${esc(text)}</p>
+                    </div>
+                `;
+            } else if (asking) {
+                written = `
+                    <div class="question-card">
+                        <strong>${t(
+                            "Write your question",
+                            "اكتب سؤالك"
+                        )}</strong>
+
+                        <textarea id="questionInput"
+                                  maxlength="240"
+                                  dir="auto"
+                                  placeholder="${t(
+                                      "Type your question...",
+                                      "اكتب سؤالك هنا..."
+                                  )}">${esc(questionDraft)}</textarea>
+
+                        <div class="label" id="questionCount">
+                            ${questionDraft.length}/240
+                        </div>
+
+                        ${button(
+                            t("Submit question", "إرسال السؤال"),
+                            "submitQuestion",
+                            "",
+                            !questionDraft.trim()
+                        )}
+                    </div>
+                `;
+            } else {
+                written = `
+                    <div class="mode-notice">
+                        ${t(
+                            "Waiting for the written question...",
+                            "بانتظار كتابة السؤال..."
+                        )}
+                    </div>
+                `;
+            }
+        }
 
         return `
+            ${questionPanel(
+                pname(state.asker),
+                pname(state.answerer),
+                state.questionIndex || 0,
+                state.questionTotal || 0
+            )}
 
-            <h1>
+            ${asking || answering ? `
+                <div class="mode-notice center">
+                    ${asking
+                        ? t(
+                            "Your turn to ask.",
+                            "دورك لتسأل."
+                        )
+                        : t(
+                            "Your turn to answer.",
+                            "دورك لتجيب."
+                        )
+                    }
+                </div>
+            ` : ""}
 
-                ${t(
-                    "Who is the Imposer?",
-                    "مين برا السالفة؟"
-                )}
+            ${written}
 
-            </h1>
+            ${button(
+                revealed
+                    ? t("Hide my role", "إخفاء دوري")
+                    : t("View my role", "عرض دوري"),
+                "showRole", "secondary", !r
+            )}
 
-            ${votes[uid]
-
-                ? `<div class="secret innocent">✓</div>`
-
-                : eligible.map((id, i) =>
-
-                    button(
-
-                        (pendingVote === id ? "✓ " : "") +
-                        pname(id),
-
-                        `suspect:${i}`,
-
-                        "secondary"
-
-                    )
-
-                ).join("") + button(
-
-                    t("Confirm vote", "تأكيد التصويت"),
-                    "voteConfirm",
-                    "",
-                    !eligible.includes(pendingVote)
-
-                )
-
+            ${revealed && r
+                ? roleCard(r.imposer, r.word, r.category)
+                : ""
             }
 
-            <p>
+            ${isHost() ? `
+                ${!last ? button(
+                    t("Next question", "السؤال التالي"),
+                    "nextQuestion"
+                ) : ""}
 
-                ${ids().filter(id => votes[id]).length}/${ids().length}
+                ${button(
+                    last
+                        ? t("Start voting", "ابدأ التصويت")
+                        : t(
+                            "Start voting early",
+                            "ابدأ التصويت مبكراً"
+                        ),
+                    "onlineVoting",
+                    last ? "" : "secondary"
+                )}
+            ` : ""}
+        `;
+    }
 
+    /* Voting and final guess */
+
+    function voteScreen() {
+        const eligible = ids().filter(id => id !== uid);
+
+        const submitted = ids().filter(id =>
+            ids().includes(votes[id]) && votes[id] !== id
+        ).length;
+
+        return `
+            ${turnPanel(
+                t("YOUR VOTE", "تصويتك"),
+                pname(uid)
+            )}
+
+            <h2>${t(
+                "Who is the Imposer?",
+                "مين برا السالفة؟"
+            )}</h2>
+
+            ${state.voteTie ? `
+                <div class="mode-notice">
+                    ${t(
+                        "Voting tie. Vote again.",
+                        "تعادل في التصويت. صوتوا مجدداً."
+                    )}
+                </div>
+            ` : ""}
+
+            ${votes[uid]
+                ? `<div class="secret innocent">✓</div>`
+
+                : eligible.map((id, i) => voteOption(
+                    pname(id),
+                    `suspect:${i}`,
+                    pendingVote === id
+                )).join("") + button(
+                    t("Confirm vote", "تأكيد التصويت"),
+                    "voteConfirm", "",
+                    !eligible.includes(pendingVote)
+                )
+            }
+
+            <p>${submitted}/${ids().length}
                 ${t("votes", "أصوات")}
-
             </p>
 
             ${isHost() ? button(
-
                 t("Reveal results", "عرض النتائج"),
                 "resolveVotes",
                 "",
-                !ids().every(id => votes[id])
-
+                submitted !== ids().length ||
+                ids().length < 3
             ) : ""}
-
         `;
     }
 
     function guessScreen() {
-
-        const isSpy = role?.imposer &&
-                      role.round === state.round;
+        const r = validRole();
 
         return `
+            ${turnPanel(
+                t("FINAL GUESS", "التخمين الأخير"),
+                pname(state.accused),
+                true
+            )}
 
-            <h1>
-
-                ${t("Final chance", "الفرصة الأخيرة")}
-
-            </h1>
-
-            ${isSpy && !guessSubmitted
-
-                ? (state.choices || []).map((w, i) =>
-
-                    button(
-                        esc(w),
-                        `onlineGuess:${i}`,
-                        "secondary"
-                    )
-
+            ${r?.imposer && !guessSubmitted
+                ? (state.choices || []).map((word, i) =>
+                    voteOption(word, `onlineGuess:${i}`)
                 ).join("")
 
                 : `<p>${t(
                     "Waiting for the final result...",
                     "بانتظار النتيجة النهائية..."
                 )}</p>`
-
             }
 
             ${isHost() ? button(
-
                 t("Check guess", "تحقق من التخمين"),
                 "checkGuess"
-
             ) : ""}
-
         `;
     }
 
     function resultScreen() {
-
         const r = state.result || {};
 
         return `
-
             <div class="center">
 
-                <h1>
+                <h1>${r.won
+                    ? t("Imposer wins!", "برا السالفة فاز!")
+                    : t("Group wins!", "المجموعة فازت!")
+                }</h1>
 
-                    ${r.won
-
-                        ? t(
-                            "Imposer wins!",
-                            "برا السالفة فاز!"
-                        )
-
-                        : t(
-                            "Group wins!",
-                            "المجموعة فازت!"
-                        )}
-
-                </h1>
-
-                <p>
-
-                    ${t("Imposer", "برا السالفة")}:
-                    ${pname(r.spy)}
-
-                </p>
+                ${turnPanel(
+                    t("THE IMPOSER", "برا السالفة"),
+                    r.spyName || pname(r.spy),
+                    true
+                )}
 
                 <div class="secret innocent">
-
                     ${esc(r.secret)}
-
                 </div>
 
-                ${isHost() ? button(
+                ${wordInformation(state.category, r.secret)}
 
+                ${isHost() ? button(
                     t("Return to lobby", "العودة للغرفة"),
                     "lobby"
-
                 ) : ""}
 
             </div>
-
         `;
     }
 
-    function render() {
+    /* Render current phase */
 
-        if (game.page === "online") {
+    function renderOnline() {
+        if (game.page === "online") return onlineMenu();
 
-            return onlineMenu();
-
-        }
-
-        if (
-            game.page === "create" ||
-            game.page === "join"
-        ) {
-
+        if (game.page === "create" || game.page === "join") {
             return connectionScreen();
-
         }
 
         if (game.page !== "party") return "";
 
+        let html;
+
         switch (state.phase) {
-
             case "lobby":
-                return lobbyScreen();
-
+                html = lobbyScreen();
+                break;
             case "categoryVote":
-                return categoryVoteScreen();
-
+                html = categoryVoteScreen();
+                break;
             case "categoryTie":
-                return categoryTieScreen();
-
+                html = categoryTieScreen();
+                break;
             case "roles":
-                return roleScreen();
-
+                html = roleScreen();
+                break;
             case "questions":
-                return questionScreen();
-
+                html = questionScreen();
+                break;
             case "vote":
-                return voteScreen();
-
+                html = voteScreen();
+                break;
             case "guess":
-                return guessScreen();
-
+                html = guessScreen();
+                break;
             case "result":
-                return resultScreen();
-
+                html = resultScreen();
+                break;
             default:
-
-                return `<p>${t(
+                html = `<p>${t(
                     "Loading party...",
                     "جاري تحميل الغرفة..."
                 )}</p>`;
-
         }
+
+        if (
+            isHost() &&
+            state.phase !== "lobby" &&
+            state.phase !== "result"
+        ) {
+            html += button(
+                t("Cancel round", "إلغاء الجولة"),
+                "cancelRound",
+                "secondary"
+            );
+        }
+
+        return html;
     }
 
     function input(element) {
-
         if (element.id === "playerName") {
-
             playerName = element.value;
-
         }
 
         if (element.id === "joinCode") {
-
             joinCode = element.value.toUpperCase();
-
             element.value = joinCode;
+        }
 
+        if (element.id === "questionInput") {
+            questionDraft = element.value.slice(0, 240);
+
+            const counter = $("questionCount");
+
+            if (counter) {
+                counter.textContent =
+                    `${questionDraft.length}/240`;
+            }
+
+            const submit = document.querySelector(
+                '[data-action="submitQuestion"]'
+            );
+
+            if (submit) {
+                submit.disabled = !questionDraft.trim();
+            }
         }
     }
 
+    /* Button actions */
+
     async function action(command, index) {
-
         if (command === "create" || command === "join") {
-
             game.page = command;
-
             return;
-
         }
 
         if (
             command === "createRoom" ||
             command === "joinRoom"
         ) {
-
             if (!playerName.trim()) {
-
                 throw Error(t(
                     "Enter your name.",
                     "أدخل اسمك."
                 ));
-
             }
 
             if (command === "createRoom") {
-
                 await createRoom();
-
             } else {
-
                 await joinRoom();
-
             }
 
             return;
-
         }
 
         if (!inRoom()) return;
 
-        if (command === "copy") {
+        switch (command) {
+            case "copy":
+                await navigator.clipboard.writeText(room);
+                break;
 
-            await navigator.clipboard.writeText(room);
+            case "select":
+                if (isHost() && state.phase === "lobby") {
+                    game.selected = state.categories[index];
+                }
+                break;
 
-        } else if (
-            command === "select" &&
-            isHost() &&
-            state.phase === "lobby"
-        ) {
+            case "onlineStart":
+                if (!isHost() || state.phase !== "lobby") break;
 
-            game.selected = state.categories[index];
+                if (ids().length < 3) {
+                    throw Error(t(
+                        "At least three players required.",
+                        "يجب وجود ثلاثة لاعبين على الأقل."
+                    ));
+                }
 
-        } else if (
-            command === "onlineStart" &&
-            isHost() &&
-            state.phase === "lobby"
-        ) {
+                if (state.categoryVoting) {
+                    await clearEntries("categoryVotes");
+                    await changeState({ phase: "categoryVote" });
+                } else {
+                    await beginOnline(game.selected);
+                }
+                break;
 
-            if (ids().length < 3) {
+            case "categoryPick":
+                if (!isHost() && state.phase === "categoryVote") {
+                    pendingCategory = state.categories[index];
+                }
+                break;
 
-                throw Error(t(
-                    "At least three players required.",
-                    "يجب وجود ثلاثة لاعبين على الأقل."
-                ));
+            case "categoryConfirm":
+                if (
+                    !isHost() &&
+                    state.phase === "categoryVote" &&
+                    !categoryVotes[uid] &&
+                    state.categories.includes(pendingCategory)
+                ) {
+                    await F.set(
+                        path(`categoryVotes/${uid}`),
+                        pendingCategory
+                    );
+                }
+                break;
 
-            }
+            case "resolveCategory":
+                if (isHost() && state.phase === "categoryVote") {
+                    pendingCategory = null;
+                    await resolveCategory();
+                }
+                break;
 
-            pendingCategory = null;
+            case "tiePick":
+                if (isHost() && state.phase === "categoryTie") {
+                    pendingCategory = state.tied[index];
+                }
+                break;
 
-            if (state.categoryVoting) {
+            case "tieConfirm":
+                if (
+                    isHost() &&
+                    state.phase === "categoryTie" &&
+                    (state.tied || []).includes(pendingCategory)
+                ) {
+                    await beginOnline(pendingCategory);
+                }
+                break;
 
-                await clearEntries("categoryVotes");
+            case "onlineReveal":
+                if (state.phase === "roles" && validRole()) {
+                    revealed = true;
+                    flash(role.imposer);
+                }
+                break;
 
-                await changeState({
-                    phase: "categoryVote"
-                });
+            case "questions":
+                if (isHost() && state.phase === "roles") {
+                    await setQuestionTurn(0);
+                }
+                break;
 
-            } else {
+            case "nextQuestion":
+                if (
+                    isHost() &&
+                    state.phase === "questions" &&
+                    state.questionIndex < state.questionTotal - 1
+                ) {
+                    await setQuestionTurn(
+                        state.questionIndex + 1
+                    );
+                }
+                break;
 
-                await beginOnline(game.selected);
+            case "submitQuestion":
+                await submitQuestion();
+                break;
 
-            }
+            case "showRole":
+                if (state.phase === "questions" && validRole()) {
+                    revealed = !revealed;
+                }
+                break;
 
-        } else if (
-            command === "categoryPick" &&
-            !isHost() &&
-            state.phase === "categoryVote"
-        ) {
+            case "onlineVoting":
+                if (
+                    isHost() &&
+                    state.phase === "questions" &&
+                    confirmEarly(
+                        state.questionIndex,
+                        state.questionTotal
+                    )
+                ) {
+                    await startVoting();
+                }
+                break;
 
-            pendingCategory = state.categories[index];
+            case "suspect":
+                if (state.phase === "vote") {
+                    pendingVote = ids().filter(
+                        id => id !== uid
+                    )[index];
+                }
+                break;
 
-        } else if (
-            command === "categoryConfirm" &&
-            !isHost() &&
-            state.phase === "categoryVote"
-        ) {
+            case "voteConfirm":
+                if (
+                    state.phase === "vote" &&
+                    pendingVote &&
+                    pendingVote !== uid &&
+                    !votes[uid] &&
+                    ids().includes(pendingVote)
+                ) {
+                    await F.set(
+                        path(`votes/${uid}`),
+                        pendingVote
+                    );
+                }
+                break;
 
-            if (
-                pendingCategory &&
-                !categoryVotes[uid] &&
-                state.categories.includes(pendingCategory)
-            ) {
+            case "resolveVotes":
+                if (isHost() && state.phase === "vote") {
+                    await resolveVotes();
+                }
+                break;
 
-                await F.set(
+            case "onlineGuess":
+                if (
+                    state.phase === "guess" &&
+                    validRole()?.imposer &&
+                    !guessSubmitted &&
+                    state.choices?.[index] !== undefined
+                ) {
+                    await F.set(
+                        path(`guesses/${uid}`),
+                        state.choices[index]
+                    );
 
-                    path(`categoryVotes/${uid}`),
+                    guessSubmitted = true;
+                }
+                break;
 
-                    pendingCategory
+            case "checkGuess":
+                if (!isHost() || state.phase !== "guess") break;
 
+                if (!hostSecret) {
+                    throw Error("Host information unavailable.");
+                }
+
+                const guess = (
+                    await F.get(
+                        path(`guesses/${hostSecret.spy}`)
+                    )
+                ).val();
+
+                if (guess === null) {
+                    throw Error(t(
+                        "Waiting for guess.",
+                        "بانتظار التخمين."
+                    ));
+                }
+
+                await finishOnline(
+                    guess === hostSecret.secret
                 );
+                break;
 
-            }
+            case "lobby":
+                if (isHost() && state.phase === "result") {
+                    await returnToLobby();
+                }
+                break;
 
-        } else if (
-            command === "resolveCategory" &&
-            isHost() &&
-            state.phase === "categoryVote"
-        ) {
-
-            pendingCategory = null;
-
-            await resolveCategory();
-
-        } else if (
-            command === "tiePick" &&
-            isHost() &&
-            state.phase === "categoryTie"
-        ) {
-
-            pendingCategory = state.tied[index];
-
-        } else if (
-            command === "tieConfirm" &&
-            isHost() &&
-            state.phase === "categoryTie"
-        ) {
-
-            if ((state.tied || []).includes(pendingCategory)) {
-
-                await beginOnline(pendingCategory);
-
-            }
-
-        } else if (
-            command === "onlineReveal" &&
-            state.phase === "roles" &&
-            role &&
-            role.round === state.round
-        ) {
-
-            revealed = true;
-
-            flash(role.imposer);
-
-        } else if (
-            command === "questions" &&
-            isHost() &&
-            state.phase === "roles"
-        ) {
-
-            await changeState({
-                phase: "questions"
-            });
-
-        } else if (
-            command === "showRole" &&
-            state.phase === "questions"
-        ) {
-
-            revealed = !revealed;
-
-        } else if (
-            command === "onlineVoting" &&
-            isHost() &&
-            state.phase === "questions"
-        ) {
-
-            await clearEntries("votes");
-
-            await changeState({
-                phase: "vote"
-            });
-
-        } else if (
-            command === "suspect" &&
-            state.phase === "vote"
-        ) {
-
-            pendingVote = ids().filter(
-
-                id => id !== uid
-
-            )[index];
-
-        } else if (
-            command === "voteConfirm" &&
-            state.phase === "vote" &&
-            pendingVote &&
-            !votes[uid]
-        ) {
-
-            if (
-                ids().includes(pendingVote) &&
-                pendingVote !== uid
-            ) {
-
-                await F.set(
-
-                    path(`votes/${uid}`),
-
-                    pendingVote
-
-                );
-
-            }
-
-        } else if (
-            command === "resolveVotes" &&
-            isHost() &&
-            state.phase === "vote"
-        ) {
-
-            await resolveVotes();
-
-        } else if (
-            command === "onlineGuess" &&
-            state.phase === "guess" &&
-            role?.imposer &&
-            role.round === state.round &&
-            !guessSubmitted
-        ) {
-
-            if (state.choices?.[index] !== undefined) {
-
-                await F.set(
-
-                    path(`guesses/${uid}`),
-
-                    state.choices[index]
-
-                );
-
-                guessSubmitted = true;
-
-            }
-
-        } else if (
-            command === "checkGuess" &&
-            isHost() &&
-            state.phase === "guess"
-        ) {
-
-            if (!hostSecret) {
-
-                throw Error(
-                    "Host information unavailable."
-                );
-
-            }
-
-            const guess = (
-
-                await F.get(
-
-                    path(`guesses/${hostSecret.spy}`)
-
-                )
-
-            ).val();
-
-            if (guess === null) {
-
-                throw Error(t(
-                    "Waiting for guess.",
-                    "بانتظار التخمين."
-                ));
-
-            }
-
-            await finishOnline(
-
-                guess === hostSecret.secret
-
-            );
-
-        } else if (
-            command === "lobby" &&
-            isHost() &&
-            state.phase === "result"
-        ) {
-
-            hostSecret = null;
-            pendingCategory = null;
-            pendingVote = null;
-
-            await changeState({
-
-                phase: "lobby",
-                round: (state.round || 1) + 1,
-                result: null,
-                choices: null,
-                accused: null,
-                tied: null
-
-            });
-
+            case "cancelRound":
+                if (
+                    isHost() &&
+                    window.confirm(t(
+                        "Cancel this round and return to the lobby?",
+                        "إلغاء الجولة والعودة إلى الغرفة؟"
+                    ))
+                ) {
+                    await returnToLobby();
+                }
+                break;
         }
     }
 
     return {
-
-        render,
+        render: renderOnline,
         action,
         input,
         leave,
         inRoom,
         isHost,
         updateSettingsUI
-
     };
 }
