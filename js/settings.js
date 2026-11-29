@@ -12,24 +12,18 @@ const defaults = {
 };
 
 const validTracks = [
-    "detective",
-    "undercover",
-    "cafe",
-    "mission"
+    "detective", "undercover", "cafe", "mission"
 ];
 
 function loadPreferences() {
+    const result = { ...defaults };
 
     try {
-
         const saved = JSON.parse(
             localStorage.getItem(STORAGE_KEY) || "{}"
         );
 
-        const result = { ...defaults };
-
         for (const key of Object.keys(defaults)) {
-
             if (
                 typeof defaults[key] === "boolean" &&
                 typeof saved[key] === "boolean"
@@ -42,59 +36,54 @@ function loadPreferences() {
                 Number.isFinite(saved[key])
             ) {
                 result[key] = Math.max(
-                    0,
-                    Math.min(100, saved[key])
+                    0, Math.min(100, saved[key])
                 );
             }
-
         }
 
         if (validTracks.includes(saved.musicTrack)) {
             result.musicTrack = saved.musicTrack;
         }
+    } catch {}
 
-        return result;
-
-    } catch {
-        return { ...defaults };
-    }
+    return result;
 }
 
 export const preferences = loadPreferences();
 
 const listeners = new Set();
+let saveTimer;
 
 export function subscribePreferences(callback) {
-
     listeners.add(callback);
-
     return () => listeners.delete(callback);
 }
 
-function savePreferences() {
+function saveNow() {
+    clearTimeout(saveTimer);
 
     try {
-
         localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify(preferences)
         );
+    } catch {}
+}
 
-    } catch {
-        console.warn("Could not save preferences.");
-    }
+function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 180);
 }
 
 export function applyPreferences() {
+    const root = document.documentElement;
 
-    document.documentElement.classList.toggle(
-        "dark-mode",
-        preferences.darkMode
+    root.classList.toggle(
+        "dark-mode", preferences.darkMode
     );
 
-    document.documentElement.classList.toggle(
-        "no-vfx",
-        !preferences.vfxEnabled
+    root.classList.toggle(
+        "no-vfx", !preferences.vfxEnabled
     );
 
     const theme = document.querySelector(
@@ -102,40 +91,46 @@ export function applyPreferences() {
     );
 
     if (theme) {
-
         theme.content = preferences.darkMode
             ? "#15121e"
             : "#ffffff";
-
     }
 }
 
-function updatePreferences(key, value) {
-
-    preferences[key] = value;
-
-    savePreferences();
-    applyPreferences();
-
+function notify(key) {
     listeners.forEach(callback => {
-        callback(preferences);
+        callback(preferences, key);
     });
 }
 
-export function translateSettings(language) {
+function updatePreferences(key, value) {
+    if (preferences[key] === value) return;
 
-    const dialog = document.getElementById(
-        "generalDialog"
-    );
+    preferences[key] = value;
+
+    if (key === "darkMode" || key === "vfxEnabled") {
+        applyPreferences();
+    }
+
+    scheduleSave();
+    notify(key);
+}
+
+let lastLanguage;
+
+export function translateSettings(language) {
+    if (lastLanguage === language) return;
+
+    lastLanguage = language;
+
+    const dialog = document.getElementById("generalDialog");
 
     dialog.dir = language === "ar" ? "rtl" : "ltr";
 
     dialog.querySelectorAll("[data-en]").forEach(el => {
-
         el.textContent = language === "ar"
             ? el.dataset.ar
             : el.dataset.en;
-
     });
 
     document.getElementById(
@@ -143,21 +138,10 @@ export function translateSettings(language) {
     ).textContent = language === "ar"
         ? "الإعدادات"
         : "Settings";
-
-    document.getElementById(
-        "generalSettings"
-    ).setAttribute(
-        "aria-label",
-        language === "ar"
-            ? "الإعدادات العامة"
-            : "General settings"
-    );
 }
 
 export function initializeSettings() {
-
     const $ = id => document.getElementById(id);
-
     const dialog = $("generalDialog");
 
     const toggles = [
@@ -168,21 +152,13 @@ export function initializeSettings() {
     ];
 
     function syncControls() {
-
         toggles.forEach(key => {
-
             $(key).checked = preferences[key];
-
         });
 
-        $("musicVolume").value =
-            preferences.musicVolume;
-
-        $("sfxVolume").value =
-            preferences.sfxVolume;
-
-        $("musicTrack").value =
-            preferences.musicTrack;
+        $("musicVolume").value = preferences.musicVolume;
+        $("sfxVolume").value = preferences.sfxVolume;
+        $("musicTrack").value = preferences.musicTrack;
 
         $("musicVolumeValue").textContent =
             `${preferences.musicVolume}%`;
@@ -201,93 +177,65 @@ export function initializeSettings() {
     }
 
     toggles.forEach(key => {
-
         $(key).addEventListener("change", event => {
-
-            updatePreferences(
-                key,
-                event.target.checked
-            );
-
+            updatePreferences(key, event.target.checked);
             syncControls();
-
         });
-
     });
 
     ["musicVolume", "sfxVolume"].forEach(key => {
-
         $(key).addEventListener("input", event => {
+            const value = Number(event.target.value);
 
-            updatePreferences(
-                key,
-                Number(event.target.value)
-            );
+            updatePreferences(key, value);
 
-            syncControls();
-
+            $(`${key}Value`).textContent = `${value}%`;
         });
-
     });
 
-    $("musicTrack").addEventListener(
-        "change",
-        event => {
-
-            updatePreferences(
-                "musicTrack",
-                event.target.value
-            );
-
-        }
-    );
+    $("musicTrack").addEventListener("change", event => {
+        updatePreferences("musicTrack", event.target.value);
+    });
 
     $("generalSettings").onclick = () => {
-
         syncControls();
-
-        if (!dialog.open) {
-            dialog.showModal();
-        }
-
+        if (!dialog.open) dialog.showModal();
     };
 
     $("closeGeneral").onclick = () => dialog.close();
-
     $("doneGeneral").onclick = () => dialog.close();
 
     $("resetPreferences").onclick = () => {
-
         Object.assign(preferences, defaults);
-
-        savePreferences();
+        saveNow();
         applyPreferences();
         syncControls();
-
-        listeners.forEach(callback => {
-            callback(preferences);
-        });
-
+        notify("reset");
     };
 
-    dialog.addEventListener("click", event => {
+    dialog.addEventListener("close", saveNow);
 
+    dialog.addEventListener("click", event => {
         if (event.target !== dialog) return;
 
-        const rect = dialog.getBoundingClientRect();
+        const r = dialog.getBoundingClientRect();
 
         if (
-            event.clientX < rect.left ||
-            event.clientX > rect.right ||
-            event.clientY < rect.top ||
-            event.clientY > rect.bottom
+            event.clientX < r.left ||
+            event.clientX > r.right ||
+            event.clientY < r.top ||
+            event.clientY > r.bottom
         ) {
             dialog.close();
         }
+    });
 
+    window.addEventListener("pagehide", saveNow);
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) saveNow();
     });
 
     applyPreferences();
     syncControls();
 }
-
