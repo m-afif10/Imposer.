@@ -1,18 +1,26 @@
 
 {
-  "Football": [
-    "Messi",
-    "Ronaldo",
-    "Neymar"
-  ],
-  "Food": [
-    "Kabsa",
-    "Shawarma",
-    "Mandi"
-  ],
-  "حيوانات": [
-    "أسد",
-    "جمل",
-    "فيل"
-  ]
+    "Football": [
+        "Messi",
+        "Ronaldo",
+        "Neymar",
+        "Mbappe",
+        "Salah"
+    ],
+
+    "أكلات": [
+        "كبسة",
+        "مندي",
+        "شاورما",
+        "بخاري",
+        "بروست"
+    ],
+
+    "Video Games": [
+        "Minecraft",
+        "Fortnite",
+        "Valorant",
+        "Rocket League",
+        "Roblox"
+    ]
 }
