@@ -5,18 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
-
     <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
     <title>Imposer</title>
 
-    <link rel="stylesheet" href="./css/style.css?v=4.3">
-    <link rel="stylesheet" href="./css/dark_mode.css?v=4.3">
-
-    <script type="module" src="./js/game.js?v=4.3"></script>
+    <link rel="stylesheet" href="./css/style.css?v=4.4">
+    <link rel="stylesheet" href="./css/dark_mode.css?v=4.4">
+    <script type="module" src="./js/game.js?v=4.4"></script>
 </head>
-
 <body>
 
     <div id="vignette"></div>
@@ -30,216 +27,143 @@
                 <button id="generalSettings"
                         class="gear-button"
                         aria-label="General settings">
-
                     <span class="gear-icon">⚙</span>
                     <span id="generalSettingsLabel">Settings</span>
-
                 </button>
 
                 <button id="partySettings"
                         class="gear-button"
                         aria-label="Party settings"
                         hidden>
-
                     <span class="gear-icon">♛</span>
                     <span id="settingsLabel">Party</span>
-
                 </button>
 
             </div>
 
-            <div class="logo">
-                imposer<span>.</span>
-            </div>
+            <div class="logo">imposer<span>.</span></div>
 
             <div class="toolbar">
-
-                <button id="language" class="mini">
-                    عربي
-                </button>
-
-                <button id="fullscreen"
-                        class="mini"
-                        aria-label="Full screen">
-                    ⛶
-                </button>
-
-                <button id="exit"
-                        class="exit"
-                        aria-label="Leave game"
-                        hidden>
-                    ↪
-                </button>
-
+                <button id="language" class="mini">عربي</button>
+                <button id="fullscreen" class="mini"
+                        aria-label="Full screen">⛶</button>
+                <button id="exit" class="exit"
+                        aria-label="Leave game" hidden>↪</button>
             </div>
 
         </header>
 
-        <section id="screen">
-            Loading Imposer...
-        </section>
+        <section id="screen">Loading Imposer...</section>
 
-        <footer>IMPOSER · 4.3</footer>
+        <footer>IMPOSER · 4.4</footer>
 
     </main>
-
-    <!-- GENERAL SETTINGS -->
 
     <dialog id="generalDialog" class="settings-modal">
 
         <div class="settings-header">
-
             <h2 data-en="General settings"
                 data-ar="الإعدادات العامة">
                 General settings
             </h2>
-
             <button id="closeGeneral"
-                    class="close-settings">×</button>
-
+                    class="close-settings"
+                    aria-label="Close">×</button>
         </div>
 
-        <h3 data-en="Audio" data-ar="الصوت">
-            Audio
-        </h3>
+        <h3 data-en="Audio" data-ar="الصوت">Audio</h3>
 
         <div class="preference-row">
-
-            <div>
-                <strong data-en="Background music"
-                        data-ar="الموسيقى الخلفية">
-                    Background music
-                </strong>
-            </div>
-
+            <strong data-en="Background music"
+                    data-ar="الموسيقى الخلفية">
+                Background music
+            </strong>
             <label class="switch">
-                <input type="checkbox" id="musicEnabled">
+                <input type="checkbox" id="musicEnabled"
+                       aria-label="Background music">
                 <span class="switch-slider"></span>
             </label>
-
         </div>
 
         <div class="volume-row">
-
             <span data-en="Music volume"
                   data-ar="مستوى الموسيقى">
                 Music volume
             </span>
-
             <span id="musicVolumeValue">40%</span>
-
         </div>
 
-        <input type="range"
-               id="musicVolume"
-               min="0"
-               max="100">
+        <input type="range" id="musicVolume"
+               min="0" max="100" aria-label="Music volume">
 
-        <label data-en="Music selection"
+        <label for="musicTrack"
+               data-en="Music selection"
                data-ar="اختيار الموسيقى">
             Music selection
         </label>
 
         <select id="musicTrack">
-
-            <option value="detective">
-                Sneaky Detective
-            </option>
-
-            <option value="undercover">
-                Undercover
-            </option>
-
-            <option value="cafe">
-                Suspicious Café
-            </option>
-
-            <option value="mission">
-                Secret Mission
-            </option>
-
+            <option value="detective">Sneaky Detective</option>
+            <option value="undercover">Undercover</option>
+            <option value="cafe">Suspicious Café</option>
+            <option value="mission">Secret Mission</option>
         </select>
 
         <div class="preference-row">
-
             <strong data-en="Sound effects"
                     data-ar="المؤثرات الصوتية">
                 Sound effects
             </strong>
-
             <label class="switch">
-                <input type="checkbox" id="sfxEnabled">
+                <input type="checkbox" id="sfxEnabled"
+                       aria-label="Sound effects">
                 <span class="switch-slider"></span>
             </label>
-
         </div>
 
         <div class="volume-row">
-
             <span data-en="Sound effect volume"
                   data-ar="مستوى المؤثرات الصوتية">
                 Sound effect volume
             </span>
-
             <span id="sfxVolumeValue">60%</span>
-
         </div>
 
-        <input type="range"
-               id="sfxVolume"
-               min="0"
-               max="100">
+        <input type="range" id="sfxVolume"
+               min="0" max="100" aria-label="Sound effect volume">
 
         <hr>
 
-        <h3 data-en="Display" data-ar="العرض">
-            Display
-        </h3>
+        <h3 data-en="Display" data-ar="العرض">Display</h3>
 
         <div class="preference-row">
-
-            <div>
-
-                <strong data-en="Dark mode"
-                        data-ar="الوضع الداكن">
-                    Dark mode
-                </strong>
-
-                <small data-en="Use a dark interface"
-                       data-ar="استخدم واجهة داكنة">
-                    Use a dark interface
-                </small>
-
-            </div>
-
+            <strong data-en="Dark mode"
+                    data-ar="الوضع الداكن">
+                Dark mode
+            </strong>
             <label class="switch">
-                <input type="checkbox" id="darkMode">
+                <input type="checkbox" id="darkMode"
+                       aria-label="Dark mode">
                 <span class="switch-slider"></span>
             </label>
-
         </div>
 
         <div class="preference-row">
-
             <div>
-
                 <strong data-en="Visual effects"
                         data-ar="المؤثرات البصرية">
                     Visual effects
                 </strong>
-
                 <small data-en="Animations and role reveal flashes"
                        data-ar="الحركات وتأثيرات كشف الأدوار">
                     Animations and role reveal flashes
                 </small>
-
             </div>
-
             <label class="switch">
-                <input type="checkbox" id="vfxEnabled">
+                <input type="checkbox" id="vfxEnabled"
+                       aria-label="Visual effects">
                 <span class="switch-slider"></span>
             </label>
-
         </div>
 
         <button id="resetPreferences"
@@ -252,91 +176,73 @@
         <button id="doneGeneral"
                 class="wide"
                 data-en="Done"
-                data-ar="تم">
-            Done
-        </button>
+                data-ar="تم">Done</button>
 
         <p class="settings-caption"
            data-en="Your preferences are saved automatically."
            data-ar="يتم حفظ إعداداتك تلقائياً.">
-
             Your preferences are saved automatically.
-
         </p>
 
     </dialog>
 
-    <!-- PARTY SETTINGS -->
-
     <dialog id="settingsDialog" class="settings-modal">
 
         <div class="settings-header">
-
             <h2 id="settingsTitle">Party settings</h2>
-
             <button id="closeSettings"
-                    class="close-settings">×</button>
-
+                    class="close-settings"
+                    aria-label="Close">×</button>
         </div>
 
-        <h3 id="categorySettingsTitle">
-            Category selection
-        </h3>
+        <h3 id="categorySettingsTitle">Category selection</h3>
 
         <label class="setting-option">
-
-            <input type="radio"
-                   name="categoryMode"
-                   value="host">
-
+            <input type="radio" name="categoryMode" value="host">
             <div>
-
-                <strong id="hostModeTitle">
-                    Leader chooses
-                </strong>
-
+                <strong id="hostModeTitle">Leader chooses</strong>
                 <small id="hostModeDescription">
-                    The leader selects the category.
+                    The party leader selects the category.
                 </small>
-
             </div>
-
         </label>
 
         <label class="setting-option">
-
-            <input type="radio"
-                   name="categoryMode"
-                   value="vote">
-
+            <input type="radio" name="categoryMode" value="vote">
             <div>
-
-                <strong id="voteModeTitle">
-                    Players vote
-                </strong>
-
+                <strong id="voteModeTitle">Players vote</strong>
                 <small id="voteModeDescription">
                     Players vote for their preferred category.
                 </small>
-
             </div>
-
         </label>
 
         <div id="tieNotice" class="tie-notice">
-
-            <strong id="tieTitle">
-                👑 Leader breaks ties
-            </strong>
-
+            <strong id="tieTitle">Leader breaks ties</strong>
             <p id="tieDescription">
                 The leader only votes to break category ties.
             </p>
-
         </div>
 
-        <p id="settingsError"
-           class="settings-error"></p>
+        <hr>
+
+        <div class="preference-row">
+            <div>
+                <strong id="writtenQuestionsTitle">
+                    Written questions
+                </strong>
+                <small id="writtenQuestionsDescription">
+                    Allow the asking player to type a question.
+                </small>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="writtenQuestions"
+                       aria-label="Written questions">
+                <span class="switch-slider"></span>
+            </label>
+        </div>
+
+        <p id="settingsError" class="settings-error"></p>
 
         <button id="saveSettings" class="wide">
             Save settings
@@ -344,24 +250,15 @@
 
     </dialog>
 
-    <!-- LEAVE CONFIRMATION -->
-
     <dialog id="leaveDialog">
-
         <h2 id="leaveTitle">Leave game?</h2>
-
-        <p id="leaveText">
-            Your progress may be lost.
-        </p>
-
+        <p id="leaveText">Your progress may be lost.</p>
         <button id="confirmLeave" class="red wide">
             Leave game
         </button>
-
         <button id="cancelLeave" class="secondary wide">
             Cancel
         </button>
-
     </dialog>
 
 </body>
