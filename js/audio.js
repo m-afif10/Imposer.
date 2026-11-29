@@ -2,107 +2,97 @@
 import {
     preferences,
     subscribePreferences
-} from "./settings.js?v=4.3";
+} from "./settings.js?v=4.4";
+
+const asset = path => new URL(
+    `../assets/${path}`, import.meta.url
+).href;
 
 const musicTracks = {
-
-    detective: new URL(
-        "../assets/music/sneaky-detective.mp3",
-        import.meta.url
-    ).href,
-
-    undercover: new URL(
-        "../assets/music/undercover.mp3",
-        import.meta.url
-    ).href,
-
-    cafe: new URL(
-        "../assets/music/suspicious-cafe.mp3",
-        import.meta.url
-    ).href,
-
-    mission: new URL(
-        "../assets/music/secret-mission.mp3",
-        import.meta.url
-    ).href
-
+    detective: asset("music/sneaky-detective.mp3"),
+    undercover: asset("music/undercover.mp3"),
+    cafe: asset("music/suspicious-cafe.mp3"),
+    mission: asset("music/secret-mission.mp3")
 };
 
 const soundEffects = {
-
-    click: new URL(
-        "../assets/sfx/click.mp3",
-        import.meta.url
-    ).href,
-
-    innocent: new URL(
-        "../assets/sfx/innocent.mp3",
-        import.meta.url
-    ).href,
-
-    imposer: new URL(
-        "../assets/sfx/imposer.mp3",
-        import.meta.url
-    ).href,
-
-    victory: new URL(
-        "../assets/sfx/victory.mp3",
-        import.meta.url
-    ).href
-
+    click: asset("sfx/click.mp3"),
+    victory: asset("sfx/victory.mp3"),
+    innocent: asset("sfx/innocent.mp3"),
+    imposer: asset("sfx/imposer.mp3")
 };
 
 const music = new Audio();
-
 music.loop = true;
 music.preload = "none";
 
-let currentTrack = null;
 let unlocked = false;
+let currentTrack = "";
+let playPending = false;
+let retryMusic = false;
 
-const activeSounds = new Set();
+const pools = {};
+
+function makeSound(source) {
+    const audio = new Audio(source);
+    audio.preload = "auto";
+    return audio;
+}
+
+function createPools() {
+    pools.click = [
+        makeSound(soundEffects.click),
+        makeSound(soundEffects.click),
+        makeSound(soundEffects.click)
+    ];
+
+    pools.victory = [
+        makeSound(soundEffects.victory)
+    ];
+}
+
+function syncMusicVolume() {
+    music.volume = preferences.musicVolume / 100;
+}
 
 async function updateMusic() {
+    syncMusicVolume();
 
-    music.volume = preferences.musicVolume / 100;
-
-    if (!preferences.musicEnabled) {
-
+    if (
+        !unlocked ||
+        !preferences.musicEnabled ||
+        document.hidden
+    ) {
         music.pause();
         return;
-
     }
 
-    const selected =
-        musicTracks[preferences.musicTrack];
+    const source = musicTracks[preferences.musicTrack];
 
-    if (!selected) return;
+    if (!source) return;
 
-    if (currentTrack !== selected) {
-
+    if (currentTrack !== source) {
         music.pause();
-
-        music.src = selected;
-        currentTrack = selected;
-
+        music.src = source;
+        currentTrack = source;
+        retryMusic = false;
     }
 
-    if (!unlocked || document.hidden) return;
+    if (!music.paused || playPending) return;
+
+    playPending = true;
+    retryMusic = false;
 
     try {
-
         await music.play();
-
     } catch {
-
-        // Missing audio or browser playback restrictions
-        // must not interrupt gameplay.
-
+        retryMusic = true;
+    } finally {
+        playPending = false;
     }
 }
 
 export function playSound(name) {
-
     if (
         !unlocked ||
         !preferences.sfxEnabled ||
@@ -110,101 +100,89 @@ export function playSound(name) {
         document.hidden
     ) return;
 
-    const source = soundEffects[name];
+    const pool = pools[name];
 
-    if (!source) return;
+    if (!pool) return;
 
-    const sound = new Audio(source);
+    const sound = pool.find(a => a.paused || a.ended)
+        || pool[0];
 
+    sound.pause();
+    sound.currentTime = 0;
     sound.volume = preferences.sfxVolume / 100;
 
-    activeSounds.add(sound);
+    sound.play().catch(() => {});
+}
 
-    const cleanup = () => {
-        activeSounds.delete(sound);
-    };
+function updateSoundPreferences() {
+    Object.values(pools).flat().forEach(sound => {
+        sound.volume = preferences.sfxVolume / 100;
 
-    sound.addEventListener("ended", cleanup, {
-        once: true
+        if (!preferences.sfxEnabled) {
+            sound.pause();
+        }
     });
-
-    sound.addEventListener("error", cleanup, {
-        once: true
-    });
-
-    sound.play().catch(cleanup);
 }
 
 export function initializeAudio() {
+    createPools();
 
-    function unlockAudio() {
-
-        unlocked = true;
-        updateMusic();
-
+    function activateAudio() {
+        if (!unlocked) {
+            unlocked = true;
+            updateMusic();
+        } else if (retryMusic) {
+            updateMusic();
+        }
     }
 
     document.addEventListener(
-        "pointerdown",
-        unlockAudio,
-        { once: true }
+        "pointerdown", activateAudio, { passive: true }
     );
 
-    document.addEventListener(
-        "keydown",
-        unlockAudio,
-        { once: true }
-    );
+    document.addEventListener("keydown", activateAudio);
 
     document.addEventListener("click", event => {
+        activateAudio();
 
-        const button = event.target.closest("button");
+        const button = event.target.closest?.("button");
 
         if (button && !button.disabled) {
-
             playSound("click");
+        }
+    }, true);
 
+    subscribePreferences((prefs, key) => {
+        if (key === "musicVolume") {
+            syncMusicVolume();
         }
 
-    });
-
-    subscribePreferences(() => {
-
-        updateMusic();
-
-        activeSounds.forEach(sound => {
-
-            if (!preferences.sfxEnabled) {
-
-                sound.pause();
-                activeSounds.delete(sound);
-
-            } else {
-
-                sound.volume =
-                    preferences.sfxVolume / 100;
-
-            }
-
-        });
-
-    });
-
-    document.addEventListener(
-        "visibilitychange",
-        () => {
-
-            if (document.hidden) {
-
-                music.pause();
-
-            } else {
-
-                updateMusic();
-
-            }
-
+        if (
+            key === "musicEnabled" ||
+            key === "musicTrack" ||
+            key === "reset"
+        ) {
+            updateMusic();
         }
-    );
+
+        if (
+            key === "sfxEnabled" ||
+            key === "sfxVolume" ||
+            key === "reset"
+        ) {
+            updateSoundPreferences();
+        }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            music.pause();
+
+            Object.values(pools).flat().forEach(
+                sound => sound.pause()
+            );
+        } else {
+            updateMusic();
+        }
+    });
 }
-
