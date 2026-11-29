@@ -1,43 +1,113 @@
 
 # Imposer
 
-**Current version: 4.2**
+Current version: 4.3
 
-Imposer is a multiplayer social deduction game inspired by Barra Al Salfa (برا السالفة).
+Imposer is a multiplayer social deduction game
+inspired by Barra Al Salfa (برا السالفة).
 
-## Play the Game
+## Play
 
 https://m-afif10.github.io/Imposer./
 
-## Game Modes
+## Features
 
-- Play Locally: Multiple players use the same device.
-- Play Online: Players join a party using a room code.
-- Supports 3–20 players.
-- Supports English and Arabic.
+- Local multiplayer on one device.
+- Online multiplayer with party codes.
+- Support for 3–20 players.
+- English and Arabic.
+- Private roles.
+- Category voting.
+- Party settings.
+- Personal settings.
+- Background music.
+- Music selection and volume controls.
+- Sound effect controls.
+- Dark mode.
+- Visual effect controls.
+- Automatically saved personal preferences.
 
-## How to Play
+## Repository structure
 
-1. Select a category.
-2. Each player receives a private role.
-3. Everyone receives the secret word except the Imposer.
-4. Players ask each other questions.
-5. Players vote to identify the Imposer.
-6. If caught, the Imposer gets one chance to guess the secret word.
+    Imposer/
+    ├── assets/
+    │   ├── music/
+    │   │   ├── secret-mission.mp3
+    │   │   ├── sneaky-detective.mp3
+    │   │   ├── suspicious-cafe.mp3
+    │   │   └── undercover.mp3
+    │   └── sfx/
+    │       ├── click.mp3
+    │       ├── imposer.mp3
+    │       ├── innocent.mp3
+    │       └── victory.mp3
+    ├── categories/
+    │   ├── categories-ar.json
+    │   └── categories-en.json
+    ├── css/
+    │   ├── dark_mode.css
+    │   └── style.css
+    ├── gamemodes/
+    │   ├── local.js
+    │   └── online.js
+    ├── icons/
+    ├── images/
+    ├── js/
+    │   ├── audio.js
+    │   ├── firebase.js
+    │   ├── game.js
+    │   └── settings.js
+    ├── index.html
+    └── README.md
 
-## File Structure
+## Version history
 
-| File | Purpose |
-|---|---|
-| index.html | Website structure |
-| style.css | Interface, colors and animations |
-| game.js | Navigation and shared functions |
-| local.js | Local game mechanics |
-| online.js | Multiplayer and party mechanics |
-| firebase.js | Firebase connection and authentication |
-| categories-en.json | English categories |
-| categories-ar.json | Arabic categories |
-| README.md | Project documentation |
+### 4.0
+
+- Online multiplayer.
+- Party codes.
+- Category voting.
+
+### 4.1
+
+- Colored category buttons.
+- Party settings popup.
+- Interface improvements.
+
+### 4.2
+
+- Separate local and online game engines.
+- Improved code organization.
+- Connection error handling.
+
+### 4.3
+
+- Organized repository folders.
+- Permanent general settings button.
+- Background music and audio controls.
+- Dark mode.
+- Visual effect controls.
+- Saved personal preferences.
+- Dark category colors.
+- Improved voting interface.
+
+## Default settings
+
+- Music: Enabled.
+- Music volume: 40%.
+- Music track: Sneaky Detective.
+- Sound effects: Enabled.
+- Sound effect volume: 60%.
+- Dark mode: Disabled.
+- Visual effects: Enabled.
+
+## Audio privacy
+
+Different sounds must not reveal private player roles.
+
+Role-specific audio files are reserved for future
+features. The current game uses button and victory
+sounds.
 
 ## Technologies
 
@@ -47,43 +117,30 @@ https://m-afif10.github.io/Imposer./
 - Firebase Realtime Database
 - Firebase Anonymous Authentication
 - GitHub Pages
+- Browser localStorage
 
-## Version History
+## Development guidelines
 
-### 4.0
-- Online multiplayer.
-- Party system and room codes.
-- Category voting.
-- Private role assignment.
-
-### 4.1
-- Colored category buttons.
-- Party settings popup.
-- Improved interface.
-
-### 4.2
-- Separated local and online game logic.
-- Improved code organization.
-- Improved error handling.
-
-## Planned Features
-
-- Cumulative scoreboard.
-- Host migration.
-- Player reconnection.
-- Prevention of repeated secret words.
-- Further interface improvements.
-
-## Development Status
-
-Imposer is under active development.
-Version 4.2 requires full multiplayer testing.
-
-## Development Guidelines
-
-- Preserve English and Arabic language support.
-- Keep local and online game logic separate.
-- Maintain compatibility with Firebase.
+- Keep the existing folder structure.
+- Preserve English and Arabic support.
+- Separate local and online game mechanics.
+- Personal settings must not affect other players.
 - Each category must contain at least five unique words.
 - Provide complete replacement files for major updates.
 - Test both game modes before releasing a new version.
+
+## Future updates
+
+- Cumulative scoreboards.
+- Host migration.
+- Player reconnection.
+- Prevention of repeated secret words.
+- Additional categories.
+- More audio tracks.
+
+## Development status
+
+Version 4.3 requires browser and multiplayer testing.
+
+Audio files must contain valid audio data and must
+be licensed for use in the game.
