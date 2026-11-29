@@ -21,13 +21,14 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
 const firebaseConfig = {
-    apiKey: "PASTE_YOUR_API_KEY_HERE",
+    apiKey: "AIzaSyB6ROTCboOZxDBz7ayis-YMUYl-2ActXL4",
     authDomain: "imposer-de284.firebaseapp.com",
     databaseURL: "https://imposer-de284-default-rtdb.europe-west1.firebasedatabase.app",
     projectId: "imposer-de284",
     storageBucket: "imposer-de284.firebasestorage.app",
     messagingSenderId: "717370462029",
-    appId: "1:717370462029:web:265c01334ec8f796cdb104"
+    appId: "1:717370462029:web:265c01334ec8f796cdb104",
+    measurementId: "G-LBNDRBV99L"
 };
 
 const app = initializeApp(firebaseConfig);
