@@ -1,1 +1,35 @@
 
+{
+    "Football": [
+        "Messi",
+        "Ronaldo",
+        "Neymar",
+        "Salah",
+        "Mbappe",
+        "Haaland"
+    ],
+    "Food": [
+        "Pizza",
+        "Burger",
+        "Pasta",
+        "Sandwich",
+        "Ice Cream",
+        "Chocolate"
+    ],
+    "Video Games": [
+        "Minecraft",
+        "Fortnite",
+        "Valorant",
+        "Roblox",
+        "Rocket League",
+        "GTA"
+    ],
+    "Animals": [
+        "Lion",
+        "Elephant",
+        "Tiger",
+        "Cat",
+        "Dog",
+        "Giraffe"
+    ]
+}
