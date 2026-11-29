@@ -10,8 +10,8 @@
 
     <title>Imposer</title>
 
-    <link rel="stylesheet" href="style.css?v=4.1">
-    <script type="module" src="game.js?v=4.1"></script>
+    <link rel="stylesheet" href="style.css?v=4.2">
+    <script type="module" src="game.js?v=4.2"></script>
 </head>
 
 <body>
@@ -31,30 +31,13 @@
                      viewBox="0 0 24 24"
                      fill="none"
                      stroke="currentColor"
-                     stroke-width="1.8"
+                     stroke-width="2"
                      stroke-linecap="round"
                      stroke-linejoin="round">
 
-                    <path d="M12 8a4 4 0 1 0 0 8
-                             4 4 0 0 0 0-8z"/>
+                    <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
 
-                    <path d="M10 2h4l.6 3
-                             2 .9 2.6-1.7
-                             2.8 2.8-1.7 2.6
-                             .9 2 2.8.6v4
-                             -3 .6-.9 2
-                             1.7 2.6-2.8 2.8
-                             -2.6-1.7-2 .9
-                             -.6 3h-4
-                             -.6-3-2-.9
-                             -2.6 1.7-2.8-2.8
-                             1.7-2.6-.9-2
-                             -3-.6v-4
-                             3-.6.9-2
-                             -1.7-2.6
-                             2.8-2.8 2.6 1.7
-                             2-.9z"
-                          transform="translate(1 1) scale(.85)"/>
+                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2a2 2 0 0 1-4 0V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.2a1.7 1.7 0 0 0 1.4-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 0 1 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.2a1.7 1.7 0 0 0 1 1.4 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 0 1 19.8 7l-.1.1A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 21 10h.2a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1z"/>
 
                 </svg>
 
@@ -94,16 +77,14 @@
         </section>
 
         <footer>
-            IMPOSER · 4.1
+            IMPOSER · 4.2
         </footer>
 
     </main>
 
     <dialog id="leaveDialog">
 
-        <h2 id="leaveTitle">
-            Leave game?
-        </h2>
+        <h2 id="leaveTitle">Leave game?</h2>
 
         <p id="leaveText">
             Your current progress may be lost.
@@ -125,9 +106,7 @@
 
         <div class="settings-header">
 
-            <h2 id="settingsTitle">
-                Party settings
-            </h2>
+            <h2 id="settingsTitle">Party settings</h2>
 
             <button id="closeSettings"
                     class="close-settings"
@@ -148,7 +127,6 @@
                    value="host">
 
             <div>
-
                 <strong id="hostModeTitle">
                     Leader chooses
                 </strong>
@@ -156,7 +134,6 @@
                 <small id="hostModeDescription">
                     The party leader selects the category.
                 </small>
-
             </div>
 
         </label>
@@ -168,7 +145,6 @@
                    value="vote">
 
             <div>
-
                 <strong id="voteModeTitle">
                     Players vote
                 </strong>
@@ -176,7 +152,6 @@
                 <small id="voteModeDescription">
                     Players vote for their preferred category.
                 </small>
-
             </div>
 
         </label>
