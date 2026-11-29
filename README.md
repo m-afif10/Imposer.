@@ -1,10 +1,10 @@
 
 # Imposer
 
-Current version: 4.3
+Current version: 4.4
 
-Imposer is a multiplayer social deduction game
-inspired by Barra Al Salfa (برا السالفة).
+Imposer is a multiplayer social deduction game inspired
+by Barra Al Salfa (برا السالفة).
 
 ## Play
 
@@ -12,38 +12,32 @@ https://m-afif10.github.io/Imposer./
 
 ## Features
 
-- Local multiplayer on one device.
-- Online multiplayer with party codes.
+- Local and online multiplayer.
 - Support for 3–20 players.
 - English and Arabic.
-- Private roles.
-- Category voting.
-- Party settings.
-- Personal settings.
-- Background music.
-- Music selection and volume controls.
-- Sound effect controls.
-- Dark mode.
-- Visual effect controls.
-- Automatically saved personal preferences.
+- Private roles and secret words.
+- Online parties with room codes.
+- Optional category voting.
+- Complete question rotations.
+- Optional written online questions.
+- Outlined voting buttons.
+- Vote confirmation.
+- Dictionary meanings and optional word photos.
+- Background music and sound effects.
+- Dark mode and visual effect controls.
+- Automatically saved personal settings.
 
 ## Repository structure
 
     Imposer/
     ├── assets/
     │   ├── music/
-    │   │   ├── secret-mission.mp3
-    │   │   ├── sneaky-detective.mp3
-    │   │   ├── suspicious-cafe.mp3
-    │   │   └── undercover.mp3
     │   └── sfx/
-    │       ├── click.mp3
-    │       ├── imposer.mp3
-    │       ├── innocent.mp3
-    │       └── victory.mp3
     ├── categories/
     │   ├── categories-ar.json
-    │   └── categories-en.json
+    │   ├── categories-en.json
+    │   ├── dictionary-ar.json
+    │   └── dictionary-en.json
     ├── css/
     │   ├── dark_mode.css
     │   └── style.css
@@ -52,6 +46,7 @@ https://m-afif10.github.io/Imposer./
     │   └── online.js
     ├── icons/
     ├── images/
+    │   └── words/ (optional future photos)
     ├── js/
     │   ├── audio.js
     │   ├── firebase.js
@@ -64,9 +59,9 @@ https://m-afif10.github.io/Imposer./
 
 ### 4.0
 
-- Online multiplayer.
-- Party codes.
+- Online multiplayer and parties.
 - Category voting.
+- Private roles.
 
 ### 4.1
 
@@ -78,36 +73,75 @@ https://m-afif10.github.io/Imposer./
 
 - Separate local and online game engines.
 - Improved code organization.
-- Connection error handling.
 
 ### 4.3
 
 - Organized repository folders.
-- Permanent general settings button.
-- Background music and audio controls.
+- General settings.
+- Background music and sound effects.
 - Dark mode.
-- Visual effect controls.
+- VFX controls.
 - Saved personal preferences.
-- Dark category colors.
-- Improved voting interface.
 
-## Default settings
+### 4.4
 
-- Music: Enabled.
-- Music volume: 40%.
-- Music track: Sneaky Detective.
-- Sound effects: Enabled.
-- Sound effect volume: 60%.
-- Dark mode: Disabled.
-- Visual effects: Enabled.
+- Removed expensive popup background blur.
+- Reusable audio objects.
+- Optimized preference saving.
+- Reduced unnecessary screen rendering.
+- Complete question rotations.
+- Synchronized online question turns.
+- Optional written questions.
+- Emphasized player names.
+- Outlined voting buttons.
+- Local vote confirmation.
+- Optional dictionary meanings and word photos.
+- Updated Firebase security rules.
+- Host round cancellation.
 
-## Audio privacy
+## Question system
 
-Different sounds must not reveal private player roles.
+Each player asks every other player exactly once
+during a complete question rotation.
 
-Role-specific audio files are reserved for future
-features. The current game uses button and victory
-sounds.
+Total questions = players × (players - 1).
+
+Players never ask themselves.
+
+The host can advance online question turns.
+Early voting is available with confirmation.
+
+Written questions are optional and disabled by default.
+
+Only the current asking player can submit a question.
+Written questions have a maximum of 240 characters.
+
+## Dictionary system
+
+Definitions and photos are optional.
+
+Dictionary files are separate from category files.
+
+Dictionary entries are organized by category and word.
+Entries can contain a meaning and an image path.
+
+Example:
+
+    {
+        "Food": {
+            "Pizza": {
+                "meaning": "A flat bread with toppings.",
+                "image": "images/words/pizza.jpg"
+            }
+        }
+    }
+
+Images must be stored in images/words/.
+
+Missing entries do not create empty dictionary cards.
+
+Dictionary information is not shown to the Imposer
+during private role reveals.
 
 ## Technologies
 
@@ -119,28 +153,28 @@ sounds.
 - GitHub Pages
 - Browser localStorage
 
-## Development guidelines
-
-- Keep the existing folder structure.
-- Preserve English and Arabic support.
-- Separate local and online game mechanics.
-- Personal settings must not affect other players.
-- Each category must contain at least five unique words.
-- Provide complete replacement files for major updates.
-- Test both game modes before releasing a new version.
-
 ## Future updates
 
-- Cumulative scoreboards.
+- Cumulative scoreboard.
 - Host migration.
 - Player reconnection.
 - Prevention of repeated secret words.
 - Additional categories.
-- More audio tracks.
+- Expanded dictionary content and photos.
+
+## Development guidelines
+
+- Preserve the existing folder structure.
+- Preserve Arabic and English support.
+- Keep local and online mechanics separate.
+- Keep personal settings independent for each player.
+- Maintain Firebase security rules.
+- Never reveal private roles through sound effects.
+- Provide complete replacement files for major updates.
+- Test both game modes before releasing updates.
 
 ## Development status
 
-Version 4.3 requires browser and multiplayer testing.
-
-Audio files must contain valid audio data and must
-be licensed for use in the game.
+Version 4.4 requires browser and multiplayer testing.
+Firebase rules must be compatible with version 4.4.
+All players should use the same game version.
