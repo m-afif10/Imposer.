@@ -357,3 +357,355 @@ footer {
         transition: none !important;
     }
 }
+
+/* =========================================
+   IMPOSER 4.1 — PARTY SETTINGS
+   ========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+header {
+    position: relative;
+    min-height: 54px;
+}
+
+.gear-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 8px;
+    background: transparent;
+    color: #7855e9;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.gear-button span {
+    font-size: 10px;
+    font-weight: 650;
+    color: #716986;
+}
+
+.gear-button svg {
+    transition: transform 0.3s ease;
+}
+
+.gear-button:hover svg {
+    transform: rotate(35deg);
+}
+
+.gear-button:hover {
+    background: #f5f1ff;
+}
+
+.settings-modal {
+    width: min(92vw, 440px);
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding: 26px;
+    border: none;
+    border-radius: 28px;
+    background: #ffffff;
+    color: #242039;
+    box-shadow: 0 20px 80px #24203933;
+}
+
+.settings-modal[open] {
+    animation: settingsOpen 0.22s ease-out;
+}
+
+.settings-modal::backdrop {
+    background: rgba(25, 20, 45, 0.48);
+    backdrop-filter: blur(4px);
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.settings-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-heading svg {
+    color: #7855e9;
+    flex-shrink: 0;
+}
+
+.settings-heading h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.close-settings {
+    background: #f1eef9;
+    color: #716986;
+    font-size: 24px;
+    padding: 4px 13px;
+    border-radius: 12px;
+}
+
+.settings-divider {
+    height: 1px;
+    background: #eee9f5;
+    margin: 20px 0;
+}
+
+.setting-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    margin: 12px 0;
+    border: 2px solid #eee9f5;
+    border-radius: 18px;
+    background: #faf9fd;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.setting-option:has(input:checked) {
+    background: #f1ebff;
+    border-color: #7855e9;
+}
+
+.setting-option input {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #7855e9;
+}
+
+.setting-option strong {
+    display: block;
+    font-size: 15px;
+}
+
+.setting-option small {
+    display: block;
+    color: #716986;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.tie-notice {
+    padding: 15px;
+    margin: 16px 0;
+    background: #fff7e3;
+    border: 1px solid #f0dfb2;
+    border-radius: 16px;
+}
+
+.tie-notice strong {
+    font-size: 14px;
+    color: #85601e;
+}
+
+.tie-notice p {
+    font-size: 13px;
+    color: #85601e;
+    margin: 6px 0 0;
+}
+
+.settings-error {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.settings-error:empty {
+    display: none;
+}
+
+@keyframes settingsOpen {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================
+   IMPOSER 4.1 — CATEGORY BUTTONS
+   ========================================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+}
+
+.grid .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    min-height: 135px;
+    padding: 18px;
+
+    border: 2px solid var(--tile-border);
+    border-radius: 22px;
+
+    background: var(--tile-bg);
+    color: var(--tile-text);
+
+    box-shadow: 0 4px 0 var(--tile-border);
+
+    font-size: 18px;
+    font-weight: 800;
+    text-align: start;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.grid .tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 var(--tile-border);
+}
+
+.grid .tile:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.grid .tile.selected {
+    border: 3px solid var(--tile-text);
+    box-shadow: 0 4px 0 var(--tile-text);
+}
+
+.tile-icon {
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.tile-name {
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+.tile-check {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+    background: var(--tile-text);
+    color: white;
+    font-size: 14px;
+}
+
+
+/* Category color palette */
+
+.grid .tile:nth-child(8n+1) {
+    --tile-bg: #d4f4e5;
+    --tile-border: #a6dfc4;
+    --tile-text: #216a4a;
+}
+
+.grid .tile:nth-child(8n+2) {
+    --tile-bg: #ffe3a8;
+    --tile-border: #f1ca77;
+    --tile-text: #87571d;
+}
+
+.grid .tile:nth-child(8n+3) {
+    --tile-bg: #e8ddff;
+    --tile-border: #cbb5f8;
+    --tile-text: #6040a8;
+}
+
+.grid .tile:nth-child(8n+4) {
+    --tile-bg: #d9edff;
+    --tile-border: #b2d6f8;
+    --tile-text: #275b8e;
+}
+
+.grid .tile:nth-child(8n+5) {
+    --tile-bg: #ffdce9;
+    --tile-border: #f4b9d1;
+    --tile-text: #a23f65;
+}
+
+.grid .tile:nth-child(8n+6) {
+    --tile-bg: #ffdfcb;
+    --tile-border: #f4bda0;
+    --tile-text: #9c4b24;
+}
+
+.grid .tile:nth-child(8n+7) {
+    --tile-bg: #d9f5f4;
+    --tile-border: #a9dfdc;
+    --tile-text: #226b69;
+}
+
+.grid .tile:nth-child(8n+8) {
+    --tile-bg: #eee4dc;
+    --tile-border: #d8c5b5;
+    --tile-text: #795940;
+}
+
+@media (min-width: 650px) {
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .grid .tile {
+        min-height: 115px;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .gear-button {
+        padding: 4px;
+    }
+
+    .gear-button svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    header .logo {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-modal,
+    .grid .tile,
+    .gear-button svg {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
