@@ -1,1 +1,99 @@
 
+.dark-mode {
+    color-scheme: dark;
+
+    --purple: #7855e9;
+    --text: #f3eefb;
+    --muted: #afa6c1;
+    --green: #86efac;
+    --red: #fca5a5;
+
+    --background: #15121e;
+    --surface: #211c2e;
+    --input: #201b2b;
+    --border: #393149;
+    --secondary: #302740;
+    --secondary-text: #d8cbfa;
+}
+
+.dark-mode .logo span,
+.dark-mode .code,
+.dark-mode .gear-button {
+    color: #b49aff;
+}
+
+.dark-mode .mascot {
+    background: #392b57;
+}
+
+.dark-mode .local {
+    background: #203e32;
+    color: #a5e4bb;
+}
+
+.dark-mode .exit {
+    background: #492630;
+    color: #fca5a5;
+}
+
+.dark-mode .room-code {
+    background: #302441;
+}
+
+.dark-mode .mode-notice {
+    background: #302441;
+    color: #d2bfff;
+}
+
+.dark-mode .secret {
+    background: #302441;
+    color: #e2d4ff;
+}
+
+.dark-mode .secret.innocent {
+    background: #173d2b;
+    color: #86efac;
+}
+
+.dark-mode .secret.imposer {
+    background: #47242d;
+    color: #fca5a5;
+}
+
+.dark-mode .tie-notice {
+    background: #41351f;
+    border-color: #69542e;
+    color: #f4d78e;
+}
+
+.dark-mode .tile {
+    background: var(--tile-dark-bg, #302441);
+    color: var(--tile-dark-text, #d2bfff);
+    border-color: var(--tile-dark-border, #59477a);
+    box-shadow: 0 4px 0
+        var(--tile-dark-border, #59477a);
+}
+
+.dark-mode .tile.selected {
+    border-color: var(--tile-dark-text, #d2bfff);
+    box-shadow: 0 4px 0
+        var(--tile-dark-text, #d2bfff);
+}
+
+.dark-mode .tile-check {
+    background: var(--tile-dark-text, #d2bfff);
+    color: #15121e;
+}
+
+.dark-mode dialog {
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 80px #0008;
+}
+
+.dark-mode dialog::backdrop {
+    background: #0009;
+}
+
+.dark-mode .settings-error {
+    color: #fca5a5;
+}
