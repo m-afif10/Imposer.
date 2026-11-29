@@ -1,76 +1,62 @@
 
 export function createLocalGame(ctx) {
-
     const {
-        game,
-        t,
-        esc,
-        shuffle,
-        button,
-        back,
-        grid,
-        flash,
-        playSound
+        game, t, esc, shuffle, button, back, grid,
+        flash, playSound, roleCard, wordInformation,
+        turnPanel, questionSchedule, questionPanel,
+        confirmEarly, voteOption
     } = ctx;
 
     let names = ["", "", ""];
     let local = {};
 
     function reset() {
-
-        local = {};
         names = ["", "", ""];
-
+        local = {};
     }
 
     function startLocal() {
+        const words = game.categories[game.selected];
 
-        if (!game.categories[game.selected]) {
-
+        if (!words || words.length < 5) {
             throw Error(t(
-                "Select a category first.",
-                "اختر التصنيف أولاً."
+                "Select a valid category.",
+                "اختر تصنيفاً صالحاً."
             ));
-
         }
 
         const players = names.map((name, i) =>
-
-            name.trim() ||
-            t("Player ", "لاعب ") + (i + 1)
-
+            name.trim() || t("Player ", "لاعب ") + (i + 1)
         );
 
         local = {
-
             players,
-
-            secret: shuffle(
-                game.categories[game.selected]
-            )[0],
-
-            spy: Math.floor(
-                Math.random() * players.length
-            ),
-
+            category: game.selected,
+            secret: shuffle(words)[0],
+            spy: Math.floor(Math.random() * players.length),
             index: 0,
             turn: 0,
+            questions: questionSchedule(
+                players.map((_, i) => i)
+            ),
             votes: [],
+            pendingVote: null,
             phase: "pass",
             tie: false
-
         };
 
         game.page = "localGame";
     }
 
+    function finish(won) {
+        local.won = won;
+        local.phase = "result";
+        playSound("victory");
+    }
+
     function categoryScreen() {
-
         return `
-
-            <h1>
-                ${t("Pick a category", "اختر التصنيف")}
-            </h1>
+            <h1>${t("Pick a category", "اختر التصنيف")}</h1>
 
             ${grid(
                 Object.keys(game.categories),
@@ -80,9 +66,7 @@ export function createLocalGame(ctx) {
 
             ${button(
                 t("Confirm category", "تأكيد التصنيف"),
-                "setup",
-                "",
-                !game.selected
+                "setup", "", !game.selected
             )}
 
             ${back("home")}
@@ -90,36 +74,26 @@ export function createLocalGame(ctx) {
     }
 
     function setupScreen() {
-
         return `
-
-            <h1>
-                ${t("Who is playing?", "مين يلعب؟")}
-            </h1>
+            <h1>${t("Who is playing?", "مين يلعب؟")}</h1>
 
             ${names.map((name, i) => `
-
                 <div class="row">
-
                     <input data-name="${i}"
                            maxlength="24"
                            value="${esc(name)}"
                            placeholder="${t("Player", "لاعب")} ${i + 1}">
 
-                    ${names.length > 3
-                        ? `<button class="mini"
-                                   data-action="remove:${i}">×</button>`
-                        : ""}
-
+                    ${names.length > 3 ? `
+                        <button class="mini"
+                                data-action="remove:${i}">×</button>
+                    ` : ""}
                 </div>
-
             `).join("")}
 
             ${button(
                 t("+ Add player", "+ إضافة لاعب"),
-                "add",
-                "secondary",
-                names.length >= 20
+                "add", "secondary", names.length >= 20
             )}
 
             ${button(
@@ -131,34 +105,59 @@ export function createLocalGame(ctx) {
         `;
     }
 
-    function finish(won) {
+    function startVoting(tie = false) {
+        local.index = 0;
+        local.votes = [];
+        local.pendingVote = null;
+        local.tie = tie;
+        local.phase = "passvote";
+    }
 
-        local.won = won;
-        local.phase = "result";
+    function questionScreen() {
+        const l = local;
+        const pair = l.questions[l.turn];
+        const last = l.turn === l.questions.length - 1;
 
-        playSound("victory");
+        return `
+            ${questionPanel(
+                l.players[pair.asker],
+                l.players[pair.answerer],
+                l.turn,
+                l.questions.length
+            )}
 
+            <p class="center">
+                ${t(
+                    "Ask a question without revealing the secret word.",
+                    "اسأل سؤالاً دون كشف الكلمة السرية."
+                )}
+            </p>
+
+            ${!last ? button(
+                t("Next question", "السؤال التالي"),
+                "localQuestion"
+            ) : ""}
+
+            ${button(
+                last
+                    ? t("Start voting", "ابدأ التصويت")
+                    : t("Start voting early", "ابدأ التصويت مبكراً"),
+                "localVoting",
+                last ? "" : "secondary"
+            )}
+        `;
     }
 
     function localScreen() {
-
         const l = local;
-        const name = i => esc(l.players[i]);
 
-        if (l.phase === "pass") {
-
-            return `
-
-                <div class="center">
-
-                    <p>
-                        ${t(
-                            "Pass the device to",
-                            "سلم الجهاز إلى"
-                        )}
-                    </p>
-
-                    <h1>${name(l.index)}</h1>
+        switch (l.phase) {
+            case "pass":
+                return `
+                    ${turnPanel(
+                        t("PASS THE DEVICE TO", "سلم الجهاز إلى"),
+                        l.players[l.index]
+                    )}
 
                     <div class="secret">🔒</div>
 
@@ -166,393 +165,315 @@ export function createLocalGame(ctx) {
                         t("Reveal role", "اكشف دورك"),
                         "localReveal"
                     )}
+                `;
 
-                </div>
-            `;
-        }
+            case "reveal":
+                return `
+                    ${turnPanel(
+                        t("YOUR ROLE", "دورك"),
+                        l.players[l.index]
+                    )}
 
-        if (l.phase === "reveal") {
-
-            const spy = l.index === l.spy;
-
-            return `
-
-                <div class="center">
-
-                    <h1>${name(l.index)}</h1>
-
-                    <div class="secret ${spy
-                        ? "imposer"
-                        : "innocent"}">
-
-                        ${spy
-                            ? t(
-                                "You are the Imposer!",
-                                "أنت برا السالفة!"
-                            )
-                            : esc(l.secret)}
-
-                    </div>
+                    ${roleCard(
+                        l.index === l.spy,
+                        l.secret,
+                        l.category
+                    )}
 
                     ${button(
                         t("Hide and pass", "إخفاء وتسليم"),
                         "localNext"
                     )}
+                `;
 
-                </div>
-            `;
-        }
+            case "questions":
+                return questionScreen();
 
-        if (l.phase === "questions") {
+            case "passvote":
+                return `
+                    ${l.tie ? `
+                        <div class="mode-notice">
+                            ${t(
+                                "Voting tie. Vote again.",
+                                "تعادل في التصويت. صوتوا مجدداً."
+                            )}
+                        </div>
+                    ` : ""}
 
-            return `
-
-                <h1>
-                    ${name(l.turn % l.players.length)}
-                </h1>
-
-                <p>
-                    ${t("Ask this player", "اسأل هذا اللاعب")}
-                </p>
-
-                <div class="secret">
-
-                    ${name(
-                        (l.turn + 1) % l.players.length
+                    ${turnPanel(
+                        t("PASS THE DEVICE TO", "سلم الجهاز إلى"),
+                        l.players[l.index]
                     )}
 
-                </div>
+                    <div class="secret">🔒</div>
 
-                ${button(
-                    t("Next question", "السؤال التالي"),
-                    "localQuestion"
-                )}
+                    ${button(
+                        t("Vote now", "صوت الآن"),
+                        "localReady"
+                    )}
+                `;
 
-                ${button(
-                    t("Start voting", "ابدأ التصويت"),
-                    "localVoting",
-                    "secondary"
-                )}
+            case "vote":
+                return `
+                    ${turnPanel(
+                        t("CURRENT VOTER", "دور التصويت"),
+                        l.players[l.index]
+                    )}
 
-            `;
-        }
-
-        if (l.phase === "passvote") {
-
-            return `
-
-                ${l.tie ? `
-
-                    <div class="mode-notice">
-                        ${t(
-                            "Voting tie. Vote again.",
-                            "تعادل في التصويت. صوتوا مجدداً."
-                        )}
-                    </div>
-
-                ` : ""}
-
-                <h1>${name(l.index)}</h1>
-
-                <div class="secret">🔒</div>
-
-                ${button(
-                    t("Vote now", "صوت الآن"),
-                    "localReady"
-                )}
-
-            `;
-        }
-
-        if (l.phase === "vote") {
-
-            return `
-
-                <h1>${name(l.index)}</h1>
-
-                <p>
-                    ${t(
+                    <h2>${t(
                         "Who is the Imposer?",
                         "مين برا السالفة؟"
-                    )}
-                </p>
+                    )}</h2>
 
-                ${l.players.map((p, i) =>
-
-                    i === l.index ? "" :
-
-                        button(
-                            esc(p),
-                            `localVote:${i}`,
-                            "secondary"
+                    ${l.players.map((name, i) =>
+                        i === l.index ? "" : voteOption(
+                            name,
+                            `localPick:${i}`,
+                            l.pendingVote === i
                         )
+                    ).join("")}
 
-                ).join("")}
-
-            `;
-        }
-
-        if (l.phase === "guess") {
-
-            return `
-
-                <h1>${name(l.spy)}</h1>
-
-                <p>
-                    ${t(
-                        "Guess the secret word",
-                        "خمن الكلمة"
+                    ${button(
+                        t("Confirm vote", "تأكيد التصويت"),
+                        "localConfirm",
+                        "",
+                        l.pendingVote === null
                     )}
-                </p>
+                `;
 
-                ${l.choices.map((w, i) =>
+            case "guess":
+                return `
+                    ${turnPanel(
+                        t("FINAL GUESS", "التخمين الأخير"),
+                        l.players[l.spy],
+                        true
+                    )}
 
-                    button(
-                        esc(w),
-                        `localGuess:${i}`,
-                        "secondary"
-                    )
+                    <p>${t(
+                        "Guess the secret word.",
+                        "خمن الكلمة السرية."
+                    )}</p>
 
-                ).join("")}
+                    ${l.choices.map((word, i) =>
+                        voteOption(word, `localGuess:${i}`)
+                    ).join("")}
+                `;
 
-            `;
-        }
+            case "result":
+                return `
+                    <div class="center">
 
-        if (l.phase === "result") {
-
-            return `
-
-                <div class="center">
-
-                    <h1>
-
-                        ${l.won
-
+                        <h1>${l.won
                             ? t(
                                 "Imposer wins!",
                                 "برا السالفة فاز!"
                             )
-
                             : t(
                                 "Group wins!",
                                 "المجموعة فازت!"
-                            )}
+                            )
+                        }</h1>
 
-                    </h1>
+                        ${turnPanel(
+                            t("THE IMPOSER", "برا السالفة"),
+                            l.players[l.spy],
+                            true
+                        )}
 
-                    <p>
-                        ${t("Imposer", "برا السالفة")}:
-                        ${name(l.spy)}
-                    </p>
+                        <div class="secret innocent">
+                            ${esc(l.secret)}
+                        </div>
 
-                    <div class="secret innocent">
-                        ${esc(l.secret)}
+                        ${wordInformation(l.category, l.secret)}
+
+                        ${button(
+                            t("Next round", "جولة جديدة"),
+                            "localStart"
+                        )}
+
+                        ${button(
+                            t("Main menu", "القائمة الرئيسية"),
+                            "exit", "secondary"
+                        )}
+
                     </div>
+                `;
 
-                    ${button(
-                        t("Next round", "جولة جديدة"),
-                        "localStart"
-                    )}
-
-                    ${button(
-                        t("Main menu", "القائمة الرئيسية"),
-                        "exit",
-                        "secondary"
-                    )}
-
-                </div>
-
-            `;
+            default:
+                return "";
         }
-
-        return "";
     }
 
     function resolveLocalVotes() {
-
         const counts = local.players.map((_, i) =>
-
             local.votes.filter(v => v === i).length
-
         );
 
-        const max = Math.max(...counts);
+        const maximum = Math.max(...counts);
 
-        const top = counts.map((n, i) =>
-
-            n === max ? i : -1
-
+        const winners = counts.map((n, i) =>
+            n === maximum ? i : -1
         ).filter(i => i >= 0);
 
-        if (top.length !== 1) {
-
-            local.index = 0;
-            local.votes = [];
-            local.tie = true;
-            local.phase = "passvote";
-
-        } else if (top[0] !== local.spy) {
-
-            finish(true);
-
-        } else {
-
-            local.choices = shuffle([
-
-                local.secret,
-
-                ...shuffle(
-
-                    game.categories[game.selected]
-
-                        .filter(w => w !== local.secret)
-
-                ).slice(0, 4)
-
-            ]);
-
-            local.phase = "guess";
-
+        if (winners.length !== 1) {
+            startVoting(true);
+            return;
         }
+
+        if (winners[0] !== local.spy) {
+            finish(true);
+            return;
+        }
+
+        local.choices = shuffle([
+            local.secret,
+
+            ...shuffle(
+                game.categories[local.category]
+                    .filter(word => word !== local.secret)
+            ).slice(0, 4)
+        ]);
+
+        local.phase = "guess";
     }
 
     function input(element) {
-
         if (element.dataset.name !== undefined) {
-
             names[Number(element.dataset.name)] =
                 element.value;
-
         }
     }
 
     async function action(command, index) {
+        switch (command) {
+            case "select":
+                game.selected =
+                    Object.keys(game.categories)[index];
+                break;
 
-        if (command === "select") {
+            case "setup":
+                if (game.selected) game.page = "setup";
+                break;
 
-            game.selected =
-                Object.keys(game.categories)[index];
+            case "add":
+                if (names.length < 20) names.push("");
+                break;
 
-        } else if (command === "setup") {
+            case "remove":
+                if (
+                    names.length > 3 &&
+                    Number.isInteger(index) &&
+                    index >= 0 &&
+                    index < names.length
+                ) {
+                    names.splice(index, 1);
+                }
+                break;
 
-            if (game.selected) {
-                game.page = "setup";
-            }
+            case "localStart":
+                startLocal();
+                break;
 
-        } else if (command === "add") {
+            case "localReveal":
+                if (local.phase === "pass") {
+                    local.phase = "reveal";
+                    flash(local.index === local.spy);
+                }
+                break;
 
-            if (names.length < 20) {
-                names.push("");
-            }
+            case "localNext":
+                if (local.phase === "reveal") {
+                    local.index++;
 
-        } else if (command === "remove") {
+                    local.phase =
+                        local.index < local.players.length
+                            ? "pass"
+                            : "questions";
+                }
+                break;
 
-            if (names.length > 3) {
-                names.splice(index, 1);
-            }
+            case "localQuestion":
+                if (
+                    local.phase === "questions" &&
+                    local.turn < local.questions.length - 1
+                ) {
+                    local.turn++;
+                }
+                break;
 
-        } else if (command === "localStart") {
+            case "localVoting":
+                if (
+                    local.phase === "questions" &&
+                    confirmEarly(
+                        local.turn, local.questions.length
+                    )
+                ) {
+                    startVoting();
+                }
+                break;
 
-            startLocal();
+            case "localReady":
+                if (local.phase === "passvote") {
+                    local.pendingVote = null;
+                    local.phase = "vote";
+                }
+                break;
 
-        } else if (
-            command === "localReveal" &&
-            local.phase === "pass"
-        ) {
+            case "localPick":
+                if (
+                    local.phase === "vote" &&
+                    Number.isInteger(index) &&
+                    index >= 0 &&
+                    index < local.players.length &&
+                    index !== local.index
+                ) {
+                    local.pendingVote = index;
+                }
+                break;
 
-            local.phase = "reveal";
-            flash(local.index === local.spy);
+            case "localConfirm":
+                if (
+                    local.phase !== "vote" ||
+                    local.pendingVote === null
+                ) break;
 
-        } else if (
-            command === "localNext" &&
-            local.phase === "reveal"
-        ) {
+                local.votes.push(local.pendingVote);
 
-            local.index++;
+                local.pendingVote = null;
+                local.index++;
 
-            local.phase =
-                local.index < local.players.length
+                if (local.index < local.players.length) {
+                    local.phase = "passvote";
+                } else {
+                    resolveLocalVotes();
+                }
+                break;
 
-                    ? "pass"
-                    : "questions";
-
-        } else if (command === "localQuestion") {
-
-            local.turn++;
-
-        } else if (command === "localVoting") {
-
-            local.index = 0;
-            local.votes = [];
-            local.tie = false;
-            local.phase = "passvote";
-
-        } else if (command === "localReady") {
-
-            local.phase = "vote";
-
-        } else if (
-            command === "localVote" &&
-            local.phase === "vote"
-        ) {
-
-            if (
-                !Number.isInteger(index) ||
-                index === local.index ||
-                index < 0 ||
-                index >= local.players.length
-            ) return;
-
-            local.votes.push(index);
-            local.index++;
-
-            if (local.index < local.players.length) {
-
-                local.phase = "passvote";
-
-            } else {
-
-                resolveLocalVotes();
-
-            }
-
-        } else if (
-            command === "localGuess" &&
-            local.phase === "guess"
-        ) {
-
-            if (local.choices[index] === undefined) {
-                return;
-            }
-
-            finish(
-                local.choices[index] === local.secret
-            );
-
+            case "localGuess":
+                if (
+                    local.phase === "guess" &&
+                    local.choices[index] !== undefined
+                ) {
+                    finish(local.choices[index] === local.secret);
+                }
+                break;
         }
     }
 
     function render() {
-
-        if (game.page === "localCategories") {
-            return categoryScreen();
+        switch (game.page) {
+            case "localCategories":
+                return categoryScreen();
+            case "setup":
+                return setupScreen();
+            case "localGame":
+                return localScreen();
+            default:
+                return "";
         }
-
-        if (game.page === "setup") {
-            return setupScreen();
-        }
-
-        if (game.page === "localGame") {
-            return localScreen();
-        }
-
-        return "";
     }
 
     return {
-        render,
-        action,
-        input,
-        reset
+        render, action, input, reset
     };
 }
