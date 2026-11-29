@@ -5,14 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
-
     <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
     <title>Imposer</title>
 
-    <link rel="stylesheet" href="style.css">
-    <script type="module" src="game.js"></script>
+    <link rel="stylesheet" href="style.css?v=4.1">
+    <script type="module" src="game.js?v=4.1"></script>
 </head>
 
 <body>
@@ -23,53 +22,45 @@
 
         <header>
 
-<button id="partySettings"
-        class="gear-button"
-        aria-label="Party settings"
-        hidden>
+            <button id="partySettings"
+                    class="gear-button"
+                    aria-label="Party settings"
+                    hidden>
 
-    <svg width="27" height="27"
-         viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="1.8"
-         stroke-linecap="round"
-         stroke-linejoin="round">
+                <svg width="28" height="28"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
 
-        <path d="M12 8.5a3.5 3.5 0 1 0 0 7
-                 3.5 3.5 0 0 0 0-7z"/>
+                    <path d="M12 8a4 4 0 1 0 0 8
+                             4 4 0 0 0 0-8z"/>
 
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82
-                 l.06.06a2 2 0 0 1 0 2.83
-                 2 2 0 0 1-2.83 0l-.06-.06
-                 a1.65 1.65 0 0 0-1.82-.33
-                 1.65 1.65 0 0 0-1 1.51V21
-                 a2 2 0 0 1-4 0v-.08
-                 a1.65 1.65 0 0 0-1-1.51
-                 1.65 1.65 0 0 0-1.82.33l-.06.06
-                 a2 2 0 0 1-2.83-2.83l.06-.06
-                 A1.65 1.65 0 0 0 4.76 15
-                 1.65 1.65 0 0 0 3.25 14H3
-                 a2 2 0 0 1 0-4h.08
-                 a1.65 1.65 0 0 0 1.51-1
-                 1.65 1.65 0 0 0-.33-1.82l-.06-.06
-                 a2 2 0 0 1 2.83-2.83l.06.06
-                 A1.65 1.65 0 0 0 9 4.68
-                 1.65 1.65 0 0 0 10 3.17V3
-                 a2 2 0 0 1 4 0v.08
-                 a1.65 1.65 0 0 0 1 1.51
-                 1.65 1.65 0 0 0 1.82-.33l.06-.06
-                 a2 2 0 0 1 2.83 2.83l-.06.06
-                 A1.65 1.65 0 0 0 19.32 9
-                 1.65 1.65 0 0 0 20.83 10H21
-                 a2 2 0 0 1 0 4h-.08
-                 a1.65 1.65 0 0 0-1.52 1z"/>
+                    <path d="M10 2h4l.6 3
+                             2 .9 2.6-1.7
+                             2.8 2.8-1.7 2.6
+                             .9 2 2.8.6v4
+                             -3 .6-.9 2
+                             1.7 2.6-2.8 2.8
+                             -2.6-1.7-2 .9
+                             -.6 3h-4
+                             -.6-3-2-.9
+                             -2.6 1.7-2.8-2.8
+                             1.7-2.6-.9-2
+                             -3-.6v-4
+                             3-.6.9-2
+                             -1.7-2.6
+                             2.8-2.8 2.6 1.7
+                             2-.9z"
+                          transform="translate(1 1) scale(.85)"/>
 
-    </svg>
+                </svg>
 
-    <span id="settingsLabel">Settings</span>
+                <span id="settingsLabel">Settings</span>
 
-</button>
+            </button>
 
             <div class="logo">
                 imposer<span>.</span>
@@ -81,13 +72,16 @@
                     عربي
                 </button>
 
-                <button id="fullscreen" class="mini"
+                <button id="fullscreen"
+                        class="mini"
                         aria-label="Full screen">
                     ⛶
                 </button>
 
-                <button id="exit" class="exit"
-                        aria-label="Leave game">
+                <button id="exit"
+                        class="exit"
+                        aria-label="Leave game"
+                        hidden>
                     ↪
                 </button>
 
@@ -100,7 +94,7 @@
         </section>
 
         <footer>
-            IMPOSER · 4.0
+            IMPOSER · 4.1
         </footer>
 
     </main>
@@ -125,83 +119,88 @@
 
     </dialog>
 
-<dialog id="settingsDialog" class="settings-modal">
+    <dialog id="settingsDialog"
+            class="settings-modal"
+            aria-labelledby="settingsTitle">
 
-    <div class="settings-header">
-        <div class="settings-heading">
-            <svg width="24" height="24" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor"
-                 stroke-width="2" stroke-linecap="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 2v3M12 19v3M2 12h3M19 12h3
-                         M5 5l2 2M17 17l2 2
-                         M5 19l2-2M17 7l2-2"/>
-                <circle cx="12" cy="12" r="8"/>
-            </svg>
+        <div class="settings-header">
 
-            <h2 id="settingsTitle">Party settings</h2>
+            <h2 id="settingsTitle">
+                Party settings
+            </h2>
+
+            <button id="closeSettings"
+                    class="close-settings"
+                    aria-label="Close settings">
+                ×
+            </button>
+
         </div>
 
-        <button id="closeSettings" class="close-settings">
-            ×
+        <h3 id="categorySettingsTitle">
+            Category selection
+        </h3>
+
+        <label class="setting-option">
+
+            <input type="radio"
+                   name="categoryMode"
+                   value="host">
+
+            <div>
+
+                <strong id="hostModeTitle">
+                    Leader chooses
+                </strong>
+
+                <small id="hostModeDescription">
+                    The party leader selects the category.
+                </small>
+
+            </div>
+
+        </label>
+
+        <label class="setting-option">
+
+            <input type="radio"
+                   name="categoryMode"
+                   value="vote">
+
+            <div>
+
+                <strong id="voteModeTitle">
+                    Players vote
+                </strong>
+
+                <small id="voteModeDescription">
+                    Players vote for their preferred category.
+                </small>
+
+            </div>
+
+        </label>
+
+        <div id="tieNotice" class="tie-notice">
+
+            <strong id="tieTitle">
+                👑 Leader breaks ties
+            </strong>
+
+            <p id="tieDescription">
+                The leader only votes to break category ties.
+            </p>
+
+        </div>
+
+        <p id="settingsError"
+           class="settings-error"></p>
+
+        <button id="saveSettings" class="wide">
+            Save settings
         </button>
-    </div>
 
-    <div class="settings-divider"></div>
-
-    <h3 id="categorySettingsTitle">
-        Category selection
-    </h3>
-
-    <label class="setting-option">
-        <input type="radio"
-               name="categoryMode"
-               value="host">
-
-        <div>
-            <strong id="hostModeTitle">
-                Leader chooses
-            </strong>
-
-            <small id="hostModeDescription">
-                The party leader selects the category.
-            </small>
-        </div>
-    </label>
-
-    <label class="setting-option">
-        <input type="radio"
-               name="categoryMode"
-               value="vote">
-
-        <div>
-            <strong id="voteModeTitle">
-                Players vote
-            </strong>
-
-            <small id="voteModeDescription">
-                Players vote for their preferred category.
-            </small>
-        </div>
-    </label>
-
-    <div id="tieNotice" class="tie-notice">
-        <strong id="tieTitle">
-            👑 Leader breaks ties
-        </strong>
-
-        <p id="tieDescription">
-            The leader cannot vote unless the categories tie.
-        </p>
-    </div>
-
-    <p id="settingsError" class="settings-error"></p>
-
-    <button id="saveSettings" class="wide">
-        Save settings
-    </button>
-
-</dialog>
+    </dialog>
 
 </body>
 </html>
