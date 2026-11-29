@@ -5,13 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
+
     <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
     <title>Imposer</title>
 
-    <link rel="stylesheet" href="style.css?v=4.2">
-    <script type="module" src="game.js?v=4.2"></script>
+    <link rel="stylesheet" href="./css/style.css?v=4.3">
+    <link rel="stylesheet" href="./css/dark_mode.css?v=4.3">
+
+    <script type="module" src="./js/game.js?v=4.3"></script>
 </head>
 
 <body>
@@ -22,28 +25,28 @@
 
         <header>
 
-            <button id="partySettings"
-                    class="gear-button"
-                    aria-label="Party settings"
-                    hidden>
+            <div class="header-settings">
 
-                <svg width="28" height="28"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
+                <button id="generalSettings"
+                        class="gear-button"
+                        aria-label="General settings">
 
-                    <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                    <span class="gear-icon">⚙</span>
+                    <span id="generalSettingsLabel">Settings</span>
 
-                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2a2 2 0 0 1-4 0V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.2a1.7 1.7 0 0 0 1.4-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 0 1 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.2a1.7 1.7 0 0 0 1 1.4 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 0 1 19.8 7l-.1.1A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 21 10h.2a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1z"/>
+                </button>
 
-                </svg>
+                <button id="partySettings"
+                        class="gear-button"
+                        aria-label="Party settings"
+                        hidden>
 
-                <span id="settingsLabel">Settings</span>
+                    <span class="gear-icon">♛</span>
+                    <span id="settingsLabel">Party</span>
 
-            </button>
+                </button>
+
+            </div>
 
             <div class="logo">
                 imposer<span>.</span>
@@ -76,43 +79,203 @@
             Loading Imposer...
         </section>
 
-        <footer>
-            IMPOSER · 4.2
-        </footer>
+        <footer>IMPOSER · 4.3</footer>
 
     </main>
 
-    <dialog id="leaveDialog">
+    <!-- GENERAL SETTINGS -->
 
-        <h2 id="leaveTitle">Leave game?</h2>
+    <dialog id="generalDialog" class="settings-modal">
 
-        <p id="leaveText">
-            Your current progress may be lost.
+        <div class="settings-header">
+
+            <h2 data-en="General settings"
+                data-ar="الإعدادات العامة">
+                General settings
+            </h2>
+
+            <button id="closeGeneral"
+                    class="close-settings">×</button>
+
+        </div>
+
+        <h3 data-en="Audio" data-ar="الصوت">
+            Audio
+        </h3>
+
+        <div class="preference-row">
+
+            <div>
+                <strong data-en="Background music"
+                        data-ar="الموسيقى الخلفية">
+                    Background music
+                </strong>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" id="musicEnabled">
+                <span class="switch-slider"></span>
+            </label>
+
+        </div>
+
+        <div class="volume-row">
+
+            <span data-en="Music volume"
+                  data-ar="مستوى الموسيقى">
+                Music volume
+            </span>
+
+            <span id="musicVolumeValue">40%</span>
+
+        </div>
+
+        <input type="range"
+               id="musicVolume"
+               min="0"
+               max="100">
+
+        <label data-en="Music selection"
+               data-ar="اختيار الموسيقى">
+            Music selection
+        </label>
+
+        <select id="musicTrack">
+
+            <option value="detective">
+                Sneaky Detective
+            </option>
+
+            <option value="undercover">
+                Undercover
+            </option>
+
+            <option value="cafe">
+                Suspicious Café
+            </option>
+
+            <option value="mission">
+                Secret Mission
+            </option>
+
+        </select>
+
+        <div class="preference-row">
+
+            <strong data-en="Sound effects"
+                    data-ar="المؤثرات الصوتية">
+                Sound effects
+            </strong>
+
+            <label class="switch">
+                <input type="checkbox" id="sfxEnabled">
+                <span class="switch-slider"></span>
+            </label>
+
+        </div>
+
+        <div class="volume-row">
+
+            <span data-en="Sound effect volume"
+                  data-ar="مستوى المؤثرات الصوتية">
+                Sound effect volume
+            </span>
+
+            <span id="sfxVolumeValue">60%</span>
+
+        </div>
+
+        <input type="range"
+               id="sfxVolume"
+               min="0"
+               max="100">
+
+        <hr>
+
+        <h3 data-en="Display" data-ar="العرض">
+            Display
+        </h3>
+
+        <div class="preference-row">
+
+            <div>
+
+                <strong data-en="Dark mode"
+                        data-ar="الوضع الداكن">
+                    Dark mode
+                </strong>
+
+                <small data-en="Use a dark interface"
+                       data-ar="استخدم واجهة داكنة">
+                    Use a dark interface
+                </small>
+
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" id="darkMode">
+                <span class="switch-slider"></span>
+            </label>
+
+        </div>
+
+        <div class="preference-row">
+
+            <div>
+
+                <strong data-en="Visual effects"
+                        data-ar="المؤثرات البصرية">
+                    Visual effects
+                </strong>
+
+                <small data-en="Animations and role reveal flashes"
+                       data-ar="الحركات وتأثيرات كشف الأدوار">
+                    Animations and role reveal flashes
+                </small>
+
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" id="vfxEnabled">
+                <span class="switch-slider"></span>
+            </label>
+
+        </div>
+
+        <button id="resetPreferences"
+                class="secondary wide"
+                data-en="Reset to default"
+                data-ar="استعادة الإعدادات الافتراضية">
+            Reset to default
+        </button>
+
+        <button id="doneGeneral"
+                class="wide"
+                data-en="Done"
+                data-ar="تم">
+            Done
+        </button>
+
+        <p class="settings-caption"
+           data-en="Your preferences are saved automatically."
+           data-ar="يتم حفظ إعداداتك تلقائياً.">
+
+            Your preferences are saved automatically.
+
         </p>
-
-        <button id="confirmLeave" class="red wide">
-            Leave game
-        </button>
-
-        <button id="cancelLeave" class="secondary wide">
-            Cancel
-        </button>
 
     </dialog>
 
-    <dialog id="settingsDialog"
-            class="settings-modal"
-            aria-labelledby="settingsTitle">
+    <!-- PARTY SETTINGS -->
+
+    <dialog id="settingsDialog" class="settings-modal">
 
         <div class="settings-header">
 
             <h2 id="settingsTitle">Party settings</h2>
 
             <button id="closeSettings"
-                    class="close-settings"
-                    aria-label="Close settings">
-                ×
-            </button>
+                    class="close-settings">×</button>
 
         </div>
 
@@ -127,13 +290,15 @@
                    value="host">
 
             <div>
+
                 <strong id="hostModeTitle">
                     Leader chooses
                 </strong>
 
                 <small id="hostModeDescription">
-                    The party leader selects the category.
+                    The leader selects the category.
                 </small>
+
             </div>
 
         </label>
@@ -145,6 +310,7 @@
                    value="vote">
 
             <div>
+
                 <strong id="voteModeTitle">
                     Players vote
                 </strong>
@@ -152,6 +318,7 @@
                 <small id="voteModeDescription">
                     Players vote for their preferred category.
                 </small>
+
             </div>
 
         </label>
@@ -173,6 +340,26 @@
 
         <button id="saveSettings" class="wide">
             Save settings
+        </button>
+
+    </dialog>
+
+    <!-- LEAVE CONFIRMATION -->
+
+    <dialog id="leaveDialog">
+
+        <h2 id="leaveTitle">Leave game?</h2>
+
+        <p id="leaveText">
+            Your progress may be lost.
+        </p>
+
+        <button id="confirmLeave" class="red wide">
+            Leave game
+        </button>
+
+        <button id="cancelLeave" class="secondary wide">
+            Cancel
         </button>
 
     </dialog>
