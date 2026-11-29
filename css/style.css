@@ -5,6 +5,13 @@
     --muted: #716986;
     --green: #15803d;
     --red: #dc2626;
+
+    --background: #ffffff;
+    --surface: #f7f5fc;
+    --input: #faf9fd;
+    --border: #eae5f2;
+    --secondary: #f1eef9;
+    --secondary-text: #39286e;
 }
 
 * {
@@ -17,9 +24,10 @@
 
 body {
     margin: 0;
-    background: white;
+    background: var(--background);
     color: var(--text);
     font-family: system-ui, sans-serif;
+    transition: background .2s, color .2s;
 }
 
 #app {
@@ -41,6 +49,12 @@ header {
     direction: ltr;
 }
 
+.header-settings {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
 .logo {
     font-size: 29px;
     font-weight: 900;
@@ -51,7 +65,8 @@ header {
     color: var(--purple);
 }
 
-.toolbar, .row {
+.toolbar,
+.row {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -78,7 +93,9 @@ p {
     line-height: 1.6;
 }
 
-button, input, select {
+button,
+input,
+select {
     font: inherit;
 }
 
@@ -104,7 +121,8 @@ button:disabled {
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
     outline: 3px solid var(--purple);
     outline-offset: 3px;
 }
@@ -114,12 +132,14 @@ input:focus-visible {
     margin-top: 12px;
 }
 
-.secondary, .mini {
-    background: #f1eef9;
-    color: #39286e;
+.secondary,
+.mini {
+    background: var(--secondary);
+    color: var(--secondary-text);
 }
 
-.mini, .exit {
+.mini,
+.exit {
     padding: 10px 12px;
     border-radius: 12px;
 }
@@ -174,7 +194,6 @@ input:focus-visible {
     align-items: flex-start;
     justify-content: space-between;
     gap: 15px;
-
     min-height: 135px;
     padding: 18px;
 
@@ -191,10 +210,9 @@ input:focus-visible {
     text-align: start;
     overflow-wrap: anywhere;
 
-    transition:
-        transform .18s,
-        box-shadow .18s,
-        border-color .18s;
+    transition: transform .18s,
+                box-shadow .18s,
+                border-color .18s;
 }
 
 .tile:hover {
@@ -236,15 +254,16 @@ input:focus-visible {
     font-size: 14px;
 }
 
-/* PLAYER INPUTS */
+/* INPUTS */
 
-input, select {
+input,
+select {
     width: 100%;
     padding: 15px;
     margin: 6px 0;
-    border: 2px solid #eae5f2;
+    border: 2px solid var(--border);
     border-radius: 15px;
-    background: #faf9fd;
+    background: var(--input);
     color: var(--text);
 }
 
@@ -253,7 +272,7 @@ input, select {
     min-width: 0;
 }
 
-/* SECRET WORDS AND ROLES */
+/* PRIVATE ROLES */
 
 .secret {
     padding: 40px 18px;
@@ -301,7 +320,7 @@ input, select {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #f7f5fc;
+    background: var(--surface);
     padding: 16px;
     margin: 8px 0;
     border-radius: 16px;
@@ -318,7 +337,7 @@ input, select {
     font-weight: 700;
 }
 
-/* SETTINGS GEAR */
+/* SETTINGS BUTTONS */
 
 .gear-button {
     display: flex;
@@ -333,34 +352,36 @@ input, select {
     flex-shrink: 0;
 }
 
-.gear-button span {
+.gear-button span:last-child {
     font-size: 10px;
     font-weight: 700;
     color: var(--muted);
 }
 
-.gear-button svg {
+.gear-icon {
+    font-size: 28px;
+    line-height: 1;
     transition: transform .3s ease;
 }
 
-.gear-button:hover svg {
+.gear-button:hover {
+    background: var(--secondary);
+}
+
+#generalSettings:hover .gear-icon {
     transform: rotate(35deg);
 }
 
-.gear-button:hover {
-    background: #f1ebff;
-}
-
-/* POP-UP WINDOWS */
+/* POPUPS */
 
 dialog {
-    width: min(90%, 440px);
+    width: min(92%, 460px);
     max-height: 85dvh;
     overflow-y: auto;
     border: none;
     border-radius: 26px;
     padding: 26px;
-    background: white;
+    background: var(--background);
     color: var(--text);
     box-shadow: 0 20px 80px #0003;
 }
@@ -380,7 +401,7 @@ dialog::backdrop {
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 18px;
-    border-bottom: 1px solid #eee9f5;
+    border-bottom: 1px solid var(--border);
 }
 
 .settings-header h2 {
@@ -389,7 +410,7 @@ dialog::backdrop {
 }
 
 .close-settings {
-    background: #f1eef9;
+    background: var(--secondary);
     color: var(--muted);
     font-size: 24px;
     padding: 5px 13px;
@@ -402,15 +423,15 @@ dialog::backdrop {
     gap: 13px;
     padding: 17px;
     margin: 12px 0;
-    border: 2px solid #eee9f5;
+    border: 2px solid var(--border);
     border-radius: 18px;
-    background: #faf9fd;
+    background: var(--input);
     cursor: pointer;
     transition: background .2s, border-color .2s;
 }
 
 .setting-option:has(input:checked) {
-    background: #f1ebff;
+    background: var(--secondary);
     border-color: var(--purple);
 }
 
@@ -428,7 +449,8 @@ dialog::backdrop {
     font-size: 15px;
 }
 
-.setting-option small {
+.setting-option small,
+.preference-row small {
     display: block;
     color: var(--muted);
     font-size: 12px;
@@ -447,7 +469,7 @@ dialog::backdrop {
 
 .tie-notice p {
     font-size: 13px;
-    color: #85601e;
+    color: inherit;
     margin: 6px 0 0;
 }
 
@@ -458,6 +480,99 @@ dialog::backdrop {
 
 .settings-error:empty {
     display: none;
+}
+
+/* GENERAL SETTINGS */
+
+.preference-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.volume-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+input[type="range"] {
+    padding: 0;
+    height: 30px;
+    background: transparent;
+    border: 0;
+    accent-color: var(--purple);
+    cursor: pointer;
+}
+
+input[type="range"]:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    background: #a5a0b0;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.switch-slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 4px;
+    left: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform .2s;
+}
+
+.switch input:checked + .switch-slider {
+    background: var(--purple);
+}
+
+.switch input:checked + .switch-slider::before {
+    transform: translateX(20px);
+}
+
+.switch input:focus-visible + .switch-slider {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+.settings-caption {
+    font-size: 12px;
+    text-align: center;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
 }
 
 /* ROLE REVEAL EFFECTS */
@@ -495,7 +610,7 @@ dialog::backdrop {
 footer {
     text-align: center;
     font-size: 12px;
-    color: #827b93;
+    color: var(--muted);
     padding-bottom: 12px;
 }
 
@@ -537,6 +652,27 @@ footer {
     }
 }
 
+/* VFX DISABLED */
+
+.no-vfx *,
+.no-vfx *::before,
+.no-vfx *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+.no-vfx #vignette {
+    display: none !important;
+}
+
+.no-vfx button:active,
+.no-vfx .tile:hover,
+.no-vfx .tile:active,
+.no-vfx .gear-icon {
+    transform: none !important;
+}
+
 /* SCREEN SIZES */
 
 @media (min-width: 650px) {
@@ -546,25 +682,35 @@ footer {
 }
 
 @media (max-width: 420px) {
+
     #app {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    header {
+        gap: 4px;
     }
 
     .logo {
-        font-size: 25px;
+        font-size: 23px;
     }
 
     .toolbar {
-        gap: 5px;
+        gap: 4px;
     }
 
-    .mini, .exit {
-        padding: 9px;
+    .mini,
+    .exit {
+        padding: 8px;
     }
 
     .gear-button {
         padding: 4px;
+    }
+
+    .gear-icon {
+        font-size: 24px;
     }
 
     .tile {
@@ -572,11 +718,22 @@ footer {
         padding: 14px;
         font-size: 16px;
     }
+
+    dialog {
+        padding: 20px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
+    }
+
+    #vignette {
+        display: none !important;
     }
 }
