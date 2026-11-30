@@ -2,61 +2,39 @@
 import {
     preferences,
     subscribePreferences
-} from "./settings.js?v=4.4";
+} from './settings.js?v=4.5';
 
-const asset = path => new URL(
-    `../assets/${path}`, import.meta.url
+const asset = p => new URL(
+    `../assets/${p}`, import.meta.url
 ).href;
 
-const musicTracks = {
-    detective: asset("music/sneaky-detective.mp3"),
-    undercover: asset("music/undercover.mp3"),
-    cafe: asset("music/suspicious-cafe.mp3"),
-    mission: asset("music/secret-mission.mp3")
-};
-
-const soundEffects = {
-    click: asset("sfx/click.mp3"),
-    victory: asset("sfx/victory.mp3"),
-    innocent: asset("sfx/innocent.mp3"),
-    imposer: asset("sfx/imposer.mp3")
+const tracks = {
+    detective: 'sneaky-detective',
+    undercover: 'undercover',
+    cafe: 'suspicious-cafe',
+    mission: 'secret-mission'
 };
 
 const music = new Audio();
-music.loop = true;
-music.preload = "none";
 
-let unlocked = false;
-let currentTrack = "";
-let playPending = false;
-let retryMusic = false;
+music.loop = true;
+music.preload = 'none';
 
 const pools = {};
 
-function makeSound(source) {
-    const audio = new Audio(source);
-    audio.preload = "auto";
-    return audio;
+let unlocked = false;
+let current = '';
+let pending = false;
+let retry = false;
+
+function makeSound(name) {
+    const a = new Audio(asset(`sfx/${name}.mp3`));
+    a.preload = 'auto';
+    return a;
 }
 
-function createPools() {
-    pools.click = [
-        makeSound(soundEffects.click),
-        makeSound(soundEffects.click),
-        makeSound(soundEffects.click)
-    ];
-
-    pools.victory = [
-        makeSound(soundEffects.victory)
-    ];
-}
-
-function syncMusicVolume() {
+async function syncMusic() {
     music.volume = preferences.musicVolume / 100;
-}
-
-async function updateMusic() {
-    syncMusicVolume();
 
     if (
         !unlocked ||
@@ -67,28 +45,28 @@ async function updateMusic() {
         return;
     }
 
-    const source = musicTracks[preferences.musicTrack];
+    const track = tracks[preferences.musicTrack];
 
-    if (!source) return;
+    if (!track) return;
 
-    if (currentTrack !== source) {
+    if (current !== track) {
         music.pause();
-        music.src = source;
-        currentTrack = source;
-        retryMusic = false;
+        current = track;
+        music.src = asset(`music/${track}.mp3`);
+        retry = false;
     }
 
-    if (!music.paused || playPending) return;
+    if (!music.paused || pending) return;
 
-    playPending = true;
-    retryMusic = false;
+    pending = true;
 
     try {
         await music.play();
+        retry = false;
     } catch {
-        retryMusic = true;
+        retry = true;
     } finally {
-        playPending = false;
+        pending = false;
     }
 }
 
@@ -96,7 +74,7 @@ export function playSound(name) {
     if (
         !unlocked ||
         !preferences.sfxEnabled ||
-        preferences.sfxVolume === 0 ||
+        !preferences.sfxVolume ||
         document.hidden
     ) return;
 
@@ -104,8 +82,9 @@ export function playSound(name) {
 
     if (!pool) return;
 
-    const sound = pool.find(a => a.paused || a.ended)
-        || pool[0];
+    const sound = pool.find(
+        a => a.paused || a.ended
+    ) || pool[0];
 
     sound.pause();
     sound.currentTime = 0;
@@ -114,75 +93,79 @@ export function playSound(name) {
     sound.play().catch(() => {});
 }
 
-function updateSoundPreferences() {
-    Object.values(pools).flat().forEach(sound => {
-        sound.volume = preferences.sfxVolume / 100;
-
-        if (!preferences.sfxEnabled) {
-            sound.pause();
-        }
-    });
-}
-
 export function initializeAudio() {
-    createPools();
+    for (const n of [
+        'click',
+        'victory',
+        'question',
+        'answer'
+    ]) {
+        pools[n] = Array.from(
+            { length: n === 'click' ? 3 : 1 },
+            () => makeSound(n)
+        );
+    }
 
-    function activateAudio() {
-        if (!unlocked) {
+    function activate() {
+        if (!unlocked || retry) {
             unlocked = true;
-            updateMusic();
-        } else if (retryMusic) {
-            updateMusic();
+            syncMusic();
         }
     }
 
     document.addEventListener(
-        "pointerdown", activateAudio, { passive: true }
+        'pointerdown', activate, { passive: true }
     );
 
-    document.addEventListener("keydown", activateAudio);
+    document.addEventListener('keydown', activate);
 
-    document.addEventListener("click", event => {
-        activateAudio();
+    document.addEventListener('click', e => {
+        activate();
 
-        const button = event.target.closest?.("button");
+        const b = e.target.closest?.('button');
 
-        if (button && !button.disabled) {
-            playSound("click");
+        if (b && !b.disabled) {
+            playSound('click');
         }
     }, true);
 
-    subscribePreferences((prefs, key) => {
-        if (key === "musicVolume") {
-            syncMusicVolume();
+    subscribePreferences((p, key) => {
+        if (key === 'musicVolume') {
+            music.volume = p.musicVolume / 100;
         }
 
-        if (
-            key === "musicEnabled" ||
-            key === "musicTrack" ||
-            key === "reset"
-        ) {
-            updateMusic();
+        if ([
+            'musicEnabled',
+            'musicTrack',
+            'reset'
+        ].includes(key)) {
+            syncMusic();
         }
 
-        if (
-            key === "sfxEnabled" ||
-            key === "sfxVolume" ||
-            key === "reset"
-        ) {
-            updateSoundPreferences();
+        if ([
+            'sfxEnabled',
+            'sfxVolume',
+            'reset'
+        ].includes(key)) {
+            for (const a of Object.values(pools).flat()) {
+                a.volume = p.sfxVolume / 100;
+
+                if (!p.sfxEnabled) {
+                    a.pause();
+                }
+            }
         }
     });
 
-    document.addEventListener("visibilitychange", () => {
+    document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
             music.pause();
 
-            Object.values(pools).flat().forEach(
-                sound => sound.pause()
-            );
+            for (const a of Object.values(pools).flat()) {
+                a.pause();
+            }
         } else {
-            updateMusic();
+            syncMusic();
         }
     });
 }
