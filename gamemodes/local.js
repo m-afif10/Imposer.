@@ -1,4 +1,9 @@
 
+import {
+    recordDiscovery,
+    discoveryNotice
+} from "../js/word-index.js?v=4.6";
+
 export function createLocalGame(ctx) {
     const {
         game, t, esc, shuffle, button, back, grid,
@@ -48,11 +53,19 @@ export function createLocalGame(ctx) {
         game.page = "localGame";
     }
 
-    function finish(won) {
-        local.won = won;
-        local.phase = "result";
-        playSound("victory");
-    }
+
+function finish(won) {
+    local.won = won;
+    local.phase = "result";
+
+    recordDiscovery(
+        local.category,
+        local.secret,
+        local
+    );
+
+    playSound("victory");
+}
 
     function categoryScreen() {
         return `
@@ -284,7 +297,15 @@ export function createLocalGame(ctx) {
                             ${esc(l.secret)}
                         </div>
 
+                        
                         ${wordInformation(l.category, l.secret)}
+
+                        ${discoveryNotice(
+                            l.category,
+                            l.secret,
+                            l
+                        )}
+
 
                         ${button(
                             t("Next round", "جولة جديدة"),
