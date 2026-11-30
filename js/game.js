@@ -1,3 +1,7 @@
+import {
+    initializeWordIndex,
+    wordIndexMenu
+} from "./word-index.js?v=4.6";
 
 import { createLocalGame } from '../gamemodes/local.js?v=4.5';
 import { createOnlineGame } from '../gamemodes/online.js?v=4.5';
