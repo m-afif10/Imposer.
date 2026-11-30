@@ -485,6 +485,7 @@ const context = {
 const local = createLocalGame(context);
 const online = createOnlineGame(context);
 
+
 function homeScreen() {
     return `
         <div class="hero center">
@@ -492,29 +493,32 @@ function homeScreen() {
                 <div class="mascot">👀</div>
 
                 <h1>${t(
-                    'Who is the Imposer?',
-                    'مين برا السالفة؟'
+                    "Who is the Imposer?",
+                    "مين برا السالفة؟"
                 )}</h1>
 
                 <p>${t(
-                    'One secret. One Imposer.',
-                    'كلمة سرية ولاعب برا السالفة.'
+                    "One secret. One Imposer.",
+                    "كلمة سرية ولاعب برا السالفة."
                 )}</p>
             </div>
         </div>
 
         ${button(
-            t('🌐 Play Online', '🌐 العب أونلاين'),
-            'online'
+            t("🌐 Play Online", "🌐 العب أونلاين"),
+            "online"
         )}
 
         ${button(
-            t('👥 Play Locally', '👥 العب محلياً'),
-            'localCategories',
-            'local'
+            t("👥 Play Locally", "👥 العب محلياً"),
+            "localCategories",
+            "local"
         )}
+
+        ${wordIndexMenu()}
     `;
 }
+
 
 /* Screen performance */
 
@@ -802,7 +806,18 @@ $('fullscreen').onclick = async () => {
 
 /* Initialization */
 
+
+initializeWordIndex({
+    game,
+    t,
+    esc,
+    categoryIcon,
+    wordInformation,
+    render
+});
+
 initializeSettings();
+
 initializeAudio();
 
 loadCategories()
