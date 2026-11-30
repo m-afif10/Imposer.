@@ -1,14 +1,10 @@
 
-# Imposer
+# Imposer — Version 4.5
 
-Current version: 4.4
+Play: https://m-afif10.github.io/Imposer./
 
-Imposer is a multiplayer social deduction game inspired
-by Barra Al Salfa (برا السالفة).
-
-## Play
-
-https://m-afif10.github.io/Imposer./
+Imposer is a social deduction game inspired by
+Barra Al Salfa (برا السالفة).
 
 ## Features
 
@@ -17,36 +13,52 @@ https://m-afif10.github.io/Imposer./
 - English and Arabic.
 - Private roles and secret words.
 - Online parties with room codes.
-- Optional category voting.
+- Category voting.
 - Complete question rotations.
-- Optional written online questions.
+- Written online questions and answers.
+- Double-confirmation question advancement.
+- Synchronized submission notifications.
+- Colored player turn panels.
 - Outlined voting buttons.
-- Vote confirmation.
-- Dictionary meanings and optional word photos.
+- Shared final guessing screen.
+- Automatic final guess resolution.
 - Background music and sound effects.
-- Dark mode and visual effect controls.
-- Automatically saved personal settings.
+- Dark mode.
+- Visual effect controls.
+- Automatically saved preferences.
+- Optional dictionary meanings and word photos.
 
 ## Repository structure
 
     Imposer/
     ├── assets/
     │   ├── music/
+    │   │   ├── sneaky-detective.mp3
+    │   │   ├── undercover.mp3
+    │   │   ├── suspicious-cafe.mp3
+    │   │   └── secret-mission.mp3
     │   └── sfx/
+    │       ├── click.mp3
+    │       ├── innocent.mp3
+    │       ├── imposer.mp3
+    │       ├── victory.mp3
+    │       ├── question.mp3
+    │       └── answer.mp3
     ├── categories/
-    │   ├── categories-ar.json
     │   ├── categories-en.json
-    │   ├── dictionary-ar.json
-    │   └── dictionary-en.json
+    │   ├── categories-ar.json
+    │   ├── dictionary-en.json
+    │   └── dictionary-ar.json
     ├── css/
+    │   ├── style.css
     │   ├── dark_mode.css
-    │   └── style.css
+    │   └── upgrade45.css
     ├── gamemodes/
     │   ├── local.js
     │   └── online.js
     ├── icons/
     ├── images/
-    │   └── words/ (optional future photos)
+    │   └── words/ (optional)
     ├── js/
     │   ├── audio.js
     │   ├── firebase.js
@@ -59,14 +71,15 @@ https://m-afif10.github.io/Imposer./
 
 ### 4.0
 
-- Online multiplayer and parties.
+- Online multiplayer.
+- Party codes.
 - Category voting.
 - Private roles.
 
 ### 4.1
 
 - Colored category buttons.
-- Party settings popup.
+- Party settings.
 - Interface improvements.
 
 ### 4.2
@@ -76,54 +89,88 @@ https://m-afif10.github.io/Imposer./
 
 ### 4.3
 
-- Organized repository folders.
 - General settings.
-- Background music and sound effects.
+- Background music.
+- Sound effects.
 - Dark mode.
 - VFX controls.
-- Saved personal preferences.
+- Saved preferences.
+- Organized folders.
 
 ### 4.4
 
-- Removed expensive popup background blur.
-- Reusable audio objects.
-- Optimized preference saving.
-- Reduced unnecessary screen rendering.
+- Performance improvements.
 - Complete question rotations.
-- Synchronized online question turns.
-- Optional written questions.
+- Written online questions.
 - Emphasized player names.
 - Outlined voting buttons.
 - Local vote confirmation.
-- Optional dictionary meanings and word photos.
-- Updated Firebase security rules.
+- Dictionary and word photo support.
 - Host round cancellation.
 
-## Question system
+### 4.5
 
-Each player asks every other player exactly once
-during a complete question rotation.
+- Written question and answer boxes.
+- Purple question notifications.
+- Blue answer notifications.
+- Two new notification sounds.
+- Double-confirmation system.
+- Automatic question advancement.
+- Improved player colors.
+- Shared final guessing screen.
+- Automatic final guess resolution.
+- Synchronized result highlights.
+- Updated Firebase security rules.
 
-Total questions = players × (players - 1).
+## Written question system
 
-Players never ask themselves.
+Written communication is optional in online parties.
 
-The host can advance online question turns.
-Early voting is available with confirmation.
+1. The asking player submits a question.
+2. All players receive the question.
+3. The answering player submits an answer.
+4. All players receive the answer.
+5. Both participating players confirm readiness.
+6. The game advances automatically.
 
-Written questions are optional and disabled by default.
+Both players must confirm.
 
-Only the current asking player can submit a question.
-Written questions have a maximum of 240 characters.
+The host cannot skip incomplete written turns
+through the normal game controls.
+
+The final question pair leads automatically to voting.
+
+The host must remain connected for automatic advancement.
+
+## Interface colors
+
+- Purple: Asking player.
+- Blue: Answering player.
+- Gold: Voting.
+- Neutral: Device handover.
+- Green: Innocent roles and correct words.
+- Red: Imposer roles and incorrect guesses.
+
+All colors support dark mode.
+
+## Final guessing system
+
+All online players see the same five possible words.
+
+Only the Imposer can select and confirm a guess.
+
+The host's client automatically calculates the result.
+
+All players see the selected word, correct word
+and winning team.
 
 ## Dictionary system
 
-Definitions and photos are optional.
+Dictionary meanings and photos are optional.
 
-Dictionary files are separate from category files.
+English entries are stored in dictionary-en.json.
 
-Dictionary entries are organized by category and word.
-Entries can contain a meaning and an image path.
+Arabic entries are stored in dictionary-ar.json.
 
 Example:
 
@@ -136,12 +183,14 @@ Example:
         }
     }
 
-Images must be stored in images/words/.
+Existing categories and words remain unchanged.
+
+Photos must be stored in images/words/.
 
 Missing entries do not create empty dictionary cards.
 
-Dictionary information is not shown to the Imposer
-during private role reveals.
+Private dictionary information is not displayed
+to the Imposer during role reveals.
 
 ## Technologies
 
@@ -155,26 +204,40 @@ during private role reveals.
 
 ## Future updates
 
+- Expanded dictionary content.
+- Word photos.
 - Cumulative scoreboard.
 - Host migration.
-- Player reconnection.
-- Prevention of repeated secret words.
+- Automatic reconnection.
+- Word repetition prevention.
 - Additional categories.
-- Expanded dictionary content and photos.
+- Stronger anti-cheat protection.
+- Private online voting.
+
+## Known limitations
+
+Version 4.5 requires live multiplayer testing.
+
+The host must remain connected.
+
+Automatic reconnection and host migration are
+not implemented.
+
+Browser autoplay restrictions can affect audio.
+
+The host can cancel the entire round when
+a player disconnects.
+
+This is a trusted-host game, not a fully
+cheat-proof system.
 
 ## Development guidelines
 
-- Preserve the existing folder structure.
-- Preserve Arabic and English support.
-- Keep local and online mechanics separate.
-- Keep personal settings independent for each player.
-- Maintain Firebase security rules.
-- Never reveal private roles through sound effects.
-- Provide complete replacement files for major updates.
-- Test both game modes before releasing updates.
-
-## Development status
-
-Version 4.4 requires browser and multiplayer testing.
-Firebase rules must be compatible with version 4.4.
-All players should use the same game version.
+- Preserve all existing features.
+- Maintain English and Arabic support.
+- Maintain mobile compatibility.
+- Maintain dark mode compatibility.
+- Preserve independent player preferences.
+- Keep local and online logic separate.
+- Test Firebase rules before release.
+- Provide complete replacement files.
