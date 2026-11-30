@@ -1,4 +1,10 @@
 
+import {
+    recordDiscovery,
+    discoveryNotice,
+    onlineRoundKey
+} from "../js/word-index.js?v=4.6";
+
 export function createOnlineGame(ctx) {
     const {
         game, t, esc, shuffle, button, back, grid,
@@ -224,12 +230,20 @@ export function createOnlineGame(ctx) {
                 return;
             }
 
+
             if (
-                value.phase === 'result' &&
-                state.phase !== 'result'
+                value.phase === "result" &&
+                state.phase !== "result"
             ) {
-                playSound('victory');
+                recordDiscovery(
+                    value.category,
+                    value.result?.secret,
+                    onlineRoundKey(room, value)
+                );
+
+                playSound("victory");
             }
+
 
             if (
                 state.phase !== value.phase ||
@@ -1850,10 +1864,18 @@ export function createOnlineGame(ctx) {
                     ${esc(r.secret)}
                 </div>
 
+
                 ${wordInformation(
                     state.category,
                     r.secret
                 )}
+
+                ${discoveryNotice(
+                    state.category,
+                    r.secret,
+                    onlineRoundKey(room, state)
+                )}
+
 
                 ${isHost() ? button(
                     t(
