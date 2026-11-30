@@ -1,3 +1,1934 @@
-
-{}
-
+{
+    "Football": {
+        "Messi": {
+            "meaning": "An Argentine football player known for dribbling and passing."
+        },
+        "Ronaldo": {
+            "meaning": "A Portuguese forward known for scoring goals and powerful shots."
+        },
+        "Neymar": {
+            "meaning": "A Brazilian forward known for skillful dribbling."
+        },
+        "Salah": {
+            "meaning": "An Egyptian forward known for speed and finishing."
+        },
+        "Mbappe": {
+            "meaning": "A French forward known for rapid runs and finishing."
+        },
+        "Haaland": {
+            "meaning": "A Norwegian striker known for strength and scoring."
+        },
+        "Benzema": {
+            "meaning": "A French striker known for linking attacks and scoring."
+        },
+        "Modric": {
+            "meaning": "A Croatian midfielder known for accurate passing."
+        },
+        "De Bruyne": {
+            "meaning": "A Belgian midfielder known for creating scoring chances."
+        },
+        "Kane": {
+            "meaning": "An English striker known for finishing and passing."
+        },
+        "Vinicius Jr.": {
+            "meaning": "A Brazilian winger known for fast dribbling."
+        },
+        "Bellingham": {
+            "meaning": "An English midfielder known for attacking runs."
+        },
+        "Son Heung-min": {
+            "meaning": "A South Korean forward known for speed and two-footed shots."
+        },
+        "Lewandowski": {
+            "meaning": "A Polish striker known for positioning and finishing."
+        },
+        "Suarez": {
+            "meaning": "A Uruguayan striker known for close-range finishing."
+        },
+        "Sergio Ramos": {
+            "meaning": "A Spanish defender known for aerial ability and tackling."
+        },
+        "Van Dijk": {
+            "meaning": "A Dutch central defender known for positioning."
+        },
+        "Neuer": {
+            "meaning": "A German goalkeeper known for playing outside his goal area."
+        },
+        "Courtois": {
+            "meaning": "A Belgian goalkeeper known for his reach and saves."
+        },
+        "Kroos": {
+            "meaning": "A German midfielder known for long and accurate passes."
+        },
+        "Iniesta": {
+            "meaning": "A Spanish midfielder known for close ball control."
+        },
+        "Xavi": {
+            "meaning": "A Spanish midfielder known for controlling possession."
+        },
+        "Zidane": {
+            "meaning": "A French former player known for elegant midfield play."
+        },
+        "Ronaldinho": {
+            "meaning": "A Brazilian former player known for creative tricks."
+        },
+        "Pele": {
+            "meaning": "A Brazilian football legend who won three World Cups."
+        },
+        "Maradona": {
+            "meaning": "An Argentine football legend known for outstanding dribbling."
+        },
+        "Kante": {
+            "meaning": "A French midfielder known for recovering possession."
+        },
+        "Mane": {
+            "meaning": "A Senegalese forward known for quick attacking runs."
+        },
+        "Salem Al-Dawsari": {
+            "meaning": "A Saudi winger known for dribbling and long-range goals."
+        },
+        "Yasser Al-Qahtani": {
+            "meaning": "A Saudi former striker known for scoring and ball control."
+        }
+    },
+    "Food": {
+        "Pizza": {
+            "meaning": "Flat bread topped with sauce, cheese and other ingredients."
+        },
+        "Burger": {
+            "meaning": "A cooked patty served inside a bread bun."
+        },
+        "Pasta": {
+            "meaning": "Dough shaped into pieces and usually boiled."
+        },
+        "Sandwich": {
+            "meaning": "Food served between slices of bread."
+        },
+        "Ice Cream": {
+            "meaning": "A sweet frozen dessert made with milk or similar ingredients."
+        },
+        "Chocolate": {
+            "meaning": "A sweet food made from cocoa."
+        },
+        "Sushi": {
+            "meaning": "A Japanese dish made with seasoned rice and fillings or toppings."
+        },
+        "Tacos": {
+            "meaning": "Folded tortillas filled with meat, beans or vegetables."
+        },
+        "French Fries": {
+            "meaning": "Thin pieces of potato fried until golden."
+        },
+        "Pancakes": {
+            "meaning": "Flat round cakes cooked from batter on a hot surface."
+        },
+        "Waffles": {
+            "meaning": "Cakes cooked between patterned hot plates."
+        },
+        "Donut": {
+            "meaning": "A sweet fried dough pastry, often shaped like a ring."
+        },
+        "Croissant": {
+            "meaning": "A flaky, buttery pastry often shaped like a crescent."
+        },
+        "Omelette": {
+            "meaning": "A dish made from beaten eggs cooked in a pan."
+        },
+        "Soup": {
+            "meaning": "A liquid dish made by cooking ingredients in broth or water."
+        },
+        "Salad": {
+            "meaning": "A mixture of vegetables or other ingredients served together."
+        },
+        "Fried Chicken": {
+            "meaning": "Chicken cooked in hot oil, often with a crisp coating."
+        },
+        "Steak": {
+            "meaning": "A thick slice of meat cooked by grilling or frying."
+        },
+        "Kebab": {
+            "meaning": "Pieces of seasoned meat cooked on a grill or skewer."
+        },
+        "Falafel": {
+            "meaning": "Fried balls or patties made from ground chickpeas or beans."
+        },
+        "Hummus": {
+            "meaning": "A creamy dip made from chickpeas and tahini."
+        },
+        "Biryani": {
+            "meaning": "A spiced rice dish cooked with meat or vegetables."
+        },
+        "Lasagna": {
+            "meaning": "A baked dish made with layers of pasta, sauce and filling."
+        },
+        "Ramen": {
+            "meaning": "A Japanese noodle soup served with various toppings."
+        },
+        "Popcorn": {
+            "meaning": "Corn kernels heated until they burst into soft pieces."
+        },
+        "Cheesecake": {
+            "meaning": "A dessert with a creamy cheese filling and a base."
+        },
+        "Brownie": {
+            "meaning": "A dense baked chocolate dessert cut into squares."
+        },
+        "Kunafa": {
+            "meaning": "A Middle Eastern dessert made with fine pastry and syrup."
+        },
+        "Shakshuka": {
+            "meaning": "Eggs cooked in a seasoned tomato sauce."
+        },
+        "Stuffed Grape Leaves": {
+            "meaning": "Grape leaves wrapped around rice or other fillings."
+        }
+    },
+    "Video Games": {
+        "Minecraft": {
+            "meaning": "A sandbox game about building and exploring block-based worlds."
+        },
+        "Fortnite": {
+            "meaning": "An online game with competitive and creative modes."
+        },
+        "Valorant": {
+            "meaning": "A competitive team game with characters that have special abilities."
+        },
+        "Roblox": {
+            "meaning": "A platform for creating and playing user-made games."
+        },
+        "Rocket League": {
+            "meaning": "A game where players play football using rocket-powered cars."
+        },
+        "GTA": {
+            "meaning": "An open-world game series set in fictional cities."
+        },
+        "EA Sports FC": {
+            "meaning": "A football simulation game series."
+        },
+        "Among Us": {
+            "meaning": "A social deduction game in which players identify hidden impostors."
+        },
+        "Fall Guys": {
+            "meaning": "A multiplayer game with colorful obstacle courses."
+        },
+        "Tetris": {
+            "meaning": "A puzzle game about fitting falling blocks into rows."
+        },
+        "Pac-Man": {
+            "meaning": "An arcade game about collecting dots in a maze."
+        },
+        "Super Mario": {
+            "meaning": "A platform game series featuring a character named Mario."
+        },
+        "Sonic": {
+            "meaning": "A game series about a fast blue hedgehog."
+        },
+        "The Legend of Zelda": {
+            "meaning": "An adventure game series featuring exploration and puzzles."
+        },
+        "Animal Crossing": {
+            "meaning": "A life simulation game about living in a village of animals."
+        },
+        "Stardew Valley": {
+            "meaning": "A farming simulation game set in a small rural community."
+        },
+        "Terraria": {
+            "meaning": "A two-dimensional game about building, exploring and collecting materials."
+        },
+        "Geometry Dash": {
+            "meaning": "A rhythm-based game about timing jumps through obstacles."
+        },
+        "Subway Surfers": {
+            "meaning": "An endless running game set along railway tracks."
+        },
+        "Temple Run": {
+            "meaning": "An endless running game through ancient ruins."
+        },
+        "Candy Crush": {
+            "meaning": "A puzzle game about matching colorful sweets."
+        },
+        "Clash of Clans": {
+            "meaning": "A strategy game about building and managing a village."
+        },
+        "Clash Royale": {
+            "meaning": "A strategy game that uses cards in short competitive matches."
+        },
+        "Brawl Stars": {
+            "meaning": "A multiplayer game with short matches and different characters."
+        },
+        "Mario Kart": {
+            "meaning": "A racing game series featuring Nintendo characters."
+        },
+        "Forza Horizon": {
+            "meaning": "An open-world car racing game series."
+        },
+        "Gran Turismo": {
+            "meaning": "A racing game series focused on realistic driving."
+        },
+        "The Sims": {
+            "meaning": "A life simulation series about managing virtual people."
+        },
+        "Overcooked": {
+            "meaning": "A cooperative game about preparing meals in busy kitchens."
+        },
+        "Portal": {
+            "meaning": "A puzzle game in which players use connected portals."
+        }
+    },
+    "Animals": {
+        "Lion": {
+            "meaning": "A large wild cat that often lives in groups called prides."
+        },
+        "Elephant": {
+            "meaning": "A large land mammal with a long trunk."
+        },
+        "Tiger": {
+            "meaning": "A large wild cat with dark stripes."
+        },
+        "Cat": {
+            "meaning": "A small domesticated mammal often kept as a pet."
+        },
+        "Dog": {
+            "meaning": "A domesticated mammal often kept for companionship or work."
+        },
+        "Giraffe": {
+            "meaning": "A tall African mammal with a very long neck."
+        },
+        "Zebra": {
+            "meaning": "An African animal with black and white stripes."
+        },
+        "Camel": {
+            "meaning": "A mammal with humps adapted to dry environments."
+        },
+        "Horse": {
+            "meaning": "A large hoofed mammal used for riding and transport."
+        },
+        "Rabbit": {
+            "meaning": "A small mammal with long ears and strong hind legs."
+        },
+        "Panda": {
+            "meaning": "A bear with black and white fur that mainly eats bamboo."
+        },
+        "Koala": {
+            "meaning": "An Australian marsupial that mainly eats eucalyptus leaves."
+        },
+        "Kangaroo": {
+            "meaning": "An Australian marsupial that moves mainly by jumping."
+        },
+        "Wolf": {
+            "meaning": "A wild canine that often lives and hunts in groups."
+        },
+        "Fox": {
+            "meaning": "A wild canine with a pointed face and bushy tail."
+        },
+        "Bear": {
+            "meaning": "A large mammal with a heavy body and strong paws."
+        },
+        "Monkey": {
+            "meaning": "A primate that often lives in trees and uses its hands."
+        },
+        "Gorilla": {
+            "meaning": "A large African ape with a strong body."
+        },
+        "Crocodile": {
+            "meaning": "A large reptile that lives near water and has powerful jaws."
+        },
+        "Turtle": {
+            "meaning": "A reptile protected by a hard shell."
+        },
+        "Snake": {
+            "meaning": "A long reptile without legs."
+        },
+        "Frog": {
+            "meaning": "An amphibian with strong hind legs used for jumping."
+        },
+        "Penguin": {
+            "meaning": "A flightless bird adapted to swimming."
+        },
+        "Owl": {
+            "meaning": "A bird with large eyes that is often active at night."
+        },
+        "Eagle": {
+            "meaning": "A large bird of prey with sharp vision."
+        },
+        "Parrot": {
+            "meaning": "A colorful bird with a curved beak that can imitate sounds."
+        },
+        "Dolphin": {
+            "meaning": "An aquatic mammal known for social behavior and intelligence."
+        },
+        "Whale": {
+            "meaning": "A large aquatic mammal that breathes air."
+        },
+        "Shark": {
+            "meaning": "A fish with a skeleton made mainly of cartilage."
+        },
+        "Octopus": {
+            "meaning": "A marine animal with eight flexible arms."
+        }
+    },
+    "Countries": {
+        "Saudi Arabia": {
+            "meaning": "A country in the Arabian Peninsula with Riyadh as its capital."
+        },
+        "United Arab Emirates": {
+            "meaning": "A federation of seven emirates with Abu Dhabi as its capital."
+        },
+        "Egypt": {
+            "meaning": "A country in northeastern Africa through which the Nile flows."
+        },
+        "Qatar": {
+            "meaning": "A country on a peninsula in the Arabian Gulf."
+        },
+        "Kuwait": {
+            "meaning": "A country at the northwestern end of the Arabian Gulf."
+        },
+        "Oman": {
+            "meaning": "A country in the southeastern Arabian Peninsula."
+        },
+        "Bahrain": {
+            "meaning": "An island country in the Arabian Gulf."
+        },
+        "Jordan": {
+            "meaning": "A Middle Eastern country with Amman as its capital."
+        },
+        "Morocco": {
+            "meaning": "A country in northwestern Africa with Atlantic and Mediterranean coasts."
+        },
+        "Tunisia": {
+            "meaning": "A North African country on the Mediterranean coast."
+        },
+        "Turkey": {
+            "meaning": "A country spanning southeastern Europe and western Asia."
+        },
+        "United Kingdom": {
+            "meaning": "A country made up of England, Scotland, Wales and Northern Ireland."
+        },
+        "France": {
+            "meaning": "A European country with Paris as its capital."
+        },
+        "Germany": {
+            "meaning": "A central European country with Berlin as its capital."
+        },
+        "Italy": {
+            "meaning": "A southern European country with a boot-shaped peninsula."
+        },
+        "Spain": {
+            "meaning": "A country occupying much of the Iberian Peninsula."
+        },
+        "Portugal": {
+            "meaning": "A European country on the western side of the Iberian Peninsula."
+        },
+        "Switzerland": {
+            "meaning": "A landlocked European country known for the Alps."
+        },
+        "Greece": {
+            "meaning": "A southeastern European country with numerous islands."
+        },
+        "United States": {
+            "meaning": "A North American country made up of fifty states."
+        },
+        "Canada": {
+            "meaning": "A large North American country with Ottawa as its capital."
+        },
+        "Mexico": {
+            "meaning": "A country in southern North America."
+        },
+        "Brazil": {
+            "meaning": "The largest country in South America by area."
+        },
+        "Argentina": {
+            "meaning": "A South American country with Buenos Aires as its capital."
+        },
+        "Japan": {
+            "meaning": "An island country in East Asia."
+        },
+        "China": {
+            "meaning": "A large East Asian country with Beijing as its capital."
+        },
+        "India": {
+            "meaning": "A South Asian country with New Delhi as its capital."
+        },
+        "South Korea": {
+            "meaning": "A country occupying the southern part of the Korean Peninsula."
+        },
+        "Australia": {
+            "meaning": "A country occupying most of the Australian continent."
+        },
+        "South Africa": {
+            "meaning": "A country at the southern end of Africa."
+        }
+    },
+    "Cities": {
+        "Jeddah": {
+            "meaning": "A Saudi port city on the Red Sea."
+        },
+        "Riyadh": {
+            "meaning": "The capital city of Saudi Arabia."
+        },
+        "Makkah": {
+            "meaning": "A Saudi city containing the Grand Mosque and Kaaba."
+        },
+        "Madinah": {
+            "meaning": "A Saudi city containing the Prophet's Mosque."
+        },
+        "Dammam": {
+            "meaning": "A Saudi coastal city in the Eastern Province."
+        },
+        "Abha": {
+            "meaning": "A Saudi mountain city in the Asir region."
+        },
+        "Taif": {
+            "meaning": "A Saudi highland city known for roses and mild weather."
+        },
+        "Dubai": {
+            "meaning": "A city in the UAE known for skyscrapers and trade."
+        },
+        "Abu Dhabi": {
+            "meaning": "The capital city of the United Arab Emirates."
+        },
+        "Doha": {
+            "meaning": "The capital city of Qatar."
+        },
+        "Muscat": {
+            "meaning": "The capital city of Oman."
+        },
+        "Cairo": {
+            "meaning": "The capital of Egypt, located near the Nile."
+        },
+        "Alexandria": {
+            "meaning": "An Egyptian port city on the Mediterranean Sea."
+        },
+        "Istanbul": {
+            "meaning": "A Turkish city spanning both sides of the Bosphorus."
+        },
+        "London": {
+            "meaning": "The capital of the United Kingdom, on the River Thames."
+        },
+        "Paris": {
+            "meaning": "The capital of France, located on the Seine."
+        },
+        "Rome": {
+            "meaning": "The capital of Italy, known for ancient ruins."
+        },
+        "Madrid": {
+            "meaning": "The capital of Spain."
+        },
+        "Barcelona": {
+            "meaning": "A Spanish Mediterranean city known for distinctive architecture."
+        },
+        "Berlin": {
+            "meaning": "The capital city of Germany."
+        },
+        "Amsterdam": {
+            "meaning": "The capital of the Netherlands, known for canals."
+        },
+        "New York": {
+            "meaning": "A large American city known for its skyline and boroughs."
+        },
+        "Los Angeles": {
+            "meaning": "A California city associated with the film industry."
+        },
+        "Toronto": {
+            "meaning": "A large Canadian city on Lake Ontario."
+        },
+        "Tokyo": {
+            "meaning": "The capital city of Japan."
+        },
+        "Seoul": {
+            "meaning": "The capital city of South Korea."
+        },
+        "Beijing": {
+            "meaning": "The capital city of China."
+        },
+        "Singapore": {
+            "meaning": "A Southeast Asian city-state and major port."
+        },
+        "Sydney": {
+            "meaning": "An Australian coastal city known for its harbor."
+        },
+        "Cape Town": {
+            "meaning": "A South African coastal city near Table Mountain."
+        }
+    },
+    "Cars": {
+        "Toyota Camry": {
+            "meaning": "A midsize sedan made by Toyota."
+        },
+        "Toyota Corolla": {
+            "meaning": "A compact car made by Toyota."
+        },
+        "Toyota Land Cruiser": {
+            "meaning": "A large SUV designed for road and off-road travel."
+        },
+        "Nissan Patrol": {
+            "meaning": "A full-size SUV made by Nissan."
+        },
+        "Nissan Sunny": {
+            "meaning": "A compact sedan made by Nissan."
+        },
+        "Hyundai Sonata": {
+            "meaning": "A midsize sedan made by Hyundai."
+        },
+        "Hyundai Elantra": {
+            "meaning": "A compact sedan made by Hyundai."
+        },
+        "Kia Sportage": {
+            "meaning": "A compact crossover SUV made by Kia."
+        },
+        "Kia K5": {
+            "meaning": "A midsize sedan made by Kia."
+        },
+        "Honda Civic": {
+            "meaning": "A compact passenger car made by Honda."
+        },
+        "Honda Accord": {
+            "meaning": "A midsize passenger car made by Honda."
+        },
+        "Ford Mustang": {
+            "meaning": "An American sports car with a long hood."
+        },
+        "Ford F-150": {
+            "meaning": "A full-size American pickup truck."
+        },
+        "Chevrolet Tahoe": {
+            "meaning": "A large SUV with multiple seating rows."
+        },
+        "Chevrolet Corvette": {
+            "meaning": "An American two-seat sports car."
+        },
+        "GMC Yukon": {
+            "meaning": "A full-size SUV made by GMC."
+        },
+        "GMC Sierra": {
+            "meaning": "A full-size pickup truck made by GMC."
+        },
+        "Mercedes S-Class": {
+            "meaning": "A large luxury sedan made by Mercedes-Benz."
+        },
+        "Mercedes G-Class": {
+            "meaning": "A luxury SUV with a distinctive box-shaped body."
+        },
+        "BMW 3 Series": {
+            "meaning": "A compact executive car made by BMW."
+        },
+        "BMW X5": {
+            "meaning": "A luxury midsize SUV made by BMW."
+        },
+        "Audi A6": {
+            "meaning": "An executive passenger car made by Audi."
+        },
+        "Audi R8": {
+            "meaning": "A two-seat sports car made by Audi."
+        },
+        "Porsche 911": {
+            "meaning": "A sports car known for its rear-engine design."
+        },
+        "Range Rover": {
+            "meaning": "A luxury SUV designed for on-road and off-road use."
+        },
+        "Jeep Wrangler": {
+            "meaning": "An SUV known for its off-road design."
+        },
+        "Tesla Model 3": {
+            "meaning": "A battery-electric sedan made by Tesla."
+        },
+        "Lexus LX": {
+            "meaning": "A large luxury SUV made by Lexus."
+        },
+        "Lamborghini Huracan": {
+            "meaning": "An Italian high-performance sports car."
+        },
+        "Ferrari 488": {
+            "meaning": "An Italian mid-engine sports car."
+        }
+    },
+    "Brands": {
+        "Apple": {
+            "meaning": "A technology brand known for phones and computers."
+        },
+        "Samsung": {
+            "meaning": "A South Korean brand known for electronics and appliances."
+        },
+        "Nike": {
+            "meaning": "A brand that makes sports shoes and clothing."
+        },
+        "Adidas": {
+            "meaning": "A German brand known for sportswear and shoes."
+        },
+        "Puma": {
+            "meaning": "A sportswear brand with a leaping cat logo."
+        },
+        "New Balance": {
+            "meaning": "A footwear brand known for running and casual shoes."
+        },
+        "Under Armour": {
+            "meaning": "A brand focused on athletic clothing and equipment."
+        },
+        "Sony": {
+            "meaning": "A Japanese brand known for electronics and entertainment."
+        },
+        "Microsoft": {
+            "meaning": "A technology company known for software and computers."
+        },
+        "Google": {
+            "meaning": "A technology brand known for internet services and search."
+        },
+        "LG": {
+            "meaning": "A South Korean brand known for televisions and appliances."
+        },
+        "Lenovo": {
+            "meaning": "A technology brand known for laptops and computers."
+        },
+        "Dell": {
+            "meaning": "A computer brand known for laptops and desktop systems."
+        },
+        "HP": {
+            "meaning": "A technology brand known for computers and printers."
+        },
+        "Canon": {
+            "meaning": "A Japanese brand known for cameras and printers."
+        },
+        "Nikon": {
+            "meaning": "A Japanese brand known for cameras and optical equipment."
+        },
+        "Rolex": {
+            "meaning": "A Swiss brand known for luxury watches."
+        },
+        "Casio": {
+            "meaning": "A Japanese brand known for watches and calculators."
+        },
+        "Zara": {
+            "meaning": "A fashion brand that sells clothing and accessories."
+        },
+        "H&M": {
+            "meaning": "A Swedish fashion retailer selling everyday clothing."
+        },
+        "Uniqlo": {
+            "meaning": "A Japanese brand known for simple everyday clothing."
+        },
+        "Gucci": {
+            "meaning": "An Italian luxury fashion brand."
+        },
+        "Louis Vuitton": {
+            "meaning": "A French luxury brand known for bags and fashion."
+        },
+        "Chanel": {
+            "meaning": "A French luxury brand known for fashion and perfume."
+        },
+        "Dior": {
+            "meaning": "A French fashion brand known for clothing and fragrances."
+        },
+        "IKEA": {
+            "meaning": "A furniture brand known for flat-pack products."
+        },
+        "LEGO": {
+            "meaning": "A toy brand known for interlocking building bricks."
+        },
+        "Dyson": {
+            "meaning": "A brand known for vacuum cleaners and air-related appliances."
+        },
+        "Almarai": {
+            "meaning": "A Saudi food brand known for dairy products and juices."
+        },
+        "SADAFCO": {
+            "meaning": "A Saudi food company known for milk and other food products."
+        }
+    },
+    "Technology": {
+        "Smartphone": {
+            "meaning": "A mobile phone that runs apps and connects to the internet."
+        },
+        "Laptop": {
+            "meaning": "A portable computer with a built-in screen and keyboard."
+        },
+        "Desktop Computer": {
+            "meaning": "A computer designed for use at a fixed workspace."
+        },
+        "Tablet": {
+            "meaning": "A portable computer controlled mainly through a touch screen."
+        },
+        "Smartwatch": {
+            "meaning": "A wristwatch that runs digital functions and connects to other devices."
+        },
+        "Headphones": {
+            "meaning": "A device worn over or in the ears to listen to sound."
+        },
+        "Speaker": {
+            "meaning": "A device that converts electrical signals into audible sound."
+        },
+        "Microphone": {
+            "meaning": "A device that converts sound into an electrical signal."
+        },
+        "Keyboard": {
+            "meaning": "An input device with keys for entering text and commands."
+        },
+        "Mouse": {
+            "meaning": "A hand-operated device that controls a pointer on a screen."
+        },
+        "Monitor": {
+            "meaning": "A display that shows information from a computer."
+        },
+        "Printer": {
+            "meaning": "A device that produces text or images on paper."
+        },
+        "Scanner": {
+            "meaning": "A device that converts physical documents into digital images."
+        },
+        "Camera": {
+            "meaning": "A device that captures photographs or video."
+        },
+        "Drone": {
+            "meaning": "An aircraft that flies without a pilot on board."
+        },
+        "Robot": {
+            "meaning": "A machine programmed to perform tasks automatically."
+        },
+        "Router": {
+            "meaning": "A device that directs data between computer networks."
+        },
+        "Wi-Fi": {
+            "meaning": "A technology that connects devices to a network wirelessly."
+        },
+        "Bluetooth": {
+            "meaning": "A short-range wireless communication technology."
+        },
+        "USB Flash Drive": {
+            "meaning": "A small portable device for storing digital files."
+        },
+        "Hard Drive": {
+            "meaning": "A storage device that retains data after power is off."
+        },
+        "SSD": {
+            "meaning": "A storage device that uses electronic memory rather than moving disks."
+        },
+        "Processor": {
+            "meaning": "An electronic component that executes computer instructions."
+        },
+        "Graphics Card": {
+            "meaning": "A computer component that processes images and graphics."
+        },
+        "RAM": {
+            "meaning": "Temporary memory used by running computer programs."
+        },
+        "Power Bank": {
+            "meaning": "A portable battery used to charge electronic devices."
+        },
+        "Projector": {
+            "meaning": "A device that projects an image onto a large surface."
+        },
+        "Virtual Reality Headset": {
+            "meaning": "A headset that displays a simulated three-dimensional environment."
+        },
+        "Game Controller": {
+            "meaning": "A handheld input device used to control video games."
+        },
+        "3D Printer": {
+            "meaning": "A machine that builds physical objects from digital designs."
+        }
+    },
+    "School": {
+        "Teacher": {
+            "meaning": "A person who helps students learn a subject or skill."
+        },
+        "Student": {
+            "meaning": "A person who attends classes to learn."
+        },
+        "Principal": {
+            "meaning": "A person responsible for managing a school."
+        },
+        "Classroom": {
+            "meaning": "A room where students receive lessons."
+        },
+        "Whiteboard": {
+            "meaning": "A smooth board used for writing with erasable markers."
+        },
+        "Marker": {
+            "meaning": "A pen used to write on a board."
+        },
+        "Pencil": {
+            "meaning": "A writing tool with a graphite core."
+        },
+        "Pen": {
+            "meaning": "A writing tool that applies ink to a surface."
+        },
+        "Eraser": {
+            "meaning": "A small tool used to remove pencil marks."
+        },
+        "Ruler": {
+            "meaning": "A straight tool used to measure length or draw lines."
+        },
+        "Notebook": {
+            "meaning": "A book of blank or lined pages for writing."
+        },
+        "Textbook": {
+            "meaning": "A book used to teach a particular subject."
+        },
+        "Backpack": {
+            "meaning": "A bag carried on the back for school supplies."
+        },
+        "Desk": {
+            "meaning": "A table used by a student for reading and writing."
+        },
+        "School Bell": {
+            "meaning": "A signal that marks the start or end of a school period."
+        },
+        "Homework": {
+            "meaning": "Schoolwork assigned for completion outside class."
+        },
+        "Exam": {
+            "meaning": "A formal assessment of a student's knowledge or skills."
+        },
+        "Quiz": {
+            "meaning": "A short assessment of knowledge."
+        },
+        "Report Card": {
+            "meaning": "A document that shows a student's academic results."
+        },
+        "Timetable": {
+            "meaning": "A schedule that shows when lessons occur."
+        },
+        "Library": {
+            "meaning": "A place containing books and other learning resources."
+        },
+        "Laboratory": {
+            "meaning": "A room equipped for scientific experiments."
+        },
+        "Playground": {
+            "meaning": "An outdoor area where students play."
+        },
+        "Cafeteria": {
+            "meaning": "A place at school where food and drinks are served."
+        },
+        "School Bus": {
+            "meaning": "A bus used to transport students to and from school."
+        },
+        "Calculator": {
+            "meaning": "A device used to perform mathematical calculations."
+        },
+        "Scissors": {
+            "meaning": "A tool with two blades used to cut materials."
+        },
+        "Glue": {
+            "meaning": "A substance used to stick materials together."
+        },
+        "Compass": {
+            "meaning": "A drawing tool used to draw circles and arcs."
+        },
+        "Protractor": {
+            "meaning": "A tool used to measure angles."
+        }
+    },
+    "Professions": {
+        "Doctor": {
+            "meaning": "A person trained to diagnose and treat illnesses."
+        },
+        "Nurse": {
+            "meaning": "A healthcare worker who cares for patients."
+        },
+        "Dentist": {
+            "meaning": "A specialist who cares for teeth and gums."
+        },
+        "Pharmacist": {
+            "meaning": "A healthcare professional who prepares and dispenses medicines."
+        },
+        "Engineer": {
+            "meaning": "A person who designs or improves technical systems and structures."
+        },
+        "Architect": {
+            "meaning": "A professional who designs buildings."
+        },
+        "Pilot": {
+            "meaning": "A person trained to fly an aircraft."
+        },
+        "Flight Attendant": {
+            "meaning": "A crew member who assists passengers during flights."
+        },
+        "Chef": {
+            "meaning": "A professional who prepares and cooks meals."
+        },
+        "Baker": {
+            "meaning": "A person who makes bread and baked goods."
+        },
+        "Waiter": {
+            "meaning": "A worker who serves food and drinks to customers."
+        },
+        "Lawyer": {
+            "meaning": "A professional who advises and represents people in legal matters."
+        },
+        "Judge": {
+            "meaning": "A public official who decides cases in court."
+        },
+        "Accountant": {
+            "meaning": "A professional who prepares and examines financial records."
+        },
+        "Programmer": {
+            "meaning": "A person who writes and maintains computer code."
+        },
+        "Scientist": {
+            "meaning": "A person who studies the natural or physical world systematically."
+        },
+        "Photographer": {
+            "meaning": "A person who takes photographs professionally."
+        },
+        "Journalist": {
+            "meaning": "A person who researches and reports news."
+        },
+        "Artist": {
+            "meaning": "A person who creates works of art."
+        },
+        "Graphic Designer": {
+            "meaning": "A person who creates visual layouts and graphics."
+        },
+        "Mechanic": {
+            "meaning": "A worker who maintains and repairs machines or vehicles."
+        },
+        "Electrician": {
+            "meaning": "A worker who installs and repairs electrical systems."
+        },
+        "Plumber": {
+            "meaning": "A worker who installs and repairs water pipes and fixtures."
+        },
+        "Carpenter": {
+            "meaning": "A worker who makes and repairs wooden structures."
+        },
+        "Farmer": {
+            "meaning": "A person who grows crops or raises farm animals."
+        },
+        "Firefighter": {
+            "meaning": "A trained worker who responds to fires and emergencies."
+        },
+        "Police Officer": {
+            "meaning": "A public officer responsible for law enforcement and safety."
+        },
+        "Librarian": {
+            "meaning": "A person who organizes library materials and helps readers."
+        },
+        "Translator": {
+            "meaning": "A person who converts text from one language into another."
+        },
+        "Barber": {
+            "meaning": "A person who cuts and styles hair."
+        }
+    },
+    "Fruits": {
+        "Apple": {
+            "meaning": "A round fruit with crisp flesh and a thin skin."
+        },
+        "Banana": {
+            "meaning": "A long curved fruit with soft flesh and a peel."
+        },
+        "Orange": {
+            "meaning": "A citrus fruit with juicy segments and an orange peel."
+        },
+        "Mango": {
+            "meaning": "A tropical fruit with sweet flesh and one large seed."
+        },
+        "Strawberry": {
+            "meaning": "A red fruit with small seeds visible on its surface."
+        },
+        "Watermelon": {
+            "meaning": "A large fruit with a thick rind and juicy flesh."
+        },
+        "Grapes": {
+            "meaning": "Small juicy fruits that grow together in bunches."
+        },
+        "Pineapple": {
+            "meaning": "A tropical fruit with rough skin and sweet yellow flesh."
+        },
+        "Peach": {
+            "meaning": "A fruit with soft flesh, fuzzy skin and a central stone."
+        },
+        "Pear": {
+            "meaning": "A sweet fruit usually wider at the bottom than the top."
+        },
+        "Cherry": {
+            "meaning": "A small round fruit with a central stone."
+        },
+        "Kiwi": {
+            "meaning": "A fruit with brown fuzzy skin and green or golden flesh."
+        },
+        "Lemon": {
+            "meaning": "A yellow citrus fruit with sour juice."
+        },
+        "Lime": {
+            "meaning": "A small citrus fruit often green with acidic juice."
+        },
+        "Pomegranate": {
+            "meaning": "A fruit containing many juicy seed coverings inside a thick skin."
+        },
+        "Fig": {
+            "meaning": "A soft sweet fruit containing many tiny seeds."
+        },
+        "Date": {
+            "meaning": "The sweet fruit of the date palm."
+        },
+        "Apricot": {
+            "meaning": "A small orange-colored stone fruit with soft skin."
+        },
+        "Plum": {
+            "meaning": "A juicy stone fruit with smooth skin."
+        },
+        "Blueberry": {
+            "meaning": "A small round blue or purple berry."
+        },
+        "Raspberry": {
+            "meaning": "A soft berry made of many small joined sections."
+        },
+        "Blackberry": {
+            "meaning": "A dark berry made of many small joined sections."
+        },
+        "Papaya": {
+            "meaning": "A tropical fruit with orange flesh and many black seeds."
+        },
+        "Guava": {
+            "meaning": "A tropical fruit with fragrant flesh and many small seeds."
+        },
+        "Coconut": {
+            "meaning": "A palm fruit with a hard shell, white flesh and liquid inside."
+        },
+        "Cantaloupe": {
+            "meaning": "A melon with sweet fragrant flesh and often a netted rind."
+        },
+        "Mandarin": {
+            "meaning": "A small citrus fruit with an easily removed peel."
+        },
+        "Grapefruit": {
+            "meaning": "A large citrus fruit with a bittersweet taste."
+        },
+        "Dragon Fruit": {
+            "meaning": "A cactus fruit with colorful skin and seed-speckled flesh."
+        },
+        "Passion Fruit": {
+            "meaning": "A tropical fruit with aromatic pulp and edible seeds."
+        }
+    },
+    "Drinks": {
+        "Water": {
+            "meaning": "A clear liquid essential for life."
+        },
+        "Milk": {
+            "meaning": "A nutritious liquid produced by mammals."
+        },
+        "Orange Juice": {
+            "meaning": "A drink extracted from oranges."
+        },
+        "Apple Juice": {
+            "meaning": "A drink extracted from apples."
+        },
+        "Mango Juice": {
+            "meaning": "A drink made from mango pulp or juice."
+        },
+        "Pineapple Juice": {
+            "meaning": "A drink extracted from pineapple fruit."
+        },
+        "Grape Juice": {
+            "meaning": "A drink extracted from grapes."
+        },
+        "Pomegranate Juice": {
+            "meaning": "A drink extracted from pomegranate seeds."
+        },
+        "Lemonade": {
+            "meaning": "A drink made from lemon juice, water and usually sugar."
+        },
+        "Mint Lemonade": {
+            "meaning": "A lemon drink flavored with fresh mint."
+        },
+        "Tea": {
+            "meaning": "A drink made by steeping tea leaves in water."
+        },
+        "Green Tea": {
+            "meaning": "Tea made from leaves processed with limited oxidation."
+        },
+        "Mint Tea": {
+            "meaning": "A drink made by infusing mint leaves, often with tea."
+        },
+        "Chamomile Tea": {
+            "meaning": "An herbal drink made by infusing chamomile flowers."
+        },
+        "Coffee": {
+            "meaning": "A drink made from roasted coffee beans and water."
+        },
+        "Arabic Coffee": {
+            "meaning": "A traditional coffee often flavored with cardamom."
+        },
+        "Espresso": {
+            "meaning": "A concentrated coffee made by passing hot water through fine grounds."
+        },
+        "Cappuccino": {
+            "meaning": "A coffee drink made with espresso, steamed milk and foam."
+        },
+        "Latte": {
+            "meaning": "A coffee drink made with espresso and a large amount of milk."
+        },
+        "Hot Chocolate": {
+            "meaning": "A warm drink made with cocoa or chocolate and milk or water."
+        },
+        "Milkshake": {
+            "meaning": "A cold blended milk drink often made with ice cream."
+        },
+        "Smoothie": {
+            "meaning": "A thick blended drink made from fruit or other ingredients."
+        },
+        "Laban": {
+            "meaning": "A cultured milk drink with a slightly sour taste."
+        },
+        "Ayran": {
+            "meaning": "A yogurt drink mixed with water and often salt."
+        },
+        "Coconut Water": {
+            "meaning": "The natural liquid inside a young coconut."
+        },
+        "Sparkling Water": {
+            "meaning": "Water containing dissolved carbon dioxide bubbles."
+        },
+        "Cola": {
+            "meaning": "A sweet carbonated drink with a characteristic cola flavor."
+        },
+        "Ginger Ale": {
+            "meaning": "A nonalcoholic carbonated drink flavored with ginger."
+        },
+        "Hibiscus Tea": {
+            "meaning": "A red herbal drink made by steeping hibiscus calyces."
+        },
+        "Tamarind Juice": {
+            "meaning": "A sweet and sour drink made from tamarind pulp."
+        }
+    },
+    "Movies": {
+        "Toy Story": {
+            "meaning": "An animated film about toys that come to life when people are away."
+        },
+        "Finding Nemo": {
+            "meaning": "An animated adventure about a fish searching for his lost son."
+        },
+        "The Lion King": {
+            "meaning": "An animated story about a young lion learning to become a leader."
+        },
+        "Frozen": {
+            "meaning": "An animated musical about two sisters and magical ice powers."
+        },
+        "Cars": {
+            "meaning": "An animated film about a race car that learns about friendship."
+        },
+        "Ratatouille": {
+            "meaning": "An animated film about a rat that dreams of becoming a chef."
+        },
+        "WALL-E": {
+            "meaning": "An animated science fiction film about a small cleaning robot."
+        },
+        "Up": {
+            "meaning": "An animated adventure about a house lifted by balloons."
+        },
+        "Inside Out": {
+            "meaning": "An animated film that portrays emotions as characters inside a mind."
+        },
+        "Coco": {
+            "meaning": "An animated film about a boy exploring his family's history through music."
+        },
+        "Moana": {
+            "meaning": "An animated adventure about a young sailor crossing the ocean."
+        },
+        "Aladdin": {
+            "meaning": "A fantasy film about a young man who finds a magical lamp."
+        },
+        "Shrek": {
+            "meaning": "An animated comedy about an ogre living in a swamp."
+        },
+        "Kung Fu Panda": {
+            "meaning": "An animated film about a panda learning martial arts."
+        },
+        "How to Train Your Dragon": {
+            "meaning": "An animated adventure about a boy who befriends a dragon."
+        },
+        "Madagascar": {
+            "meaning": "An animated comedy about zoo animals arriving on an island."
+        },
+        "The Incredibles": {
+            "meaning": "An animated adventure about a family with superpowers."
+        },
+        "Monsters, Inc.": {
+            "meaning": "An animated comedy about monsters working in a factory."
+        },
+        "Despicable Me": {
+            "meaning": "An animated comedy about a villain whose life changes when he meets three girls."
+        },
+        "Minions": {
+            "meaning": "An animated comedy about small yellow characters seeking a leader."
+        },
+        "Home Alone": {
+            "meaning": "A comedy about a boy accidentally left at home during a family trip."
+        },
+        "Harry Potter": {
+            "meaning": "A fantasy film series about students at a school of magic."
+        },
+        "Spider-Man": {
+            "meaning": "A superhero film series about a character with spider-like powers."
+        },
+        "The Avengers": {
+            "meaning": "A superhero film about a team of heroes who work together."
+        },
+        "Star Wars": {
+            "meaning": "A science fiction fantasy film series set in a distant galaxy."
+        },
+        "Jurassic Park": {
+            "meaning": "A science fiction adventure about a park containing revived dinosaurs."
+        },
+        "Interstellar": {
+            "meaning": "A science fiction film about space travel and the search for a new home."
+        },
+        "The Martian": {
+            "meaning": "A science fiction film about an astronaut stranded on Mars."
+        },
+        "Paddington": {
+            "meaning": "A family comedy about a bear who travels to London."
+        },
+        "The Lego Movie": {
+            "meaning": "An animated adventure set in a world built from toy bricks."
+        }
+    },
+    "Household objects": {
+        "Sofa": {
+            "meaning": "A padded seat designed for several people."
+        },
+        "Chair": {
+            "meaning": "A piece of furniture designed for one person to sit on."
+        },
+        "Table": {
+            "meaning": "A piece of furniture with a flat top supported by legs."
+        },
+        "Bed": {
+            "meaning": "A piece of furniture used for sleeping or resting."
+        },
+        "Pillow": {
+            "meaning": "A soft cushion used to support the head."
+        },
+        "Blanket": {
+            "meaning": "A large fabric covering used to keep warm."
+        },
+        "Mattress": {
+            "meaning": "A padded surface placed on a bed for sleeping."
+        },
+        "Curtain": {
+            "meaning": "A hanging fabric panel used to cover a window or opening."
+        },
+        "Carpet": {
+            "meaning": "A thick textile covering placed on a floor."
+        },
+        "Mirror": {
+            "meaning": "A smooth reflective surface that shows an image."
+        },
+        "Clock": {
+            "meaning": "A device that displays the current time."
+        },
+        "Lamp": {
+            "meaning": "A device that provides light."
+        },
+        "Wardrobe": {
+            "meaning": "A tall cabinet used to store clothing."
+        },
+        "Bookshelf": {
+            "meaning": "A shelf or furniture unit used to hold books."
+        },
+        "Refrigerator": {
+            "meaning": "An appliance that keeps food and drinks cold."
+        },
+        "Freezer": {
+            "meaning": "An appliance that stores food at freezing temperatures."
+        },
+        "Oven": {
+            "meaning": "An enclosed appliance that cooks food with heat."
+        },
+        "Microwave": {
+            "meaning": "An appliance that heats food using microwaves."
+        },
+        "Kettle": {
+            "meaning": "A container or appliance used to boil water."
+        },
+        "Toaster": {
+            "meaning": "An appliance used to brown slices of bread."
+        },
+        "Blender": {
+            "meaning": "An appliance that mixes or breaks down food ingredients."
+        },
+        "Washing Machine": {
+            "meaning": "An appliance that washes clothes automatically."
+        },
+        "Dryer": {
+            "meaning": "An appliance that removes moisture from washed clothes."
+        },
+        "Vacuum Cleaner": {
+            "meaning": "A machine that removes dust and dirt using suction."
+        },
+        "Broom": {
+            "meaning": "A cleaning tool with bristles on a long handle."
+        },
+        "Mop": {
+            "meaning": "A cleaning tool used to wipe floors."
+        },
+        "Iron": {
+            "meaning": "An appliance that uses heat to smooth fabric."
+        },
+        "Air Conditioner": {
+            "meaning": "An appliance that controls indoor temperature."
+        },
+        "Fan": {
+            "meaning": "A device with rotating blades that moves air."
+        },
+        "Trash Bin": {
+            "meaning": "A container used to collect waste."
+        }
+    },
+    "Clothing": {
+        "T-Shirt": {
+            "meaning": "A casual shirt with short sleeves and no collar."
+        },
+        "Shirt": {
+            "meaning": "A garment for the upper body, often with buttons and a collar."
+        },
+        "Polo Shirt": {
+            "meaning": "A short-sleeved shirt with a collar and a short button opening."
+        },
+        "Jeans": {
+            "meaning": "Trousers made from denim fabric."
+        },
+        "Trousers": {
+            "meaning": "A garment that covers both legs separately."
+        },
+        "Shorts": {
+            "meaning": "Trousers that end above or near the knee."
+        },
+        "Jacket": {
+            "meaning": "An outer garment worn over other clothing."
+        },
+        "Coat": {
+            "meaning": "A long outer garment worn for warmth or protection."
+        },
+        "Hoodie": {
+            "meaning": "A sweatshirt with a hood attached."
+        },
+        "Sweater": {
+            "meaning": "A knitted garment worn on the upper body for warmth."
+        },
+        "Suit": {
+            "meaning": "A matching set of formal garments, usually a jacket and trousers."
+        },
+        "Tie": {
+            "meaning": "A narrow strip of fabric worn around the neck."
+        },
+        "Vest": {
+            "meaning": "A sleeveless garment worn on the upper body."
+        },
+        "Thobe": {
+            "meaning": "A long loose garment commonly worn in the Arabian Peninsula."
+        },
+        "Abaya": {
+            "meaning": "A long loose outer garment commonly worn over other clothes."
+        },
+        "Shemagh": {
+            "meaning": "A patterned square cloth worn as a head covering."
+        },
+        "Ghutra": {
+            "meaning": "A square head cloth, often plain white."
+        },
+        "Agal": {
+            "meaning": "A circular cord used to secure a traditional head cloth."
+        },
+        "Scarf": {
+            "meaning": "A length of fabric worn around the neck or head."
+        },
+        "Hat": {
+            "meaning": "A head covering that often has a brim."
+        },
+        "Cap": {
+            "meaning": "A soft head covering with a front visor."
+        },
+        "Socks": {
+            "meaning": "Fabric garments worn on the feet."
+        },
+        "Sneakers": {
+            "meaning": "Comfortable shoes designed for sport or everyday wear."
+        },
+        "Sandals": {
+            "meaning": "Open shoes held on the foot by straps."
+        },
+        "Boots": {
+            "meaning": "Footwear that extends above the ankle."
+        },
+        "Gloves": {
+            "meaning": "Garments that cover the hands."
+        },
+        "Belt": {
+            "meaning": "A flexible band worn around the waist."
+        },
+        "Pajamas": {
+            "meaning": "Clothing designed for sleeping or relaxing at home."
+        },
+        "Dress": {
+            "meaning": "A one-piece garment with a bodice and skirt."
+        },
+        "Raincoat": {
+            "meaning": "An outer garment designed to protect against rain."
+        }
+    },
+    "Restaurants": {
+        "Albaik": {
+            "meaning": "A Saudi restaurant chain known for fried chicken and seafood meals."
+        },
+        "McDonald's": {
+            "meaning": "A fast-food chain known for burgers and fries."
+        },
+        "Burger King": {
+            "meaning": "A fast-food chain known for flame-grilled burgers."
+        },
+        "KFC": {
+            "meaning": "A fast-food chain known for seasoned fried chicken."
+        },
+        "Pizza Hut": {
+            "meaning": "A restaurant chain known for pizza and related dishes."
+        },
+        "Domino's": {
+            "meaning": "A pizza chain known for takeaway and delivery."
+        },
+        "Papa Johns": {
+            "meaning": "A restaurant chain specializing in pizza."
+        },
+        "Subway": {
+            "meaning": "A sandwich chain known for customizable long sandwiches."
+        },
+        "Hardee's": {
+            "meaning": "A fast-food chain known for burgers and sandwiches."
+        },
+        "Wendy's": {
+            "meaning": "A fast-food chain known for square burger patties."
+        },
+        "Five Guys": {
+            "meaning": "A burger chain known for customizable burgers and fries."
+        },
+        "Shake Shack": {
+            "meaning": "A restaurant chain known for burgers and milkshakes."
+        },
+        "Popeyes": {
+            "meaning": "A fast-food chain specializing in seasoned fried chicken."
+        },
+        "Texas Chicken": {
+            "meaning": "A restaurant chain known for fried chicken meals."
+        },
+        "Jollibee": {
+            "meaning": "A Filipino fast-food chain known for fried chicken and burgers."
+        },
+        "Taco Bell": {
+            "meaning": "A fast-food chain serving Mexican-inspired dishes."
+        },
+        "Chipotle": {
+            "meaning": "A chain known for customizable burritos and bowls."
+        },
+        "Nando's": {
+            "meaning": "A restaurant chain known for grilled peri-peri chicken."
+        },
+        "Chili's": {
+            "meaning": "A casual restaurant chain serving American and Tex-Mex dishes."
+        },
+        "Applebee's": {
+            "meaning": "A casual restaurant chain serving a range of American dishes."
+        },
+        "The Cheesecake Factory": {
+            "meaning": "A restaurant chain known for a large menu and cheesecakes."
+        },
+        "P.F. Chang's": {
+            "meaning": "A restaurant chain serving Asian-inspired dishes."
+        },
+        "Olive Garden": {
+            "meaning": "A casual restaurant chain serving Italian-inspired dishes."
+        },
+        "Herfy": {
+            "meaning": "A Saudi fast-food chain known for burgers and sandwiches."
+        },
+        "Kudu": {
+            "meaning": "A Saudi restaurant chain known for sandwiches and breakfast meals."
+        },
+        "Shawarmer": {
+            "meaning": "A Saudi restaurant chain specializing in shawarma."
+        },
+        "Al Romansiah": {
+            "meaning": "A Saudi restaurant chain serving rice and traditional meals."
+        },
+        "Maestro Pizza": {
+            "meaning": "A Saudi pizza restaurant brand."
+        },
+        "Jan Burger": {
+            "meaning": "A Saudi restaurant brand specializing in burgers."
+        },
+        "Dunkin'": {
+            "meaning": "A chain known for donuts, coffee and bakery products."
+        }
+    },
+    "Sports": {
+        "Football": {
+            "meaning": "A team sport in which players try to kick a ball into a goal."
+        },
+        "Basketball": {
+            "meaning": "A team sport where players score by throwing a ball through a hoop."
+        },
+        "Volleyball": {
+            "meaning": "A team sport in which players hit a ball over a net."
+        },
+        "Tennis": {
+            "meaning": "A racket sport played by hitting a ball over a net."
+        },
+        "Table Tennis": {
+            "meaning": "A racket sport played on a table with a small ball."
+        },
+        "Badminton": {
+            "meaning": "A racket sport played with a shuttlecock over a net."
+        },
+        "Squash": {
+            "meaning": "A racket sport played by hitting a ball against a wall."
+        },
+        "Padel": {
+            "meaning": "A racket sport usually played in doubles on an enclosed court."
+        },
+        "Golf": {
+            "meaning": "A sport in which players hit a ball into holes using clubs."
+        },
+        "Bowling": {
+            "meaning": "A sport in which players roll a ball to knock down pins."
+        },
+        "Swimming": {
+            "meaning": "A sport involving movement through water using the body."
+        },
+        "Running": {
+            "meaning": "A sport involving rapid movement on foot over a distance."
+        },
+        "Cycling": {
+            "meaning": "A sport involving riding bicycles for races or endurance events."
+        },
+        "Gymnastics": {
+            "meaning": "A sport involving controlled movements, balance and flexibility."
+        },
+        "Figure Skating": {
+            "meaning": "A sport involving choreographed movements on ice skates."
+        },
+        "Ice Hockey": {
+            "meaning": "A team sport played on ice using sticks and a puck."
+        },
+        "Handball": {
+            "meaning": "A team sport in which players throw a ball into a goal."
+        },
+        "Rugby": {
+            "meaning": "A team sport using an oval ball that players carry and pass."
+        },
+        "Baseball": {
+            "meaning": "A team sport involving hitting a ball with a bat and running bases."
+        },
+        "Cricket": {
+            "meaning": "A bat-and-ball sport played between two teams."
+        },
+        "Boxing": {
+            "meaning": "A combat sport in which competitors score through regulated punches."
+        },
+        "Judo": {
+            "meaning": "A Japanese martial art and sport focused on throws and holds."
+        },
+        "Karate": {
+            "meaning": "A martial art and sport that originated in Okinawa."
+        },
+        "Taekwondo": {
+            "meaning": "A Korean martial art known for its kicking techniques."
+        },
+        "Wrestling": {
+            "meaning": "A sport involving grappling and controlling an opponent under rules."
+        },
+        "Rowing": {
+            "meaning": "A water sport in which competitors move a boat using oars."
+        },
+        "Sailing": {
+            "meaning": "A sport in which competitors use wind to propel boats."
+        },
+        "Equestrian": {
+            "meaning": "A group of sports involving riding and controlling horses."
+        },
+        "Chess": {
+            "meaning": "A strategy board game played by two players with different pieces."
+        },
+        "Formula Racing": {
+            "meaning": "A form of motorsport using single-seat racing cars."
+        }
+    },
+    "Transportation": {
+        "Car": {
+            "meaning": "A motor vehicle used mainly to carry people on roads."
+        },
+        "Bus": {
+            "meaning": "A large road vehicle designed to carry many passengers."
+        },
+        "Taxi": {
+            "meaning": "A vehicle that carries passengers for a fare."
+        },
+        "Bicycle": {
+            "meaning": "A two-wheeled vehicle moved by pedals."
+        },
+        "Motorcycle": {
+            "meaning": "A powered two-wheeled road vehicle."
+        },
+        "Scooter": {
+            "meaning": "A small vehicle with a footboard or platform for the rider."
+        },
+        "Electric Scooter": {
+            "meaning": "A small two-wheeled vehicle powered by an electric motor."
+        },
+        "Train": {
+            "meaning": "A series of connected rail vehicles that carry passengers or goods."
+        },
+        "Metro": {
+            "meaning": "An urban railway system that transports passengers."
+        },
+        "Tram": {
+            "meaning": "A rail vehicle that often runs along city streets."
+        },
+        "High-Speed Train": {
+            "meaning": "A passenger train designed to travel at high speeds."
+        },
+        "Airplane": {
+            "meaning": "A fixed-wing aircraft that carries people or cargo through the air."
+        },
+        "Helicopter": {
+            "meaning": "An aircraft lifted by one or more rotating sets of blades."
+        },
+        "Glider": {
+            "meaning": "An aircraft designed to glide through the air without continuous engine power."
+        },
+        "Hot Air Balloon": {
+            "meaning": "An aircraft that rises using heated air inside a large balloon."
+        },
+        "Ferry": {
+            "meaning": "A vessel that transports passengers or vehicles across water."
+        },
+        "Cruise Ship": {
+            "meaning": "A large passenger ship designed for leisure voyages."
+        },
+        "Cargo Ship": {
+            "meaning": "A ship designed to transport goods by sea."
+        },
+        "Speedboat": {
+            "meaning": "A small motorboat designed to travel quickly."
+        },
+        "Sailboat": {
+            "meaning": "A boat propelled mainly by wind acting on sails."
+        },
+        "Canoe": {
+            "meaning": "A narrow boat moved using paddles."
+        },
+        "Kayak": {
+            "meaning": "A narrow boat usually moved with a double-bladed paddle."
+        },
+        "Submarine": {
+            "meaning": "A vessel designed to operate beneath the surface of water."
+        },
+        "Truck": {
+            "meaning": "A motor vehicle designed mainly for carrying goods."
+        },
+        "Pickup Truck": {
+            "meaning": "A road vehicle with an open cargo bed behind the cabin."
+        },
+        "Van": {
+            "meaning": "An enclosed road vehicle used to carry people or goods."
+        },
+        "Ambulance": {
+            "meaning": "A vehicle equipped to transport and assist patients."
+        },
+        "Cable Car": {
+            "meaning": "A vehicle suspended from or pulled by a cable."
+        },
+        "Skateboard": {
+            "meaning": "A flat board with four small wheels used for riding."
+        },
+        "Rickshaw": {
+            "meaning": "A small passenger vehicle that is pulled, pedaled or motorized."
+        }
+    },
+    "Space": {
+        "Sun": {
+            "meaning": "The star at the center of our solar system."
+        },
+        "Moon": {
+            "meaning": "Earth's natural satellite."
+        },
+        "Mercury": {
+            "meaning": "The planet closest to the Sun."
+        },
+        "Venus": {
+            "meaning": "The second planet from the Sun, with a thick atmosphere."
+        },
+        "Earth": {
+            "meaning": "The third planet from the Sun and our home planet."
+        },
+        "Mars": {
+            "meaning": "The fourth planet from the Sun, known for its reddish surface."
+        },
+        "Jupiter": {
+            "meaning": "The largest planet in our solar system."
+        },
+        "Saturn": {
+            "meaning": "A gas giant known for its prominent rings."
+        },
+        "Uranus": {
+            "meaning": "An ice giant that rotates with a highly tilted axis."
+        },
+        "Neptune": {
+            "meaning": "The most distant major planet from the Sun."
+        },
+        "Pluto": {
+            "meaning": "A dwarf planet in the outer solar system."
+        },
+        "Star": {
+            "meaning": "A large hot ball of gas that produces light and energy."
+        },
+        "Galaxy": {
+            "meaning": "A large system of stars, gas and dust held together by gravity."
+        },
+        "Milky Way": {
+            "meaning": "The galaxy containing our solar system."
+        },
+        "Black Hole": {
+            "meaning": "A region where gravity is so strong that light cannot escape from inside its boundary."
+        },
+        "Nebula": {
+            "meaning": "A large cloud of gas or dust in space."
+        },
+        "Comet": {
+            "meaning": "An icy object that can form a glowing coma and tail near the Sun."
+        },
+        "Asteroid": {
+            "meaning": "A relatively small rocky or metallic object orbiting the Sun."
+        },
+        "Meteor": {
+            "meaning": "A streak of light caused by an object entering an atmosphere."
+        },
+        "Meteorite": {
+            "meaning": "A piece of material from space that reaches a planetary surface."
+        },
+        "Satellite": {
+            "meaning": "A human-made object placed in orbit around a celestial body."
+        },
+        "Rocket": {
+            "meaning": "A vehicle propelled by expelling exhaust at high speed."
+        },
+        "Spacesuit": {
+            "meaning": "A protective suit that helps an astronaut survive outside a spacecraft."
+        },
+        "Astronaut": {
+            "meaning": "A person trained to travel and work in space."
+        },
+        "Space Station": {
+            "meaning": "A spacecraft designed for people to live and work in orbit."
+        },
+        "Telescope": {
+            "meaning": "An instrument used to observe distant objects."
+        },
+        "Solar Eclipse": {
+            "meaning": "An event in which the Moon blocks some or all of the Sun from view."
+        },
+        "Lunar Eclipse": {
+            "meaning": "An event in which the Moon passes through Earth's shadow."
+        },
+        "Orbit": {
+            "meaning": "The curved path an object follows around another body under gravity."
+        },
+        "Supernova": {
+            "meaning": "A powerful explosion of a star."
+        }
+    },
+    "Landmarks": {
+        "Kaaba": {
+            "meaning": "A sacred structure at the center of the Grand Mosque in Makkah."
+        },
+        "Prophet's Mosque": {
+            "meaning": "A major mosque in Madinah associated with Prophet Muhammad."
+        },
+        "Kingdom Centre": {
+            "meaning": "A Riyadh skyscraper known for its large opening near the top."
+        },
+        "Al Faisaliah Tower": {
+            "meaning": "A Riyadh skyscraper with a distinctive spherical feature near its top."
+        },
+        "King Fahd Fountain": {
+            "meaning": "A large seawater fountain on the coast of Jeddah."
+        },
+        "Al-Balad": {
+            "meaning": "The historic district of Jeddah known for traditional buildings."
+        },
+        "Hegra": {
+            "meaning": "An archaeological site in AlUla known for Nabataean rock-cut tombs."
+        },
+        "Elephant Rock": {
+            "meaning": "A natural sandstone formation in AlUla resembling an elephant."
+        },
+        "At-Turaif": {
+            "meaning": "A historic district in Diriyah known for its mud-brick architecture."
+        },
+        "Burj Khalifa": {
+            "meaning": "A very tall skyscraper in Dubai, United Arab Emirates."
+        },
+        "Burj Al Arab": {
+            "meaning": "A sail-shaped hotel on an artificial island in Dubai."
+        },
+        "Palm Jumeirah": {
+            "meaning": "An artificial island complex shaped like a palm tree in Dubai."
+        },
+        "Sheikh Zayed Grand Mosque": {
+            "meaning": "A large mosque in Abu Dhabi known for its white domes."
+        },
+        "Pyramids of Giza": {
+            "meaning": "Ancient Egyptian pyramid monuments near Cairo."
+        },
+        "Great Sphinx": {
+            "meaning": "An ancient Egyptian statue with a lion's body and a human head."
+        },
+        "Petra": {
+            "meaning": "An ancient Jordanian city known for buildings carved into rock."
+        },
+        "Eiffel Tower": {
+            "meaning": "An iron lattice tower in Paris, France."
+        },
+        "Big Ben": {
+            "meaning": "The great bell in the Elizabeth Tower at the British Parliament."
+        },
+        "Colosseum": {
+            "meaning": "A large ancient Roman amphitheater in Rome."
+        },
+        "Leaning Tower of Pisa": {
+            "meaning": "An Italian bell tower famous for its noticeable tilt."
+        },
+        "Sagrada Familia": {
+            "meaning": "A basilica in Barcelona known for its intricate architecture."
+        },
+        "Acropolis of Athens": {
+            "meaning": "An ancient hilltop complex in Athens containing historic temples."
+        },
+        "Statue of Liberty": {
+            "meaning": "A large statue on Liberty Island in New York Harbor."
+        },
+        "Golden Gate Bridge": {
+            "meaning": "A suspension bridge crossing the Golden Gate strait in California."
+        },
+        "Great Wall of China": {
+            "meaning": "A historic network of defensive walls across northern China."
+        },
+        "Taj Mahal": {
+            "meaning": "A white marble mausoleum in Agra, India."
+        },
+        "Sydney Opera House": {
+            "meaning": "A performing arts building in Sydney with distinctive shell-like roofs."
+        },
+        "Mount Fuji": {
+            "meaning": "A prominent volcanic mountain in Japan."
+        },
+        "Machu Picchu": {
+            "meaning": "An ancient Inca settlement high in the Peruvian Andes."
+        },
+        "Christ the Redeemer": {
+            "meaning": "A large statue overlooking Rio de Janeiro in Brazil."
+        }
+    }
+}
