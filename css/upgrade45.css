@@ -1,0 +1,284 @@
+
+:root {
+    --ask-bg: #eee6ff;
+    --ask-line: #9d79ed;
+    --ask-fg: #59369d;
+
+    --answer-bg: #d9edff;
+    --answer-line: #6da9df;
+    --answer-fg: #235d91;
+
+    --vote-bg: #fff2cf;
+    --vote-line: #d49b29;
+    --vote-fg: #815509;
+
+    --pass-bg: #eeebf5;
+    --pass-line: #b4a9c9;
+    --pass-fg: #605773;
+
+    --danger-bg: #ffe4e6;
+    --danger-line: #ee8b98;
+    --danger-fg: #b91c1c;
+
+    --ok-bg: #e7f9ee;
+    --ok-line: #7bc99a;
+    --ok-fg: #15803d;
+}
+
+.dark-mode {
+    --ask-bg: #352650;
+    --ask-line: #8e6cc8;
+    --ask-fg: #e0cdff;
+
+    --answer-bg: #18364c;
+    --answer-line: #5284ad;
+    --answer-fg: #b9ddff;
+
+    --vote-bg: #40321d;
+    --vote-line: #b58b40;
+    --vote-fg: #f5d88b;
+
+    --pass-bg: #302a3d;
+    --pass-line: #746687;
+    --pass-fg: #ded3ed;
+
+    --danger-bg: #47242d;
+    --danger-line: #a85364;
+    --danger-fg: #ffbac2;
+
+    --ok-bg: #173d2b;
+    --ok-line: #4c9b6a;
+    --ok-fg: #a0efbd;
+}
+
+.turn-asker,
+.message-question {
+    --panel-bg: var(--ask-bg);
+    --panel-line: var(--ask-line);
+    --panel-fg: var(--ask-fg);
+}
+
+.turn-answerer,
+.message-answer {
+    --panel-bg: var(--answer-bg);
+    --panel-line: var(--answer-line);
+    --panel-fg: var(--answer-fg);
+}
+
+.turn-voter {
+    --panel-bg: var(--vote-bg);
+    --panel-line: var(--vote-line);
+    --panel-fg: var(--vote-fg);
+}
+
+.turn-handover,
+.turn-neutral {
+    --panel-bg: var(--pass-bg);
+    --panel-line: var(--pass-line);
+    --panel-fg: var(--pass-fg);
+}
+
+.turn-danger {
+    --panel-bg: var(--danger-bg);
+    --panel-line: var(--danger-line);
+    --panel-fg: var(--danger-fg);
+}
+
+.turn-panel,
+.message45 {
+    background: var(--panel-bg);
+    border: 2px solid var(--panel-line);
+    border-inline-start-width: 6px;
+    color: var(--panel-fg);
+    border-radius: 22px;
+    padding: 20px 16px;
+    margin: 14px 0;
+}
+
+.turn-panel .turn-label,
+.turn-panel .turn-name,
+.turn-panel .answer-name,
+.turn-panel .turn-name.danger,
+.turn-status {
+    color: var(--panel-fg);
+}
+
+.turn-panel .turn-name,
+.turn-panel .answer-name {
+    font-size: clamp(32px, 8vw, 54px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.turn-label {
+    font-size: 12px;
+    letter-spacing: .07em;
+    font-weight: 850;
+}
+
+.turn-status {
+    font-size: 14px;
+    font-weight: 750;
+    margin-top: 8px;
+}
+
+.question-arrow {
+    padding: 0;
+    font-size: 28px;
+    margin: -7px 0;
+}
+
+/* Written messages */
+
+.message45 .message-title {
+    font-weight: 850;
+    color: var(--panel-fg);
+    overflow-wrap: anywhere;
+}
+
+.message45 p {
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 10px 0 0;
+}
+
+.message45 textarea {
+    background: var(--background);
+    margin-top: 12px;
+}
+
+.message45 button {
+    background: var(--panel-fg);
+    color: var(--panel-bg);
+}
+
+/* Double confirmation */
+
+.ready-panel {
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    margin: 16px 0;
+    background: var(--surface);
+}
+
+.ready-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+}
+
+.ready-row span:first-child {
+    overflow-wrap: anywhere;
+    font-weight: 800;
+}
+
+.ready-status {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: end;
+}
+
+.ready-status.done {
+    color: var(--ok-fg);
+    font-weight: 800;
+}
+
+.ready-panel button {
+    border: 2px solid var(--purple);
+    background: var(--accent-surface);
+    color: var(--accent-text);
+}
+
+/* Voting colors */
+
+.vote-option.gold-option.selected {
+    background: var(--vote-bg);
+    color: var(--vote-fg);
+    border-color: var(--vote-line);
+}
+
+.vote-option.gold-option.selected .vote-circle {
+    background: var(--vote-fg);
+    border-color: var(--vote-fg);
+    color: var(--vote-bg);
+}
+
+.vote-option.guess-option.selected {
+    background: var(--danger-bg);
+    border-color: var(--danger-line);
+    color: var(--danger-fg);
+}
+
+.vote-option.guess-option.selected .vote-circle {
+    background: var(--danger-fg);
+    border-color: var(--danger-fg);
+    color: var(--danger-bg);
+}
+
+/* Final guessing screen */
+
+.guess-choice {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    margin: 10px 0;
+    border: 2px solid var(--border);
+    border-radius: 17px;
+    color: var(--text);
+    background: var(--surface);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.guess-choice.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-line);
+    color: var(--ok-fg);
+}
+
+.guess-choice.incorrect {
+    background: var(--danger-bg);
+    border-color: var(--danger-line);
+    color: var(--danger-fg);
+}
+
+.guess-choice small {
+    font-size: 12px;
+    text-align: end;
+}
+
+/* Submission effects */
+
+#vignette.question-flash {
+    background: radial-gradient(
+        ellipse,
+        transparent 48%,
+        #7855e955 78%,
+        #7855e9
+    );
+    animation: submission45 .7s ease-out forwards;
+}
+
+#vignette.answer-flash {
+    background: radial-gradient(
+        ellipse,
+        transparent 48%,
+        #3289cf55 78%,
+        #3289cf
+    );
+    animation: submission45 .7s ease-out forwards;
+}
+
+@keyframes submission45 {
+    0% { opacity: 0; }
+    25% { opacity: .68; }
+    100% { opacity: 0; }
+}
